@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<title>רז ובן · RABEN Studio</title>
+<style>html,body{margin:0;background:#183b32}canvas{display:block;width:auto;height:100vh;max-width:100vw;margin:auto}</style>
+<canvas width="1080" height="1920" aria-label="סרטון ההיכרות של רז ובן"></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const g = canvas.getContext('2d',{alpha:false});
+const W=540,H=960, ink='#183b32',paper='#fffbf4',orange='#bc4024', peach='#ffe1bb',sage='#dce6cf';
+const assets={};
+window.ready=Promise.all(Object.entries({studio:'studio-objects.webp',cake:'gallery/bakery.webp',technician:'gallery/technician.webp',study:'gallery/study.webp'}).map(async([k,file])=>{
+  const img=new Image();img.src='../dist/assets/'+file;await img.decode();assets[k]=img;
+}));
+const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
+const ease=n=>1-(1-clamp(n))**3;
+function block(x,y,w,h,c,r=0){g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function line(x,y,a,b,c,weight=1){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.lineWidth=weight;g.strokeStyle=c;g.stroke()}
+function circle(x,y,r,c){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
+function type(s,x,y,size,color,opts={}){
+  const {bold=true,align='center',dir='rtl',max=490,font='Arial'}=opts;
+  g.save();g.font=(bold?'bold ':'')+size+'px '+font;g.textBaseline='middle';g.direction=dir;g.textAlign=align;g.fillStyle=color;
+  g.fillText(s,x,y,max);g.restore()
+}
+function cover(key,x,y,w,h,zoom=1,cx=.5,cy=.5){
+  const img=assets[key],scale=Math.max(w/img.width,h/img.height)*zoom;
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+  g.drawImage(img,x-(img.width*scale-w)*cx,y-(img.height*scale-h)*cy,img.width*scale,img.height*scale);g.restore()
+}
+function logo(x,y,scale,wordColor=ink,markColor=orange){
+  g.save();g.translate(x,y);g.scale(scale,scale);
+  g.save();g.transform(1,0,-.28,1,0,0);[13,21,13].forEach((h,i)=>block(5+i*7,-h/2,5,h,markColor));g.restore();
+  type('RABEN',30,1,27,wordColor,{dir:'ltr',align:'left',font:'Arial Black,Arial'});g.restore()
+}
+function send(x,y,s,color){
+  g.save();g.translate(x,y);g.scale(s,s);g.lineJoin='round';g.lineCap='round';g.strokeStyle=color;g.lineWidth=2.1;g.beginPath();g.moveTo(-12,-2);g.lineTo(12,-10);g.lineTo(4,12);g.lineTo(-1,2);g.closePath();g.moveTo(-1,2);g.lineTo(12,-10);g.stroke();g.restore()
+}
+function pill(label,x,y,w,fill,fg){block(x,y,w,31,fill,16);type(label,x+w/2,y+16,16,fg)}
+function miniBrand(light=false){logo(37,94,.73,light?paper:ink,light?'#ff9a62':orange)}
+function interactiveTap(x,y,elapsed){
+  if(elapsed<0||elapsed>.6)return;const p=elapsed/.6;
+  g.save();g.globalAlpha=1-p;g.beginPath();g.arc(x,y,9+34*p,0,Math.PI*2);g.lineWidth=4-3*p;g.strokeStyle=orange;g.stroke();g.restore();
+}
+function intro(t){
+  block(0,0,W,H,'#fbf0d6');cover('studio',-8,382,556,420,1+t*.013);
+  miniBrand();g.save();g.translate(270,300+10*(1-ease(t/.2)));g.rotate(-.035);
+  block(-207,-82,413,163,ink,25);g.fillStyle=ink;g.beginPath();g.moveTo(124,65);g.lineTo(163,103);g.lineTo(160,66);g.fill();
+  type('רגע, מי זה',-3,-35,38,paper);type('RABEN?',-3,27,78,'#ffb782',{dir:'ltr',font:'Arial Black,Arial'});g.restore();
+}
+function names(t,d){
+  block(0,0,W,H,ink);miniBrand(true);
+  const delta=ease(t/.45);g.save();g.translate(270,285);g.rotate(-.04);
+  type('RA',-84-12*delta,0,92,paper,{dir:'ltr',font:'Arial Black,Arial'});
+  type('BEN',63+12*delta,0,92,'#ff9d68',{dir:'ltr',font:'Arial Black,Arial'});
+  line(-10,-60,3,63,'#a5b5a4',1);g.restore();
+  const flash=ease((t-.22)/.4);g.save();g.translate(312+25*(1-flash),467);g.rotate(.055);
+  block(-106,-72,212,144,paper,12);type('רז',0,-4,108,ink);g.restore();
+  const second=ease((t-Math.min(.65,d*.29))/.4);
+  if(second){g.save();g.translate(187-75*(1-second),579+30*(1-second));g.rotate(-.08*second);
+  block(-109,-70,218,140,'#ff9d68',12);type('ובן',0,-4,99,ink);g.restore()}
+}
+function bakery(t,d){
+  const p=t/d;const introEnd=Math.min(1.25,d*.23);block(0,0,W,H,'#fdebd8');
+  if(t<introEnd){
+    cover('cake',0,0,W,H,1.14+.09*ease(p*4));const grad=g.createLinearGradient(0,0,0,330);grad.addColorStop(0,'#13150fee');grad.addColorStop(1,'#0000');g.fillStyle=grad;g.fillRect(0,0,W,330);miniBrand(true);
+    pill('הדגמה',399,80,79,paper,ink);return
+  }
+  miniBrand();pill('הדגמה',399,80,79,ink,paper);
+  const reveal=ease((t-introEnd)/.35);g.save();g.translate(0,32*(1-reveal));g.rotate(0);
+  block(36,166,460,516,'#dcc2ab',23);block(32,160,460,516,paper,23);
+  g.save();g.beginPath();g.roundRect(32,160,460,259,[23,23,0,0]);g.clip();
+  cover('cake',32,160,460,259,1.03+.05*p);g.restore();
+  type('המאפייה השכונתית',457,448,17,orange,{align:'right'});type('עוגת תותים וקצפת',457,484,40,ink,{align:'right',max:407});
+  line(60,513,460,513,'#d8d6c8');type('כמה אנשים מגיעים?',457,540,21,ink,{align:'right'});
+  const picked=p>.47;['14–16','10–12','6–8'].forEach((s,i)=>{
+    const x=60+i*134,active=i===(picked?1:2);block(x,566,120,45,active?ink:'#eceee5',13);
+    type(s,x+60,590,22,active?paper:ink,{dir:'ltr'})});
+  type(picked?'עוגה בקוטר 20 ס״מ  ·  165 ₪':'עוגה בקוטר 16 ס״מ  ·  120 ₪',456,641,22,ink,{align:'right'});
+  interactiveTap(251,590,t-d*.47);g.restore();
+  const reply=ease((p-.57)*18);
+  if(reply){g.save();g.globalAlpha=reply;g.translate(0,(1-reply)*16);block(115,691,301,43,ink,22);
+    send(145,713,.7,'#ffad77');type('בקשה לעוגה ל־12 אורחים',395,713,19,paper,{align:'right'});g.restore()}
+
+}
+function work(t,d,isProduct){
+  const key=isProduct?'study':'technician';block(0,0,W,H,isProduct?'#e8e3ed':sage);miniBrand();pill('הדגמה',399,80,79,ink,paper);
+  const name=isProduct?'מוצר דיגיטלי':'כלי לניהול העסק';
+  type(name,466,201,47,ink,{align:'right',max:425});
+  block(39,255,452,423,'#b4bdae',19);block(34,249,452,423,paper,19);
+  g.save();g.beginPath();g.roundRect(34,249,452,190,[19,19,0,0]);g.clip();cover(key,34,249,452,190,1.05+.05*t/d);g.restore();
+  type(isProduct?'לומדים יחד':'היומן של הטכנאית',455,471,18,orange,{align:'right'});
+  type(isProduct?'שותף או שותפה לאנגלית':'הביקורים להיום',455,512,31,ink,{align:'right',max:398});
+  const hit=t>d*.45;
+  if(isProduct){block(59,551,400,71,'#e8e3ed',13);type(hit?'נמצאה התאמה עם עדי':'תרגול שיחה בשעות הערב',259,587,25,ink)}
+  else{block(59,551,400,71,sage,13);
+    type(hit?'11:30':'09:00',113,588,26,ink,{dir:'ltr'});type(hit?'משפחת כהן':'משפחת לוי',432,587,25,ink,{align:'right'})}
+  type(isProduct?(hit?'יום שני · 19:00':'מציאת התאמה'):(hit?'הביקור הראשון הושלם':'סימון הביקור כהושלם'),452,647,16,orange,{align:'right'});
+  interactiveTap(450,645,t-d*.45);
+}
+function end(t,d){
+  block(0,0,W,H,ink);miniBrand(true);const slide=1-ease(t/.35);
+  g.save();g.translate(0,slide*24);type('מה אפשר',466,271,69,paper,{align:'right'});type('לשפר',466,362,98,'#ffae75',{align:'right'});type('בעסק שלכם?',466,458,69,paper,{align:'right'});g.restore();
+  const button=ease((t-d*.31)/.3);g.save();g.globalAlpha=button;g.translate(0,(1-button)*22);
+  block(58,545,409,91,paper,45);send(113,590,1.5,orange);type('דברו עם רז ובן',428,588,32,ink,{align:'right'});g.restore();
+  type('@raben10studio',268,676,22,paper,{dir:'ltr',font:'Arial',bold:false});
+}
+function caption(seg,t){
+  if(!seg)return;
+  const words=seg.text.trim().split(/\s+/);const progress=clamp((t-seg.start)/(seg.end-seg.start));
+  g.font='bold 29px Arial'; const limit=395;const rows=[];let row=[];
+  for(const word of words){if(row.length&&g.measureText([...row,word].join(' ')).width>limit){rows.push(row);row=[]}row.push(word)}if(row.length)rows.push(row);
+  const rowHeight=39, height=rows.length*rowHeight+20, top=788-height/2;
+  const widths=rows.map(r=>g.measureText(r.join(' ')).width);const width=Math.max(...widths)+32;
+  block((W-width)/2,top,width,height,'#102820',13);
+  let index=0;const highlighted=Math.min(words.length-1,Math.floor(progress*words.length));
+  rows.forEach((r,j)=>{let x=(W+widths[j])/2; r.forEach((word,i)=>{
+    const wordWidth=g.measureText(word).width;type(word,x,top+11+rowHeight*(j+.5),29,index===highlighted?'#ffb982':paper,{align:'right'});
+    x-=wordWidth+g.measureText(' ').width;index++
+  })})
+}
+window.draw=(time,data)=>{
+  g.setTransform(2,0,0,2,0,0);const segs=data.segments;
+  const groups=['hook','names','bakery','tools','cta'].map(id=>({id,start:segs.find(s=>s.scene===id).start}));
+  const idx=Math.max(0,groups.findLastIndex(s=>time>=s.start));const sc=groups[idx];
+  const start=idx===0?0:sc.start,endTime=groups[idx+1]?.start??data.duration;const t=time-start,d=endTime-start;
+  switch(sc.id){
+    case'hook':intro(t);break;
+    case'names':names(t,d);break;
+    case'bakery':bakery(t,d);break;
+    case'tools':{const s=segs.filter(x=>x.scene==='tools');const split=(s.find(x=>/מוצר|רעיונ/.test(x.text))?.start??(start+d*.52))-start;
+      if(t<split || split<=0 && t<d*.5) work(t,split>0?split:d*.5,false);
+      else{const b=split>0?split:d*.5;work(t-b,d-b,true)}break}
+    case'cta':end(t,d);break;
+  }
+  const seg=segs.find(s=>time>=s.start&&time<s.end);
+  if(sc.id!=='hook')caption(seg,time);
+};
+</script></html>

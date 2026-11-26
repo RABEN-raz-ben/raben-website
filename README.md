@@ -6,6 +6,8 @@
 
 [תצוגת נייד](docs/screenshots/mobile.png) · [העמוד המלא](docs/screenshots/desktop-full.png) · [הבעיה לדוגמה](docs/screenshots/gallery-before.png) · [הפתרון בפעולה](docs/screenshots/examples.png) · [הגלריה בנייד](docs/screenshots/gallery-mobile.png) · [טופס הפנייה](docs/screenshots/contact.png)
 
+[ריל ההיכרות עם רז ובן וקובצי ההפקה](reel/README.md)
+
 ## הרצה
 
 מתוך תיקיית `site` מריצים
