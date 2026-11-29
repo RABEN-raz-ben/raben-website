@@ -74,3 +74,14 @@ if ! grep -Fq 'type="tel"' dist/index.html; then
 fi
 grep -Fq 'id="contact-phone" name="phone" type="tel"' dist/index.html
 grep -Fq 'id="contact-phone" name="phone" type="tel"' dist/bookeasy/join/index.html
+# Put notices before data submission, not behind the submit button.
+info='portfolio/growth/site-info'
+mkdir -p dist/privacy dist/accessibility
+cp "$info/privacy/index.html" dist/privacy/index.html
+cp "$info/accessibility/index.html" dist/accessibility/index.html
+sed -i '\@<p class="contact-note">הפרטים ישמשו למענה לפנייה בלבד. הטופס נשלח באמצעות Formspree.</p>@d' dist/index.html
+sed -i 's@aria-label="שליחת פנייה לראבן"@aria-label="שליחת פנייה לראבן" aria-describedby="studio-privacy-note"@' dist/index.html
+sed -i '/<button class="solid-link" type="submit">שלחו פנייה/i\            <p class="contact-note" id="studio-privacy-note">מסירת הפרטים היא לבחירתכם. בלי שדות החובה לא ניתן לשלוח את הטופס. ראבן תשתמש בפרטים כדי לחזור אליכם לגבי הפנייה. הפרטים נשלחים דרך Formspree ועשויים להיות מעובדים בארה״ב. אין לשלוח מידע רגיש או פרטי לקוחות. <a href="/privacy/">מידע על פרטיות, עיון ותיקון</a>.</p>' dist/index.html
+sed -i '/<aside aria-label="מוצרי ראבן"/s@</aside>@ <span aria-hidden="true"> · </span><a href="/privacy/" style="color:inherit">פרטיות</a> <span aria-hidden="true"> · </span><a href="/accessibility/" style="color:inherit">נגישות</a></aside>@' dist/index.html
+grep -Fq 'id="studio-privacy-note"' dist/index.html
+grep -Fq 'id="bookeasy-privacy-note"' dist/bookeasy/join/index.html
