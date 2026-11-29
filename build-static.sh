@@ -44,3 +44,8 @@ cp "$growth/bookeasy/index.html" dist/bookeasy/index.html
 cp "$growth/robots.txt" "$growth/sitemap.xml" dist/
 cp "$growth/assets/"*.jpg dist/assets/
 printf 'Verified RABEN BookEasy landing overlay.\n'
+# Keep the original synthetic booking behavior and CSP; add an independent theme layer.
+demo='dist/assets/projects/bookeasy/demo'
+cp "$growth/bookeasy/demo-aurora.css" "$demo/royal-aurora.css"
+sed -i 's@<link rel="stylesheet" href="./demo.css">@<link rel="stylesheet" href="./demo.css"><link rel="stylesheet" href="./royal-aurora.css">@' "$demo/index.html"
+grep -Fq 'href="./royal-aurora.css"' "$demo/index.html"

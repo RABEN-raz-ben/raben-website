@@ -1,0 +1,24 @@
+/* Theme only: the synthetic demo JS and CSP remain unchanged. */
+:root{--background:#f5f3ff;--foreground:#17112b;--surface:#fff;--muted:#514761;--line:#ddd0ef;--primary:#7c3aed;--primary-strong:#5b21b6;--accent:#962663;--royal-button:linear-gradient(105deg,#6526cf,#902b7e)}
+html{background:#f5f3ff;color-scheme:light}
+body,#demo>main{background:radial-gradient(at 10% 10%,#e7dcff,transparent 34rem),#f5f3ff;color:#17112b}
+#demo>main>section:first-child{isolation:isolate;position:relative;background:radial-gradient(at 12% 30%,#492477,transparent 60%),radial-gradient(at 85% 12%,#6c285c,transparent 55%),#17112b}
+#demo .text-primary{color:#6526c5}
+#demo :is(.bg-primary,button[aria-pressed=true]).text-white{background:var(--royal-button)}
+#demo .bg-primary:hover:not(:disabled){box-shadow:0 6px 21px #7c3aed55}
+#demo :is(.soft-card,.quiet-card){background:#ffffffe0;border:1px solid #ded0ed;box-shadow:0 14px 36px #2f144015;border-radius:18px;backdrop-filter:blur(10px)}
+#demo .rounded-\[8px\]{border-radius:12px}
+#demo :is(.bg-\[\#e8f3ef\],.bg-\[\#f4f7f5\],.bg-\[\#f1f5f3\],.bg-\[\#eef1ee\]){background:#eee6ff}
+#demo .hover\:bg-\[\#f8fbf9\]:hover{background:#f7f2ff}
+#demo :is(button,a,input):focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
+#demo input[type=date]{border:1px solid #cebce6;color:#26173e;min-height:44px}
+@media(prefers-reduced-motion:reduce){#demo *,#demo *::before{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+:root{--surface-soft:#eee6ff;--surface-warm:#f9f0ff;--primary-soft:#eadcff;--accent-strong:#b6498d}
+#demo .bg-white{background-color:#fff}
+#demo [class~="bg-white/94"]{background-color:#fffffff5}
+#demo :is(input:not([type=checkbox]),textarea,select){color:#221434;background-color:#fff;border-color:#bca9d5}
+#demo button[disabled]:not(.bg-primary){background:#eeeaf4;color:#61556f;opacity:1}
+#demo [class~="bg-[#f3f1eb]"]{background:#eeeaf4}
+#demo .icon-tile{background:#eadcff;color:#6526c5}
+#demo .gold-chip{color:#5b21a2;background:#f1e6ff;border-color:#decef3}
+#demo a.bg-primary:not(:disabled):hover,#demo button.bg-primary:not(:disabled):hover{background:linear-gradient(105deg,#6526cf,#a02b8a)}
