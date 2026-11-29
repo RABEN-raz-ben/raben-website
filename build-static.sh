@@ -68,3 +68,9 @@ cp "$growth/bookeasy/ocean.css" dist/bookeasy/ocean.css
 cp "$growth/bookeasy/join/index.html" "$growth/bookeasy/join/preview.js" dist/bookeasy/join/
 sed -i 's/מחיר השקה לעסקים: /הטבה למצטרפים עכשיו: /g;s/royal-aurora.css?v=barber-2/royal-aurora.css?v=ocean-1/g;s@</strong>\. השאירו פרטים ונחזור אליכם לגבי ההקמה\.@</strong>, במחיר שנשמר לשנתיים ממועד תחילת המנוי בתשלום. השאירו פרטים ונחזור אליכם לגבי ההקמה.@g' "$demo/index.html"
 grep -Fq 'href="/bookeasy/join/"' "$demo/index.html"
+# An optional contact number is serialized by the existing studio form.
+if ! grep -Fq 'type="tel"' dist/index.html; then
+  sed -i '/<label for="contact-message">/i\            <label for="contact-phone">מספר טלפון לחזרה (לא חובה)<input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="32"></label>' dist/index.html
+fi
+grep -Fq 'id="contact-phone" name="phone" type="tel"' dist/index.html
+grep -Fq 'id="contact-phone" name="phone" type="tel"' dist/bookeasy/join/index.html
