@@ -34,3 +34,13 @@ git apply "$entry/entry.patch"
 cp "$entry/entry-wall.webp" dist/assets/office/entry-doorway.webp
 cp "$entry/entry-wall-mobile.webp" dist/assets/office/entry-doorway-mobile.webp
 printf 'Verified RABEN reception wordmark framing.\n'
+
+# Add the approved BookEasy landing page and public discovery assets.
+growth='portfolio/growth'
+git apply --check "$growth/home.patch"
+git apply "$growth/home.patch"
+mkdir -p dist/bookeasy dist/assets
+cp "$growth/bookeasy/index.html" dist/bookeasy/index.html
+cp "$growth/robots.txt" "$growth/sitemap.xml" dist/
+cp "$growth/assets/"*.jpg dist/assets/
+printf 'Verified RABEN BookEasy landing overlay.\n'

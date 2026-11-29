@@ -1,0 +1,24 @@
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -15,6 +15,13 @@
+   <meta property="og:title" content="RABEN Studio">
+   <meta property="og:description" content="אתרים, אפליקציות וכלים לעסקים">
+   <meta property="og:type" content="website">
++  <link rel="canonical" href="https://raben-studio.onrender.com/">
++  <meta property="og:url" content="https://raben-studio.onrender.com/">
++  <meta property="og:image" content="https://raben-studio.onrender.com/assets/raben-share.jpg">
++  <meta property="og:image:width" content="1200">
++  <meta property="og:image:height" content="630">
++  <meta property="og:image:alt" content="הכניסה לסטודיו הדיגיטלי של ראבן">
++  <meta name="twitter:card" content="summary_large_image">
+ </head>
+ <body>
+   <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+@@ -115,6 +122,7 @@
+         </div>
+       </section>
+     </div>
++    <aside aria-label="מוצרי ראבן" style="padding:1rem 1.25rem;text-align:center;background:#191e18;color:#e6eadf"><a href="/bookeasy/" style="color:inherit">BookEasy · מערכת לקביעת תורים לעסקים קטנים</a></aside>
+   </main>
+   <dialog class="display-dialog" id="display-dialog" aria-labelledby="display-title">
+     <header class="display-top">
