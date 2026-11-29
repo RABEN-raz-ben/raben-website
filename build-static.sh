@@ -51,8 +51,13 @@ sed -i 's@<link rel="stylesheet" href="./demo.css">@<link rel="stylesheet" href=
 grep -Fq 'href="./royal-aurora.css"' "$demo/index.html"
 bash "$growth/bookeasy/barber-overlay.sh"
 # Route only opt-in BookEasy requests to the existing studio contact form.
-sed -i 's@<main id="demo"></main>@<main id="demo"></main><aside class="container-shell bookeasy-request" aria-labelledby="bookeasy-request-title"><div><h2 id="bookeasy-request-title">רוצים מערכת כזאת לעסק שלכם?</h2><p>השאירו פרטים ונחזור אליכם לגבי הקמה לעסק שלכם.</p></div><a href="/?product=bookeasy\#contact-room">אני רוצה כזה לעסק שלי</a></aside>@' "$demo/index.html"
+sed -i 's@<main id="demo"></main>@<main id="demo"></main><aside class="container-shell bookeasy-request" aria-labelledby="bookeasy-request-title"><div><h2 id="bookeasy-request-title">רוצים מערכת כזאת לעסק שלכם?</h2><p>מחיר השקה לעסקים: <strong>29 ₪ לחודש</strong>. השאירו פרטים ונחזור אליכם לגבי ההקמה. אין חיוב בשליחת הפנייה.</p></div><a href="/?product=bookeasy\#contact-room">אני רוצה כזה לעסק שלי</a></aside>@' "$demo/index.html"
 cat "$growth/bookeasy/contact-prefill.js" >> dist/contact.js
 grep -Fq '/?product=bookeasy#contact-room' "$demo/index.html"
 cp "$growth/bookeasy/barber-cover.webp" dist/assets/projects/bookeasy/image.webp
 cp "$growth/bookeasy/barber-mobile.webp" dist/assets/projects/mobile/bookeasy.webp
+# Version the updated assets so returning visitors see the barber fixture and product prefill.
+sed -i 's@src="./demo.js"@src="./demo.js?v=barber-2"@;s@href="./royal-aurora.css"@href="./royal-aurora.css?v=barber-2"@' "$demo/index.html"
+sed -i 's@src="contact.js"@src="contact.js?v=bookeasy-2"@' dist/index.html
+grep -Fq 'src="./demo.js?v=barber-2"' "$demo/index.html"
+grep -Fq 'src="contact.js?v=bookeasy-2"' dist/index.html
