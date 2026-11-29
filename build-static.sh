@@ -61,3 +61,10 @@ sed -i 's@src="./demo.js"@src="./demo.js?v=barber-2"@;s@href="./royal-aurora.css
 sed -i 's@src="contact.js"@src="contact.js?v=bookeasy-2"@' dist/index.html
 grep -Fq 'src="./demo.js?v=barber-2"' "$demo/index.html"
 grep -Fq 'src="contact.js?v=bookeasy-2"' dist/index.html
+# BookEasy has its own product-specific request screen; the legacy form route remains available.
+sed -i 's@/?product=bookeasy#contact-room@/bookeasy/join/@g' "$demo/index.html"
+mkdir -p dist/bookeasy/join
+cp "$growth/bookeasy/ocean.css" dist/bookeasy/ocean.css
+cp "$growth/bookeasy/join/index.html" "$growth/bookeasy/join/preview.js" dist/bookeasy/join/
+sed -i 's/מחיר השקה לעסקים: /הטבה למצטרפים עכשיו: /g;s/royal-aurora.css?v=barber-2/royal-aurora.css?v=ocean-1/g;s@</strong>\. השאירו פרטים ונחזור אליכם לגבי ההקמה\.@</strong>, במחיר שנשמר לשנתיים ממועד תחילת המנוי בתשלום. השאירו פרטים ונחזור אליכם לגבי ההקמה.@g' "$demo/index.html"
+grep -Fq 'href="/bookeasy/join/"' "$demo/index.html"
