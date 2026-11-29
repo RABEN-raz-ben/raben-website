@@ -49,3 +49,10 @@ demo='dist/assets/projects/bookeasy/demo'
 cp "$growth/bookeasy/demo-aurora.css" "$demo/royal-aurora.css"
 sed -i 's@<link rel="stylesheet" href="./demo.css">@<link rel="stylesheet" href="./demo.css"><link rel="stylesheet" href="./royal-aurora.css">@' "$demo/index.html"
 grep -Fq 'href="./royal-aurora.css"' "$demo/index.html"
+bash "$growth/bookeasy/barber-overlay.sh"
+# Route only opt-in BookEasy requests to the existing studio contact form.
+sed -i 's@<main id="demo"></main>@<main id="demo"></main><aside class="container-shell bookeasy-request" aria-labelledby="bookeasy-request-title"><div><h2 id="bookeasy-request-title">רוצים מערכת כזאת לעסק שלכם?</h2><p>השאירו פרטים ונחזור אליכם לגבי הקמה לעסק שלכם.</p></div><a href="/?product=bookeasy\#contact-room">אני רוצה כזה לעסק שלי</a></aside>@' "$demo/index.html"
+cat "$growth/bookeasy/contact-prefill.js" >> dist/contact.js
+grep -Fq '/?product=bookeasy#contact-room' "$demo/index.html"
+cp "$growth/bookeasy/barber-cover.webp" dist/assets/projects/bookeasy/image.webp
+cp "$growth/bookeasy/barber-mobile.webp" dist/assets/projects/mobile/bookeasy.webp
