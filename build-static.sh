@@ -85,3 +85,12 @@ sed -i '/<button class="solid-link" type="submit">שלחו פנייה/i\        
 sed -i '/<aside aria-label="מוצרי ראבן"/s@</aside>@ <span aria-hidden="true"> · </span><a href="/privacy/" style="color:inherit">פרטיות</a> <span aria-hidden="true"> · </span><a href="/accessibility/" style="color:inherit">נגישות</a></aside>@' dist/index.html
 grep -Fq 'id="studio-privacy-note"' dist/index.html
 grep -Fq 'id="bookeasy-privacy-note"' dist/bookeasy/join/index.html
+
+# BookEasy opens its product homepage from every portfolio entry; demos require opt-in.
+sed -i 's@href="assets/projects/bookeasy/index.html" data-project="bookeasy"\([^>]*\) aria-haspopup="dialog"@href="/bookeasy/" data-project="bookeasy"\1@g;s@src="projects.js"@src="projects.js?v=bookeasy-home-2"@' dist/index.html
+[ "$(grep -o 'href="/bookeasy/" data-project="bookeasy"' dist/index.html | wc -l | tr -d ' ')" = 2 ]
+sed -i '/link.setAttribute("aria-haspopup", "dialog");/s@link.setAttribute@if (original.dataset.project !== "bookeasy") link.setAttribute@' dist/projects.js
+sed -i 's@if (!link || event.defaultPrevented@if (!link || link.dataset.project === "bookeasy" || event.defaultPrevented@' dist/projects.js
+grep -Fq 'link.dataset.project === "bookeasy" || event.defaultPrevented' dist/projects.js
+sed -i 's@<main id="demo"></main>@<a class="container-shell bookeasy-home-link" href="/bookeasy/" style="display:block;padding-block:.6rem;color:#9eefff">חזרה לדף הבית של BookEasy</a><main id="demo"></main>@' "$demo/index.html"
+grep -Fq 'href="/bookeasy/"' "$demo/index.html"
