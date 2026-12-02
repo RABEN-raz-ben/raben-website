@@ -1,5 +1,5 @@
-@font-face{font-family:Rubik;src:url("assets/rubik.ttf") format("truetype");font-weight:300 900;font-display:swap}
-@font-face{font-family:"Frank Ruhl";src:url("assets/frank-ruhl.ttf") format("truetype");font-weight:300 900;font-display:swap}
+@font-face{font-family:Rubik;src:url("assets/rubik.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Frank Ruhl";src:url("assets/frank-ruhl.woff2") format("woff2");font-weight:300 900;font-display:swap}
 :root{font-family:Rubik,Arial,sans-serif;--serif:"Frank Ruhl",David,Georgia,serif;--mono:Consolas,"Courier New",monospace;color:#f6f2e6;background:#191e18}
 *{box-sizing:border-box}
 body{margin:0;min-width:280px}

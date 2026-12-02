@@ -2,14 +2,11 @@
   "use strict";
   const byId = id => document.getElementById(id);
   const trail = byId("office-journey"), world = byId("office-world"), surface = byId("scene-surface");
-  const poster = byId("office-poster"), mobileSource = poster.parentElement.querySelector("source");
-  const phone = matchMedia("(max-width:680px)");
-  const nextPoster = document.createElement("img");
-  nextPoster.alt = "";
-  nextPoster.decoding = "async";
-  nextPoster.className = "walk-poster";
-  nextPoster.hidden = true;
-  surface.append(nextPoster);
+  const bar = document.querySelector(".studio-bar");
+  const tourButton = byId("tour-toggle");
+  const tourLabel = tourButton.querySelector("span");
+  const tourStatus = byId("tour-status");
+  const helpStatus = byId("tour-help-status");
   const stages = [...trail.querySelectorAll(".station")], nav = [...document.querySelectorAll(".studio-nav a")];
   const table = byId("table-pin"), doors = [...world.querySelectorAll("[data-door]")];
   const plates = [...world.querySelectorAll(".project-plate")];
@@ -28,8 +25,8 @@
   }
   const dial = world.querySelector(".look-dial"), reduce = matchMedia("(prefers-reduced-motion:reduce)");
   const stillControl=byId("static-view");
-  let preferStill=false;
-  const still=()=>reduce.matches || preferStill;
+  let tourRequested=false;
+  const still=()=>!tourRequested || reduce.matches;
   const rooms = {
     // The floor contacts of the photographed metal jambs locate the lobby
     // camera. Its lens direction and the other two standing points stay fixed.
@@ -48,9 +45,10 @@
   const itinerary = stages.map(stage=>stage.dataset.room),legs=itinerary.slice(1);
   const clamp = n => Math.max(0,Math.min(1,n));
   const ease = n => {const x=clamp(n);return x*x*(3-2*x);};
-  let stops=[],frame=0,active=-1,engine=null,loading=false,failed=false,posterRoom="";
+  let stops=[],frame=0,active=-1,engine=null,failed=false;
+  let pendingTour=null, loadMessage="";
   let yawOffset=0,pitchOffset=0,lookOrigin=0,activeTable="";
-  document.body.classList.add("office-enhanced");
+  tourButton.hidden = false;
   function drawSoon(){if(!frame)frame=requestAnimationFrame(draw);}
   function measure(){
     if(trail.hidden)return;
@@ -63,60 +61,43 @@
     nav.forEach((a,i)=>{if(i===index)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
     world.dataset.room=stages[index].dataset.room;
   }
-  function mobilePhoto(room) {
-    const file = room==="lobby" ? "entry-doorway-mobile" : room==="projects" ? "projects-still" : room+"-detail";
-    return "assets/office/"+file+".webp";
-  }
-  function setPoster(room){
-    if(posterRoom===room)return;
-    posterRoom=room;
-    const file=room==="lobby"?"entry-doorway":room==="projects"?"projects-still":room+"-detail";
-    const source="assets/office/"+file+".webp";
-    mobileSource.srcset=room==="lobby"?"assets/office/entry-doorway-mobile.webp":source;
-    poster.src=source;
-  }
-  function paintPhonePosters(from, to, progress) {
-    // Keep the four real room photographs usable when WebGL isn't available.
-    // Blend their perspective pans continuously with scroll; no motion on opt-out.
-    const moving = from !== to && progress > .005 && progress < .995;
-    const mix = ease((progress-.16)/.74);
-    const reveal = moving && mix > 0;
-    setPoster(progress >= .995 ? to : from);
-    nextPoster.hidden = !reveal;
-    surface.classList.toggle("poster-walking", moving);
-    if (moving) {
-      if (nextPoster.getAttribute("src") !== mobilePhoto(to)) nextPoster.src = mobilePhoto(to);
-      surface.style.setProperty("--walk-blend", mix.toFixed(3));
-      surface.style.setProperty("--walk-away", (1 + .16*progress).toFixed(3));
-      surface.style.setProperty("--walk-arrive", (1 + .105*(1-progress)).toFixed(3));
-      surface.style.setProperty("--walk-away-x", (-4.5*progress).toFixed(2)+"%");
-      surface.style.setProperty("--walk-arrive-x", (4.5*(1-progress)).toFixed(2)+"%");
-      projectControls.forEach(el=>el.hidden=true);
-    } else {
-      placeStillPrints(progress >= .995 ? to : from);
+  function setMode() {
+    const spatial = Boolean(engine && !failed && !still());
+    const room = stages[Math.max(0, active)];
+    const changed = spatial !== (world.dataset.mode === "spatial");
+    document.body.classList.toggle("office-enhanced", spatial);
+    world.dataset.mode = spatial ? "spatial" : "still";
+    if (engine) engine.canvas.hidden = !spatial;
+    dial.hidden = !spatial;
+    surface.tabIndex = spatial ? 0 : -1;
+    if (!spatial) {
+      table.hidden = true;
+      [...doors, ...projectControls].forEach(control => control.hidden = true);
     }
-  }
-  function placeStillPrints(room){
-    if(room!=="projects"){projectControls.forEach(el=>el.hidden=true);return;}
-    const w=surface.clientWidth,h=surface.clientHeight,scale=Math.max(w/1536,h/1024);
-    const shiftX=(w-1536*scale)*(phone.matches?.28:.5),shiftY=(h-1024*scale)*.5;
-    for(const {element,pixels} of printRegions){
-      const [[x,y],,[right,bottom]]=pixels;
-      Object.assign(element.style,{left:shiftX+x*scale+"px",top:shiftY+y*scale+"px",
-        width:(right-x)*scale+"px",height:(bottom-y)*scale+"px",clipPath:"none"});
-      element.hidden=false;
+    const unavailable = failed || reduce.matches;
+    const message = failed ? "הסיור לא זמין במכשיר זה. אפשר לעבור בין החדרים בניווט." :
+      reduce.matches ? "תמונות החדרים מוצגות בהתאם להגדרת התנועה המופחתת במכשיר." :
+      pendingTour && tourRequested ? "טוענים את הסיור…" : loadMessage;
+    tourStatus.textContent = message;
+    helpStatus.textContent = message;
+    tourLabel.textContent = tourRequested && !unavailable ? "יציאה מהסיור" : "סיור במשרד";
+    tourButton.disabled = unavailable;
+    tourButton.setAttribute("aria-pressed", String(tourRequested && !unavailable));
+    stillControl.checked = tourRequested && !unavailable;
+    stillControl.disabled = unavailable;
+    if (changed) {
+      measure();
+      room.scrollIntoView({block:"start", behavior:"instant"});
     }
-  }
-  function setMode(){
-    const spatial=Boolean(engine && !failed && !still());
-    stillControl.checked=still() || (failed && !phone.matches);
-    stillControl.disabled=reduce.matches || (failed && !phone.matches);
-    world.dataset.mode=spatial?"spatial":"still";
-    if(engine)engine.canvas.hidden=!spatial;
-    dial.hidden=!spatial;
-    surface.tabIndex=spatial?0:-1;
-    if(!spatial){table.hidden=true;[...doors,...projectControls].forEach(el=>el.hidden=true);}
     drawSoon();
+  }
+
+  function requestTour(value) {
+    tourRequested = value && !reduce.matches && !failed;
+    loadMessage = "";
+    if (!tourRequested) pendingTour?.abort();
+    setMode();
+    if (tourRequested) initialize();
   }
   function draw(){
     frame=0;if(trail.hidden || !stops.length)return;
@@ -129,37 +110,73 @@
     const interval=Math.max(1,stops[next]-stops[section]-hold-.06*innerHeight);
     const progress=next===section?0:clamp((y-stops[section]-hold)/interval);
     const nearest=progress>.53?next:section;
-    setNav(nearest);
-    if ((!engine || failed) && phone.matches && !still()) {
-      paintPhonePosters(itinerary[section], itinerary[next], progress);
+    if (!engine || failed || still()) {
+      // Static pages use the fixed navigation height as their reading position.
+      const readingY = y + bar.offsetHeight + 24;
+      const reached = stops.filter(top => top <= readingY).length - 1;
+      setNav(Math.max(0, reached));
       return;
     }
-    nextPoster.hidden = true;
-    surface.classList.remove("poster-walking");
-    setPoster(itinerary[nearest]);
-    if(!engine || failed || still()){placeStillPrints(itinerary[nearest]);return;}
+    setNav(nearest);
     const leg=Math.min(section,legs.length-1);
     engine.paint(legs[leg],section===legs.length?1:progress,section+progress);
   }
-  function script(src){
-    return new Promise((resolve,reject)=>{
-      const element=document.createElement("script");element.src=src;
-      element.onload=resolve;element.onerror=reject;document.head.append(element);
+  function loadScript(src, signal) {
+    return new Promise((resolve, reject) => {
+      const element = document.createElement("script");
+      element.src = src;
+      function abort() {
+        element.remove();
+        reject(new Error("Tour load stopped"));
+      }
+      signal.addEventListener("abort", abort, {once:true});
+      element.onload = () => { signal.removeEventListener("abort", abort); resolve(); };
+      element.onerror = () => { signal.removeEventListener("abort", abort); element.remove(); reject(new Error(src)); };
+      document.head.append(element);
     });
   }
-  async function initialize(){
-    if(loading || engine || failed || still() || trail.hidden)return;
-    loading=true;
+
+  async function initialize() {
+    if (pendingTour || engine || failed || still()) return;
+    const attempt = new AbortController();
+    pendingTour = attempt;
+    setMode();
+    const timer = setTimeout(() => attempt.abort(), 10000);
     let context;
-    try{
-      const canvas=document.createElement("canvas");
-      const options={alpha:false,antialias:false,powerPreference:"low-power"};
-      context=canvas.getContext("webgl2",options) || canvas.getContext("webgl",options);
-      if(!context){failed=true;return;}
-      await Promise.all([script("vendor/three-160.min.js"),script("photographic-studio.js")]);
-      engine=await buildWorld(window.THREE,canvas,context);
-    }catch{failed=true;context?.getExtension("WEBGL_lose_context")?.loseContext();}
-    finally{loading=false;setMode();}
+    try {
+      const canvas = document.createElement("canvas");
+      const options = {alpha:false, antialias:false, powerPreference:"low-power"};
+      context = canvas.getContext("webgl2", options) || canvas.getContext("webgl", options);
+      if (!context) {failed = true; return;}
+      const stopped = new Promise((_, reject) => attempt.signal.addEventListener("abort", () => reject(new Error("Tour load stopped")), {once:true}));
+      const build = async () => {
+        await Promise.all([
+          window.THREE || loadScript("vendor/three-160.min.js", attempt.signal),
+          window.createPhotographicStudio || loadScript("photographic-studio.js?v=studio-3", attempt.signal)
+        ]);
+        if (attempt.signal.aborted) throw new Error("Tour load stopped");
+        return buildWorld(window.THREE, canvas, context);
+      };
+      const ready = await Promise.race([build(), stopped]);
+      if (attempt.signal.aborted || still()) return;
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.addEventListener("webglcontextlost", event => {
+        event.preventDefault(); failed = true; setMode();
+      });
+      surface.append(canvas);
+      engine = ready;
+    } catch {
+      if (tourRequested) loadMessage = "הסיור לא נטען. אפשר להפעיל אותו שוב או להמשיך בין החדרים.";
+      tourRequested = false;
+    } finally {
+      clearTimeout(timer);
+      if (!engine) {
+        attempt.abort();
+        context?.getExtension("WEBGL_lose_context")?.loseContext();
+      }
+      pendingTour = null;
+      setMode();
+    }
   }
   async function buildWorld(T,canvas,context){
     const renderer = new T.WebGLRenderer({canvas,context,antialias:false,alpha:false,powerPreference:"low-power"});
@@ -183,9 +200,7 @@
       const p=[start.pos,...end.path,end.pos].map(toVec);
       paths[id]={previous,curve:new T.CatmullRomCurve3(p,false,"centripetal"),from:facing(p[0],toVec(start.view||start.look)),to:facing(p.at(-1),toVec(end.look))};
     }
-    const photo=await window.createPhotographicStudio(T,scene,rooms,drawSoon);
-    canvas.setAttribute("aria-hidden","true");surface.append(canvas);
-    canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();failed=true;setMode();});
+    const photo=await window.createPhotographicStudio(T,scene,rooms,drawSoon,stages[Math.max(0,active)].dataset.room);
     let w=0,h=0,selected="";
     const entryAim=facing(toVec(rooms.lobby.pos),toVec(rooms.lobby.look));
     function resize(){
@@ -338,67 +353,54 @@
   function endGrip(){grip=null;world.classList.remove("is-dragging");}
   surface.addEventListener("pointercancel",endGrip);surface.addEventListener("pointerup",endGrip);
   surface.addEventListener("pointerleave",()=>{if(!grip?.held)endGrip();});
-  let guidedFrame=0;
-  function stopGuidedWalk(){if(guidedFrame)cancelAnimationFrame(guidedFrame);guidedFrame=0;}
-  function jumpTo(id,animate=false){
-    const section=byId(id);
-    if(!section)return;
-    stopGuidedWalk();
-    section.focus({preventScroll:true});
-    const start=scrollY, distance=section.getBoundingClientRect().top;
-    if(!animate || still() || Math.abs(distance)<3){
-      section.scrollIntoView({block:"start",behavior:"instant"});drawSoon();return;
-    }
-    // Only clicking a door starts a timed move. Wheel, touch, a key or the
-    // scrollbar immediately returns control to the visitor's native scroll.
-    const duration=Math.min(2350,Math.max(700,1550*Math.abs(distance)/innerHeight));
-    const began=performance.now();
-    function walk(now){
-      const t=clamp((now-began)/duration);
-      scrollTo({top:start+distance*ease(t),behavior:"instant"});drawSoon();
-      guidedFrame=t<1?requestAnimationFrame(walk):0;
-    }
-    guidedFrame=requestAnimationFrame(walk);
-  }
   table.addEventListener("click",()=>{
     if(activeTable==="showroom"){window.RabenShowroom.open();return;}
     if(activeTable==="contact"){
-      jumpTo("contact-room");
+      location.hash = "contact-room";
       if (innerWidth > 680) byId("contact-name")?.focus({preventScroll:true});
     }
   });
-  function route(){
-    if(location.hash==="#control-room")history.replaceState(null,"","#projects-room");
-    const hash=location.hash.slice(1);
-    document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());
-    measure();initialize();
-    const id=hash==="lobby"?"home":hash;
-    if(stages.some(s=>s.id===id))jumpTo(id);
+  function followRoom() {
+    const aliases = {"#control-room":"projects-room", "#lobby":"home"};
+    const legacyRoom = aliases[location.hash];
+    if (legacyRoom) {
+      history.replaceState(history.state, "", "#" + legacyRoom);
+      const target = byId(legacyRoom);
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start", behavior:"instant"});
+    }
+    yawOffset = pitchOffset = 0;
+    document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
+    measure();
   }
-  document.addEventListener("click",e=>{
-    const a=e.target.closest("a[href^='#']");
-    if(!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button!==0)return;
-    const id=a.hash.slice(1);
-    if(!stages.some(s=>s.id===id) || trail.hidden)return;
-    e.preventDefault();
-    if(location.hash!==a.hash)history.pushState(null,"",a.hash);
-    document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());
-    yawOffset=pitchOffset=0;
-    jumpTo(id,a.matches("#start-journey,.door-pin,.next-room") || (phone.matches && a.closest(".studio-nav")));
+  byId("help-open").onclick = () => byId("help").showModal();
+  byId("help-close").onclick = () => byId("help").close();
+  tourButton.addEventListener("click", () => requestTour(!tourRequested));
+  stillControl.addEventListener("change", () => requestTour(stillControl.checked));
+  reduce.addEventListener("change", () => {
+    if (reduce.matches) requestTour(false);
+    else setMode();
   });
-  byId("help-open").onclick=()=>byId("help").showModal();
-  byId("help-close").onclick=()=>byId("help").close();
-  window.addEventListener("hashchange",route);
-  ["wheel","pointerdown","touchstart","keydown"].forEach(type=>window.addEventListener(type,stopGuidedWalk,{capture:true,passive:true}));
-  window.addEventListener("scroll",drawSoon,{passive:true});
-  window.addEventListener("resize",measure,{passive:true});
-  phone.addEventListener("change",setMode);
-  const sizeObserver=new ResizeObserver(measure);stages.forEach(stage=>sizeObserver.observe(stage));
-  reduce.addEventListener("change",()=>{stopGuidedWalk();setMode();initialize();});
-  stillControl.addEventListener("change",()=>{
-    preferStill=stillControl.checked;
-    setMode();initialize();
+  document.addEventListener("click", event => {
+    const link = event.target.closest("dialog[open] a");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (link.origin !== location.origin || link.pathname !== location.pathname) return;
+    const room = stages.find(stage => "#" + stage.id === link.hash);
+    if (!room) return;
+    // The hash can already identify this room after the visitor scrolled away.
+    // Close the modal before native anchor navigation, including repeat visits.
+    document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
+    room.focus({preventScroll:true});
   });
-  document.addEventListener("toggle",drawSoon,true);
-  setMode();route();document.fonts.ready.then(measure);
+  window.addEventListener("hashchange", followRoom);
+  window.addEventListener("scroll", drawSoon, {passive:true});
+  window.addEventListener("resize", measure, {passive:true});
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(measure);
+    stages.forEach(stage => observer.observe(stage));
+  }
+  setMode();
+  followRoom();
+  document.fonts.ready.then(measure);
 })();

@@ -1,6 +1,6 @@
 /* Four spherical photographs share one floor plan. The glass reception
    opening and the two timber/metal jambs occlude all views beyond them. */
-window.createPhotographicStudio = async function (THREE, scene, rooms, repaint) {
+window.createPhotographicStudio = async function (THREE, scene, rooms, repaint, initialRoom) {
   "use strict";
   const ids = Object.keys(rooms);
   const folder = "assets/office/";
@@ -41,35 +41,25 @@ window.createPhotographicStudio = async function (THREE, scene, rooms, repaint) 
   ];
   // Forward depth of the nearest table feet, measured from the showroom
   // panorama using the known eye height and the angle down to the slab.
-  const [smallViews, firstPanorama, firstDetail, showroomPanorama, showroomDetail] = await Promise.all([
-    Promise.all(ids.map(id => loadMap(id + "-small.webp", true))),
-    loadMap("lobby.webp",true).catch(() => null),
-    loadMap("lobby-detail.webp").catch(() => null),
-    loadMap("showroom.webp",true).catch(() => null),
-    loadMap("showroom-detail.webp").catch(() => null)
-  ]);
-  const stations = new Map(ids.map((id, index) => {
+  const firstView = await loadMap(initialRoom + "-small.webp", true);
+  const stations = new Map(ids.map(id => {
     const {pos, look} = rooms[id];
     return [id, {
       id, eye: new THREE.Vector3(...pos), heading: Math.atan2(look[0]-pos[0], pos[2]-look[2]),
       lower: new THREE.Vector3(...walls[id][0]), upper: new THREE.Vector3(...walls[id][1]),
-      small: smallViews[index], panorama: null, detail: null, loading: false
+      small: id === initialRoom ? firstView : null, panorama: null, detail: null, detailRequested: false
     }];
   }));
   let source = stations.get("lobby"), destination = source;
   let crossing=false, pendingTextures=false;
-  source.panorama = firstPanorama;
-  source.detail = firstDetail;
-  stations.get("showroom").panorama = showroomPanorama;
-  stations.get("showroom").detail = showroomDetail;
   const wing=["showroom","projects","contact"].map(id=>stations.get(id));
   const uniforms = {
     receptionPlanes:{value:receptionPassage}, daylight:{value:0},
     dividers:{value:[rooms.projects,rooms.contact].map(room=>new THREE.Vector4(...room.opening))},
     wingEye:{value:wing.map(s=>s.eye)},wingLo:{value:wing.map(s=>s.lower)},wingHi:{value:wing.map(s=>s.upper)},
     wingHead:{value:wing.map(s=>s.heading)},roomA:{value:-1},roomB:{value:0},
-    neighborMap:{value:wing[1].small},meetingMap:{value:wing[2].small},
-    galleryPrint:{value:wing[1].small},hasPrint:{value:0},oak:{value:await loader.loadAsync("assets/oak.webp")}
+    neighborMap:{value:firstView},meetingMap:{value:firstView},
+    galleryPrint:{value:firstView},hasPrint:{value:0},oak:{value:await loader.loadAsync("assets/oak.webp")}
   };
   for (const side of ["A","B"]) {
     for (const key of ["pano","detail","hasDetail","eye","heading","lower","upper"]) uniforms[key+side] = {value: null};
@@ -266,8 +256,8 @@ window.createPhotographicStudio = async function (THREE, scene, rooms, repaint) 
   }
 
   function bind(station, side) {
-    uniforms["pano"+side].value = station.panorama || station.small;
-    uniforms["detail"+side].value = station.detail || station.small;
+    uniforms["pano"+side].value = station.panorama || station.small || firstView;
+    uniforms["detail"+side].value = station.detail || station.small || firstView;
     uniforms["hasDetail"+side].value = Number(Boolean(station.detail));
     uniforms["eye"+side].value = station.eye;
     uniforms["heading"+side].value = station.heading;
@@ -278,25 +268,29 @@ window.createPhotographicStudio = async function (THREE, scene, rooms, repaint) 
     if(crossing){pendingTextures=true;return;}
     pendingTextures=false;bind(source,"A");bind(destination,"B");
     const neighbor=source.id==="lobby"?wing[1]:wing[0];
-    uniforms.neighborMap.value=neighbor.panorama || neighbor.small;
-    uniforms.meetingMap.value=wing[2].panorama || wing[2].small;
+    uniforms.neighborMap.value=neighbor.panorama || neighbor.small || firstView;
+    uniforms.meetingMap.value=wing[2].panorama || wing[2].small || firstView;
     repaint();
   }
+  function prepareSmall(station) {
+    if (station.small || station.smallRequested) return;
+    station.smallRequested = true;
+    loadMap(station.id + "-small.webp", true).then(texture => {
+      station.small = texture;
+      sync();
+    }).catch(() => {});
+  }
   function prepare(station) {
-    if (station.loading || (station.panorama && station.detail)) return;
-    station.loading = true;
-    const requests = [];
-    for (const [key,suffix,repeat] of [["panorama",".webp",true],["detail","-detail.webp",false]]) {
-      if (station[key]) continue;
-      const request = loadMap(station.id+suffix,repeat).then(texture => {
+    if (station.detailRequested) return;
+    station.detailRequested = true;
+    prepareSmall(station);
+    for (const [key, suffix, repeat] of [["panorama", ".webp", true], ["detail", "-detail.webp", false]]) {
+      loadMap(station.id + suffix, repeat).then(texture => {
         station[key] = texture;
         sync();
-      });
-      requests.push(request);
+      }).catch(() => {});
     }
-    // The complete low-resolution sphere stays available if a detail file
-    // cannot be decoded. A later visit can retry that file.
-    Promise.allSettled(requests).then(() => {station.loading=false;});
+    if (station.id === "projects") sharpenBoard();
   }
   function select(fromId,toId) {
     source = stations.get(fromId); destination = stations.get(toId);
@@ -304,16 +298,16 @@ window.createPhotographicStudio = async function (THREE, scene, rooms, repaint) 
     uniforms.roomA.value=wing.indexOf(source);
     uniforms.roomB.value=wing.indexOf(destination);
     sync();
-    prepare(source);
-    prepare(destination);
-    if(source===wing[1] || destination===wing[1])sharpenBoard();
+    // The neighboring low-resolution view is visible through the open doorway.
+    prepareSmall(source);
+    prepareSmall(destination);
   }
   return {select, blend(amount, light) {
     uniforms.daylight.value=light;
     // Keep the panorama pair fixed while the eye passes the physical jamb.
     crossing=amount>.13 && amount<.94;
     if(!crossing && pendingTextures)sync();
-    if(amount>.43 && destination===wing[0])prepare(wing[1]);
-    if(amount>.43 && destination===wing[1])prepare(wing[2]);
+    if (amount < .85) prepare(source);
+    if (amount > .12) prepare(destination);
   }};
 };

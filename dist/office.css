@@ -19,12 +19,12 @@ body{background:var(--ink)}
 .office-journey{isolation:isolate;position:relative}
 .office-world{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;direction:ltr;pointer-events:none;background:#191d17}
 .office-enhanced .office-world{display:block}
+.scene-surface:focus-visible{outline-offset:-8px;box-shadow:inset 0 0 0 3px #1b2119}
 .scene-surface,.office-pins{position:absolute;inset:0;direction:ltr}
 .scene-surface{pointer-events:auto;touch-action:pan-y pinch-zoom}
 .office-world[data-mode=spatial] .scene-surface{cursor:grab}
 .office-world.is-dragging .scene-surface{cursor:grabbing}
-.scene-surface canvas,.office-poster,.office-poster img{width:100%;height:100%;display:block;position:absolute;inset:0}
-.office-poster img{object-fit:cover;object-position:50% 50%}
+.scene-surface canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
 .office-pins{z-index:3;pointer-events:none;overflow:hidden}
 .office-pin{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;display:block;width:44px;height:44px;color:#fff;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 .office-pin:focus-visible{outline:3px solid #f2d783;outline-offset:3px;border-radius:50%}
@@ -42,13 +42,14 @@ body{background:var(--ink)}
 .station[data-room=showroom]{--scene:url("assets/office/showroom-detail.webp")}
 .station[data-room=contact]{--scene:url("assets/office/contact-detail.webp")}
 .office-enhanced .station{background:none}
-.station+.station{margin-top:48vh;margin-top:48svh}
+.office-enhanced .station+.station{margin-top:48svh}
 .office-enhanced .station::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(270deg,#10170ff2 0%,#151c14e0 22%,#181f1688 40%,#20241c19 61%,transparent 75%);mask-image:linear-gradient(to bottom,transparent,black 17%,black 84%,transparent)}
 .office-enhanced .entrance::before{mask-image:linear-gradient(to bottom,black 84%,transparent)}
 .office-enhanced .final-station::before{mask-image:linear-gradient(to bottom,transparent,black 15%)}
 .station-copy{width:min(100%,420px);min-width:0;justify-self:start;pointer-events:none;color:var(--chalk)}
 .station-copy a,.station-copy button,.station-copy input,.station-copy select,.station-copy textarea,.studio-form,.exhibit-list{pointer-events:auto}
 .station:focus{outline:none}
+.station:focus-visible .room-sign{outline:2px solid #e5ce82;outline-offset:5px;width:fit-content}
 .entrance .station-copy{width:min(100%,500px)}
 .room-sign{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#f1e4bb;font-weight:500;font-size:13px;line-height:1.4}
 .room-sign span{font:500 11px/1 var(--mono);letter-spacing:.11em}
@@ -132,9 +133,55 @@ body{background:var(--ink)}
 #mail-status[data-state=success]{color:#e1f3d4}
 #mail-status[data-state=error]{color:#ffd7c0}
 
-/* The static portrait starts at the same wall edge as the 3D entry. */
-.office-world[data-room=lobby] .office-poster img[src*="entry-doorway"]{object-position:left center}
-.entrance{background-position:left center}
-@media (max-width:680px){
-  .entrance{--scene:url("assets/office/entry-doorway-mobile.webp");background-position:left var(--phone-header)}
+/* The ordinary document remains usable before or without the optional tour. */
+.studio-bar{display:grid;grid-template-columns:minmax(max-content,1fr) auto auto}
+.studio-logo{grid-column:1;grid-row:1;justify-self:start}
+#help-open{grid-column:2;grid-row:1;min-width:44px;min-height:44px}
+.studio-nav{grid-column:3;grid-row:1}
+.station{isolation:isolate}
+.room-photo,.room-photo img{display:block}
+.room-photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.room-photo img{width:100%;height:100%;object-fit:cover}
+.entrance .room-photo img{object-position:left 52%}
+body:not(.office-enhanced) .station::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(270deg,#121b13f7 0%,#171f16dc 24%,#17201794 44%,#17201715 66%,transparent 84%);
+}
+body:not(.office-enhanced) .station+.station{margin-top:0;border-top:1px solid #56604c}
+body:not(.office-enhanced) .station-copy{pointer-events:auto}
+.entrance-visual{display:contents}
+.tour-toggle{
+  position:absolute;inset:auto auto clamp(28px,5.4vh,64px) clamp(20px,4vw,80px);z-index:1;
+  display:inline-flex;align-items:center;gap:9px;pointer-events:auto;
+  min-height:44px;padding:8px 16px;color:#fff6df;background:#20281e;border:1px solid #d9c48e;
+  font-size:15px;font-weight:550;border-radius:2px;
+}
+.tour-toggle:hover{background:#3a4634}
+.tour-status:not(:empty){position:absolute;bottom:1rem;left:clamp(20px,4vw,80px);max-width:28ch;background:#182118;color:#fff4d6;font-size:13px;padding:4px 8px}
+.tour-status:empty{display:none}
+#tour-help-status{font-size:14px}
+#tour-help-status:empty{display:none}
+.office-enhanced .room-photo{display:none}
+.office-enhanced .station{isolation:auto}
+.room-sign::before{content:"";width:25px;height:1px;flex:none;background:#d6c38b}
+.studio-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:16px clamp(20px,5vw,96px);border-top:1px solid #666b59;background:#191e18;color:#eee9d9}
+.studio-footer nav{display:flex;gap:22px}
+.studio-footer a{display:inline-flex;align-items:center;gap:.25em;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+
+@media(min-width:681px){
+  body:not(.office-enhanced) .entrance{
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);
+    align-items:stretch;padding:0;min-height:clamp(600px,94svh,920px);background:#1b231b;
+  }
+  body:not(.office-enhanced) .entrance::before{content:none}
+  body:not(.office-enhanced) .entrance .station-copy{
+    width:100%;max-width:700px;align-self:center;justify-self:center;
+    padding:clamp(94px,12vh,128px) clamp(25px,4.2vw,90px) clamp(35px,7vh,84px);
+  }
+  body:not(.office-enhanced) .entrance-visual{display:block;position:relative;isolation:isolate}
+  body:not(.office-enhanced) .entrance .room-photo{z-index:0}
+  body:not(.office-enhanced) .entrance .room-photo img{object-position:48% 54%}
+  body:not(.office-enhanced) .station:not(.entrance) .station-copy{
+    background:#20281e;padding:clamp(16px,2vw,32px);border-inline-start:2px solid #af9c70;
+  }
 }
