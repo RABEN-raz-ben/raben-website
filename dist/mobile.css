@@ -1,41 +1,41 @@
-/* Layout of the room sections on small screens. */
-:root{--phone-header:92px;--phone-panel:#20271f;--phone-rule:#56604b}
-.studio-bar{height:var(--phone-header);grid-template-columns:1fr auto;grid-template-rows:46px 46px;gap:0;padding-inline:16px}
-.studio-logo{grid-column:1;grid-row:1}
-.studio-logo b{font-size:27px}
-#help-open{grid-column:2;grid-row:1;width:44px;height:44px;border:0}
-.studio-nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #4c5243;font-size:14px}
-.studio-nav a{padding-inline:2px;min-height:44px}
-.studio-nav a[aria-current]::after{inset-inline:12px}
-.office-journey{padding-top:var(--phone-header)}
-.station{scroll-margin-top:var(--phone-header)}
-body .office-trail .station{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0;background:#1b221b}
-body .office-trail .station::before{content:none}
-body .office-trail .station-copy{order:0;width:100%;max-width:36rem;margin-inline:auto;padding:26px 20px}
-body .office-trail .entrance .station-copy{padding-block:24px 22px}
-body .office-trail .entrance-visual{position:relative;display:block;width:100%;order:1}
-body .office-trail .room-photo{position:relative;inset:auto;z-index:auto;order:1;width:100%;height:clamp(165px,48vw,265px)}
-body .office-trail .entrance .room-photo img{object-position:50% 46%}
-body .office-trail .station+.station{margin:0}
-body .office-trail #showroom{padding:0}
-.room-sign{font-size:13px;margin-bottom:11px}
-.station h1{font-size:clamp(35px,8.5vw,50px);line-height:1.02}
-.station h2,.projects-station h2,.final-station h2{font-size:clamp(33px,8.4vw,47px)}
-.station h1 em,.station h2 em{display:inline}
-.station .purpose{font-size:16px;line-height:1.5;margin-top:10px;color:#f1eee4;text-shadow:none}
-.entrance-actions{flex-wrap:wrap;gap:10px 20px;margin-top:16px}
-.entrance-actions a,.next-room,.project-exits .next-room{min-height:44px;font-size:15px}
-.entrance-visual .tour-toggle{inset:auto auto 12px 14px}
-.project-gallery-open{min-height:48px}
-.station .project-list{margin-top:10px}
-.project-list a{min-height:51px}
-.project-list a strong{font-size:20px}
-.project-exits{gap:8px;flex-wrap:wrap}
-.project-gallery-scroll,.project-about{overscroll-behavior:contain;padding-bottom:max(24px,env(safe-area-inset-bottom))}
-.project-gallery-bar,.project-mast{padding-top:max(11px,env(safe-area-inset-top))}
-.project-gallery-bar button,#project-close,.project-case-picker button,#project-case-open{min-height:44px}
-#studio-contact .contact-fields{grid-template-columns:minmax(0,1fr)}
-#studio-contact input:not([type=hidden]):not([tabindex]){height:46px}
-#studio-contact .solid-link{width:100%}
-.studio-footer{padding-block:10px}
-.studio-footer nav{gap:18px}
+/* Small screens share the product-led layout and keyboard-accessible navigation. */
+:root { --display-pad:clamp(16px,5vw,30px); }
+.studio-bar { min-height:0; display:grid; grid-template-columns:1fr; gap:0; padding-inline:var(--display-pad); }
+.studio-logo { min-height:45px; gap:11px; }
+.studio-logo b { font-size:27px; }
+.studio-logo>span { font-size:10px; }
+.studio-nav { justify-content:space-between; gap:5px; border-top:1px solid var(--line); }
+.studio-nav a { min-height:44px; padding-inline:4px; font-size:15px; }
+.studio-nav a[aria-current]::after { inset:auto 4px 3px; }
+.station { padding:43px var(--display-pad); scroll-margin-top:90px; }
+.station.entrance { display:grid; grid-template-columns:1fr; gap:25px; padding-block:32px 34px; }
+.station h1 { font-size:clamp(42px,10.4vw,62px); }
+.station h2,.projects-station h2,.final-station h2 { font-size:clamp(34px,8vw,46px); }
+.station .room-sign { font-size:14px; margin-bottom:11px; }
+.station .purpose { font-size:18px; line-height:1.42; margin-top:10px; }
+.entrance-actions { gap:10px 23px; margin-top:18px; }
+.product-showcase { padding:14px 13px 0; border-radius:6px; }
+.product-showcase figcaption { min-height:47px; font-size:14px; gap:5px; }
+.featured-open { font-size:14px; }
+#showroom { padding:43px var(--display-pad); }
+#showroom .station-copy,.projects-station .station-copy,.final-station .station-copy { display:grid; grid-template-columns:1fr; gap:19px; padding:0; }
+#showroom .section-intro :is(h2,em) { display:inline; }
+#showroom .showroom-open { width:fit-content; margin-top:13px; }
+#showroom .exhibit-list { grid-template-columns:1fr; gap:8px; }
+#showroom .exhibit-card { flex-direction:row; align-items:center; min-height:78px; }
+#showroom .exhibit-thumb { width:94px; height:78px; flex:none; }
+#showroom .exhibit-copy { padding:9px 14px; }
+#showroom .next-room,.project-exits { grid-column:1; }
+.projects-station { padding:43px var(--display-pad); }
+.projects-station .project-list a { grid-template-columns:56px minmax(0,1fr) auto 15px; gap:7px; min-height:62px; }
+.work-thumb { width:55px; height:38px; }
+.projects-station .project-list a strong { font-size:22px; }
+.projects-station .project-list a span { font-size:14px; }
+.project-exits { gap:8px; flex-wrap:wrap; }
+.project-gallery-scroll,.project-about { overscroll-behavior:contain; padding-bottom:max(24px,env(safe-area-inset-bottom)); }
+.project-gallery-bar,.project-mast { padding-top:max(11px,env(safe-area-inset-top)); }
+.project-gallery-bar button,#project-close,.project-case-picker button,#project-case-open { min-height:44px; }
+.contact-fields { grid-template-columns:1fr; }
+.studio-form .solid-link { width:100%; }
+.studio-footer { padding-block:12px; }
+.studio-footer nav { gap:14px; }

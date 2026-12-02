@@ -42,6 +42,14 @@ async preview => {
         assert(previewBottom <= (await name.boundingBox()).y, 'Mobile preview appears after the contact fields');
       }
       await message.fill('Original draft');
+      const [privacy] = await Promise.all([
+        page.waitForEvent('popup'),
+        form.locator('.form-privacy a').click()
+      ]);
+      await privacy.waitForLoadState('domcontentloaded');
+      assert(new URL(privacy.url()).pathname === '/privacy/', 'Privacy link did not reach the policy');
+      await privacy.close();
+      assert(await message.inputValue() === 'Original draft', 'Opening the privacy policy lost the draft');
       await submit.click();
       await requestSeen;
       await form.evaluate(e => e.requestSubmit());

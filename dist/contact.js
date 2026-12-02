@@ -89,6 +89,6 @@
   const message = form.elements.namedItem("message");
   const subject = form.elements.namedItem("_subject");
   if (!message.value.trim()) message.value = "אשמח לקבל פרטים על בוק איזי לעסק שלי.";
-  subject.value = "פנייה על בוק איזי מאתר ראבן";
+  subject.value = "פנייה על בוק איזי מאתר RABEN";
   intro.textContent = "רוצים שהלקוחות יקבעו תורים אצלכם דרך קישור אחד? השאירו פרטים ונחזור אליכם לגבי בוק איזי.";
 })();

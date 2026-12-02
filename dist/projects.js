@@ -14,6 +14,15 @@
   const galleryStatus = byId("project-gallery-status");
   const galleryGrid = byId("project-gallery-grid");
   const listLinks = [...document.querySelectorAll(".project-list a[data-project]")];
+  const directLabels = new Map();
+  for (const link of listLinks) {
+    const action = link.querySelector("small");
+    directLabels.set(link.dataset.project, action.textContent);
+    if (action.dataset.preview) {
+      action.textContent = action.dataset.preview;
+      link.setAttribute("aria-haspopup", "dialog");
+    }
+  }
   const requests = new Map();
   const galleryRetry = byId("project-gallery-retry");
   const projectLoad = byId("project-load");
@@ -81,20 +90,20 @@
         figure.append(img);
         const copy = document.createElement("div");
         copy.className = "project-gallery-card-copy";
-        const meta = document.createElement("p");
-        meta.textContent = item.subtitle + " · " + item.label;
+        const description = document.createElement("p");
+        description.textContent = item.summary;
         const name = document.createElement("h3");
         name.lang = item.lang || "en";
         name.dir = item.dir || "ltr";
         name.textContent = item.name;
         const action = document.createElement("span");
-        action.textContent = original.dataset.project === "bookeasy" ? "לפרטים ולהדגמה" : "לפרויקט ↗";
+        action.textContent = original.querySelector("small").textContent;
         action.className = "project-gallery-action";
-        copy.append(meta, name, action);
+        copy.append(name, description, action);
         link.append(figure, copy);
         return link;
       }));
-      galleryStatus.textContent = "בחרו פרויקט כדי לראות מה הוא עושה ולפתוח אותו.";
+      galleryStatus.textContent = "";
       galleryReady = true;
     }, () => {
       galleryStatus.textContent = "לא הצלחנו לטעון את הלוח. אפשר לפתוח פרויקט ישירות.";
@@ -103,7 +112,7 @@
         const link = document.createElement("a");
         link.href = original.href;
         link.className = "project-direct-card";
-        link.textContent = original.querySelector("strong").textContent;
+        link.textContent = original.querySelector("strong").textContent + " · " + directLabels.get(original.dataset.project);
         return link;
       }));
     });
@@ -183,7 +192,7 @@
     }
   };
 
-  function renderCase(project) {
+  function renderCase(project, websiteAction) {
     const c = project.case;
     const panel = byId("project-case");
     panel.hidden = !c;
@@ -203,7 +212,7 @@
     else photo.removeAttribute("src");
     const link = byId("project-case-open");
     link.href = project.website;
-    link.textContent = project.websiteAction;
+    link.textContent = websiteAction;
     const picker = byId("project-case-picker");
     const buttons = c.screens.map((screen, index) => {
       const button = document.createElement("button");
@@ -234,9 +243,10 @@
     title.lang = name.lang || "he";
     title.dir = name.dir || "auto";
     byId("project-context").textContent = "";
-    byId("project-close-label").textContent = gallery.open ? "חזרה ללוח הגדול" : "חזרה לחדר";
+    byId("project-close-label").textContent = gallery.open ? "חזרה ללוח הפרויקטים" : "חזרה לרשימת הפרויקטים";
     byId("project-inquiry").dataset.inquiryTopic = "פרויקט דומה ל־" + name.textContent;
     byId("project-direct").href = link.href;
+    byId("project-direct").textContent = directLabels.get(link.dataset.project);
     byId("project-status").textContent = "פרטי הפרויקט נטענים…";
     projectRetry.hidden = true;
     projectLoad.hidden = false;
@@ -256,14 +266,15 @@
     activeProject = project;
     projectLoad.hidden = true;
     dialog.querySelector(".project-tools").hidden = false;
-    renderCase(project);
+    const fullAction = (project.websiteAction || "פתיחת ההדגמה").replace(/\s*↗$/, "") + " בכרטיסייה חדשה";
+    renderCase(project, fullAction);
     dialog.classList.toggle("project-website", Boolean(project.website));
     dialog.classList.toggle("project-interface", project.imageType === "interface");
     const title = byId("project-name");
     title.textContent = project.name;
     title.lang = project.lang || "en";
     title.dir = project.dir || "ltr";
-    byId("project-context").textContent = project.subtitle + " · " + project.label;
+    byId("project-context").textContent = project.demo ? "הדגמה עם נתונים לדוגמה" : project.subtitle;
     byId("project-summary").textContent = project.summary;
     byId("project-facts").replaceChildren(...project.facts.map(text => {
       const item = document.createElement("li");
@@ -276,7 +287,7 @@
     byId("project-caption").textContent = project.caption;
     const fullLink = byId("project-full");
     fullLink.href = project.website || project.demo || link.href;
-    fullLink.textContent = project.websiteAction || "פתיחה בחלון נפרד";
+    fullLink.textContent = fullAction;
     demoButton.hidden = !project.demo;
     showView(project.demo ? "demo" : "about");
     about.scrollTop = 0;
