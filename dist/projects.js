@@ -44,7 +44,7 @@
         link.dataset.project = original.dataset.project;
         link.href = original.href;
         link.className = "project-gallery-card";
-        link.setAttribute("aria-haspopup", "dialog");
+        if (original.dataset.project !== "bookeasy") link.setAttribute("aria-haspopup", "dialog");
         const figure = document.createElement("div");
         figure.className = "project-gallery-image";
         const img = document.createElement("img");
@@ -193,7 +193,7 @@
 
   document.addEventListener("click", event => {
     const link = event.target.closest("a[data-project]");
-    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (!link || link.dataset.project === "bookeasy" || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     openProject(link);
   });

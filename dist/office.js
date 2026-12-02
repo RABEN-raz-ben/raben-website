@@ -3,6 +3,13 @@
   const byId = id => document.getElementById(id);
   const trail = byId("office-journey"), world = byId("office-world"), surface = byId("scene-surface");
   const poster = byId("office-poster"), mobileSource = poster.parentElement.querySelector("source");
+  const phone = matchMedia("(max-width:680px)");
+  const nextPoster = document.createElement("img");
+  nextPoster.alt = "";
+  nextPoster.decoding = "async";
+  nextPoster.className = "walk-poster";
+  nextPoster.hidden = true;
+  surface.append(nextPoster);
   const stages = [...trail.querySelectorAll(".station")], nav = [...document.querySelectorAll(".studio-nav a")];
   const table = byId("table-pin"), doors = [...world.querySelectorAll("[data-door]")];
   const plates = [...world.querySelectorAll(".project-plate")];
@@ -56,18 +63,43 @@
     nav.forEach((a,i)=>{if(i===index)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
     world.dataset.room=stages[index].dataset.room;
   }
+  function mobilePhoto(room) {
+    const file = room==="lobby" ? "entry-doorway-mobile" : room==="projects" ? "projects-still" : room+"-detail";
+    return "assets/office/"+file+".webp";
+  }
   function setPoster(room){
     if(posterRoom===room)return;
     posterRoom=room;
-    const file=room==="lobby"?"entry-view":room==="projects"?"projects-still":room+"-detail";
+    const file=room==="lobby"?"entry-doorway":room==="projects"?"projects-still":room+"-detail";
     const source="assets/office/"+file+".webp";
-    mobileSource.srcset=room==="lobby"?"assets/office/entry-view-mobile.webp":source;
+    mobileSource.srcset=room==="lobby"?"assets/office/entry-doorway-mobile.webp":source;
     poster.src=source;
+  }
+  function paintPhonePosters(from, to, progress) {
+    // Keep the four real room photographs usable when WebGL isn't available.
+    // Blend their perspective pans continuously with scroll; no motion on opt-out.
+    const moving = from !== to && progress > .005 && progress < .995;
+    const mix = ease((progress-.16)/.74);
+    const reveal = moving && mix > 0;
+    setPoster(progress >= .995 ? to : from);
+    nextPoster.hidden = !reveal;
+    surface.classList.toggle("poster-walking", moving);
+    if (moving) {
+      if (nextPoster.getAttribute("src") !== mobilePhoto(to)) nextPoster.src = mobilePhoto(to);
+      surface.style.setProperty("--walk-blend", mix.toFixed(3));
+      surface.style.setProperty("--walk-away", (1 + .16*progress).toFixed(3));
+      surface.style.setProperty("--walk-arrive", (1 + .105*(1-progress)).toFixed(3));
+      surface.style.setProperty("--walk-away-x", (-4.5*progress).toFixed(2)+"%");
+      surface.style.setProperty("--walk-arrive-x", (4.5*(1-progress)).toFixed(2)+"%");
+      projectControls.forEach(el=>el.hidden=true);
+    } else {
+      placeStillPrints(progress >= .995 ? to : from);
+    }
   }
   function placeStillPrints(room){
     if(room!=="projects"){projectControls.forEach(el=>el.hidden=true);return;}
     const w=surface.clientWidth,h=surface.clientHeight,scale=Math.max(w/1536,h/1024);
-    const shiftX=(w-1536*scale)*(innerWidth<=680?.33:.5),shiftY=(h-1024*scale)*.5;
+    const shiftX=(w-1536*scale)*(phone.matches?.28:.5),shiftY=(h-1024*scale)*.5;
     for(const {element,pixels} of printRegions){
       const [[x,y],,[right,bottom]]=pixels;
       Object.assign(element.style,{left:shiftX+x*scale+"px",top:shiftY+y*scale+"px",
@@ -77,8 +109,8 @@
   }
   function setMode(){
     const spatial=Boolean(engine && !failed && !still());
-    stillControl.checked=still() || failed;
-    stillControl.disabled=reduce.matches || failed;
+    stillControl.checked=still() || (failed && !phone.matches);
+    stillControl.disabled=reduce.matches || (failed && !phone.matches);
     world.dataset.mode=spatial?"spatial":"still";
     if(engine)engine.canvas.hidden=!spatial;
     dial.hidden=!spatial;
@@ -97,8 +129,15 @@
     const interval=Math.max(1,stops[next]-stops[section]-hold-.06*innerHeight);
     const progress=next===section?0:clamp((y-stops[section]-hold)/interval);
     const nearest=progress>.53?next:section;
-    setNav(nearest);setPoster(stages[nearest].dataset.room);
-    if(!engine || failed || still()){placeStillPrints(stages[nearest].dataset.room);return;}
+    setNav(nearest);
+    if ((!engine || failed) && phone.matches && !still()) {
+      paintPhonePosters(itinerary[section], itinerary[next], progress);
+      return;
+    }
+    nextPoster.hidden = true;
+    surface.classList.remove("poster-walking");
+    setPoster(itinerary[nearest]);
+    if(!engine || failed || still()){placeStillPrints(itinerary[nearest]);return;}
     const leg=Math.min(section,legs.length-1);
     engine.paint(legs[leg],section===legs.length?1:progress,section+progress);
   }
@@ -148,11 +187,12 @@
     canvas.setAttribute("aria-hidden","true");surface.append(canvas);
     canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();failed=true;setMode();});
     let w=0,h=0,selected="";
+    const entryAim=facing(toVec(rooms.lobby.pos),toVec(rooms.lobby.look));
     function resize(){
       const {width,height}=surface.getBoundingClientRect();
       if(!width || !height || width===w && height===h)return;
       w=width;h=height;renderer.setSize(w,h,false);
-      camera.aspect=w/h;camera.fov=w<=680?76:61;
+      camera.aspect=w/h;camera.fov=w<=680?84:61;
       // Frame the furniture away from the text, without moving the camera's eye.
       camera.setViewOffset(w,h,w*(w<=680?0:.065),0,w,h);
       camera.updateProjectionMatrix();
@@ -205,16 +245,20 @@
         baseYaw=angle(angle(path.from[0],path.to[0],ease(t/.82)),doorYaw,lead);
       }
       const framing=room==="projects"?ease((t-.25)/.68):from==="projects"?1-ease(t/.64):0;
-      baseYaw+=(w<=680?.28:.18)*framing;
-      // Pan just the arrival view toward the reception wordmark. Ease back
-      // onto the established doorway path as soon as the visitor walks on.
-      if(from==="lobby" && w>680){
-        const receptionPan=.12+.12*clamp((2.15-w/h)/.6);
-        baseYaw+=receptionPan*(1-ease(t/.36));
-      }
-      const lens=(w<=680?76:61)+(w<=680?6:10)*framing;
+      baseYaw+=(w<=680?.14:.18)*framing;
+      const entryWeight=from==="lobby" ? 1-ease(t/.42) : 0;
+      // The left edge of the mounted wordmark is about 0.134 rad left of the
+      // reception lens axis. Allow a little parallax and inset the entire sign.
+      const entryLens=w<=680?72:59;
+      const focal=h/(2*Math.tan(T.MathUtils.degToRad(entryLens/2)));
+      const gutter=Math.max(w<=680?24:56,w*.055);
+      const entryTurn=Math.min(.68,Math.atan(((w<=680?.5:.435)*w-gutter)/focal)-.134);
+      baseYaw=angle(baseYaw,entryAim[0]-entryTurn,entryWeight);
+      const walkLens=(w<=680?84:61)+(w<=680?5:10)*framing;
+      const lens=T.MathUtils.lerp(walkLens,entryLens,entryWeight);
       if(Math.abs(camera.fov-lens)>.001){camera.fov=lens;camera.updateProjectionMatrix();}
-      const basePitch=T.MathUtils.lerp(T.MathUtils.lerp(path.from[1],along[1],depart),path.to[1],arrive);
+      const walkPitch=T.MathUtils.lerp(T.MathUtils.lerp(path.from[1],along[1],depart),path.to[1],arrive);
+      const basePitch=T.MathUtils.lerp(walkPitch,w<=680?-.105:-.06,entryWeight);
       const retain=1-ease(Math.abs(scrollY-lookOrigin)/Math.max(1,innerHeight*.65));
       camera.position.copy(pos);
       camera.rotation.set(basePitch+pitchOffset*retain,baseYaw+yawOffset*retain,0,"YXZ");
@@ -320,7 +364,7 @@
     if(activeTable==="showroom"){window.RabenShowroom.open();return;}
     if(activeTable==="contact"){
       jumpTo("contact-room");
-      byId("contact-name").focus({preventScroll:true});
+      if (innerWidth > 680) byId("contact-name")?.focus({preventScroll:true});
     }
   });
   function route(){
@@ -340,7 +384,7 @@
     if(location.hash!==a.hash)history.pushState(null,"",a.hash);
     document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());
     yawOffset=pitchOffset=0;
-    jumpTo(id,a.matches("#start-journey,.door-pin,.next-room"));
+    jumpTo(id,a.matches("#start-journey,.door-pin,.next-room") || (phone.matches && a.closest(".studio-nav")));
   });
   byId("help-open").onclick=()=>byId("help").showModal();
   byId("help-close").onclick=()=>byId("help").close();
@@ -348,6 +392,7 @@
   ["wheel","pointerdown","touchstart","keydown"].forEach(type=>window.addEventListener(type,stopGuidedWalk,{capture:true,passive:true}));
   window.addEventListener("scroll",drawSoon,{passive:true});
   window.addEventListener("resize",measure,{passive:true});
+  phone.addEventListener("change",setMode);
   const sizeObserver=new ResizeObserver(measure);stages.forEach(stage=>sizeObserver.observe(stage));
   reduce.addEventListener("change",()=>{stopGuidedWalk();setMode();initialize();});
   stillControl.addEventListener("change",()=>{

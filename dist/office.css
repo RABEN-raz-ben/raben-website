@@ -66,7 +66,7 @@ body{background:var(--ink)}
 .travel-hint,.contact-note{display:block;color:#dbdacb;font-size:13px;line-height:1.48}
 .travel-hint{margin-top:15px}
 .travel-hint a{display:inline-flex;align-items:center;gap:4px;min-height:36px;color:#fff2c9;text-decoration:underline;text-underline-offset:4px}
-.entrance{--scene:url("assets/office/entry-view.webp")}
+.entrance{--scene:url("assets/office/entry-doorway.webp")}
 .entrance .station-copy{width:min(100%,540px)}
 .exhibit-list{display:grid;max-width:355px;margin-top:20px;border-top:1px solid #c3bea185}
 .exhibit-list button{display:grid;grid-template-columns:82px 1fr 22px;align-items:center;gap:8px;min-height:49px;padding:7px 3px;border:0;border-bottom:1px solid #c3bea15c;background:#19231bb8;color:#fff9e8;text-align:start}
@@ -117,3 +117,24 @@ body{background:var(--ink)}
 @media(max-width:345px){.studio-bar{gap:6px}.studio-nav{gap:5px}.studio-logo b{font-size:23px}.station{padding-inline:14px}}
 @media(max-height:650px) and (min-width:681px){.studio-bar{height:53px}.station{padding-block:74px 25px}.look-dial{top:64px}.station h1{font-size:51px}.room-sign{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.office-pins,.look-dial{display:none!important}}
+
+.contact-direct{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:22px 0 12px}.contact-address{display:inline-flex;align-items:center;min-height:44px;color:#f4e6bc;font-size:14px;text-decoration:underline;text-underline-offset:4px}.contact-direct a,.contact-station .social-contact{pointer-events:auto}.contact-direct .solid-link{max-width:100%;outline-offset:4px}
+
+/* In-page contact, without launching a visitor's mail app. */
+#studio-contact{border:1px solid #daca9d55;border-radius:9px;background:#20291ff2;padding:15px;gap:10px}
+#studio-contact label:not(.field-trap){font-size:15px}
+#studio-contact input:not([type=hidden]):not([tabindex]),#studio-contact textarea{border-radius:5px;padding:9px 11px}
+#studio-contact input:not([type=hidden]):not([tabindex]){height:44px}
+#studio-contact textarea{min-height:84px}
+#studio-contact .solid-link{min-height:46px;border-radius:5px;justify-content:center}
+#studio-contact .contact-note{font-size:12px;margin:0}
+#mail-status{font-size:15px}
+#mail-status[data-state=success]{color:#e1f3d4}
+#mail-status[data-state=error]{color:#ffd7c0}
+
+/* The static portrait starts at the same wall edge as the 3D entry. */
+.office-world[data-room=lobby] .office-poster img[src*="entry-doorway"]{object-position:left center}
+.entrance{background-position:left center}
+@media (max-width:680px){
+  .entrance{--scene:url("assets/office/entry-doorway-mobile.webp");background-position:left var(--phone-header)}
+}

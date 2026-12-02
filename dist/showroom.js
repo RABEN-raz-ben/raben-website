@@ -2,6 +2,7 @@
   "use strict";
   const byId=id=>document.getElementById(id);
   const display=byId("display-dialog");
+  const body=byId("display-content");
   const tabs=[...display.querySelectorAll('[role="tab"]')];
   const ceramics={
     cup:{title:"ספל בוקר",caption:"זיגוג זית · סדרת בוקר",image:"cup",alt:"ספל קרמיקה ירוק בעבודת אובניים על אבן בהירה",copy:"ספל נמוך עם ידית רחבה, שנוצר לסיבוב הראשון של הקפה.",spec:"חימר אבן בזיגוג זית. גובה 8 ס״מ, נפח 220 מ״ל."},
@@ -9,6 +10,16 @@
   };
   let currentDemo="web";
   let currentProduct="cup";
+  let opener=null;
+  const selection=new Set();
+  function updateSelection(){
+    const saved=selection.has(currentProduct);
+    const button=byId("ceramic-save");
+    button.textContent=saved?"להסיר מהבחירה":"להוסיף לבחירה";
+    button.setAttribute("aria-pressed",String(saved));
+    const names=[...selection].map(key=>ceramics[key].title);
+    byId("ceramic-status").textContent=names.length?"בבחירה: "+names.join(" · "):"עוד לא נבחרו פריטים.";
+  }
   function showProduct(key){
     currentProduct=key;
     const product=ceramics[key], photo=byId("ceramic-photo");
@@ -16,8 +27,14 @@
     photo.alt=product.alt;
     for(const field of ["title","caption","copy","spec"])byId("ceramic-"+field).textContent=product[field];
     display.querySelectorAll("[data-ceramic]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.ceramic===key)));
+    updateSelection();
   }
   display.querySelectorAll("[data-ceramic]").forEach(button=>button.onclick=()=>showProduct(button.dataset.ceramic));
+  byId("ceramic-save").onclick=()=>{
+    if(selection.has(currentProduct))selection.delete(currentProduct);
+    else selection.add(currentProduct);
+    updateSelection();
+  };
   function select(key,focus=false){
     currentDemo=key;
     for(const tab of tabs){
@@ -28,15 +45,18 @@
       if(active && focus)tab.focus({preventScroll:true});
     }
     if(key==="web" && !byId("ceramic-photo").getAttribute("src"))showProduct(currentProduct);
-    display.scrollTop=0;
+    body.scrollTop=0;
   }
-  function open(key=currentDemo){
-    if(!display.open)display.showModal();
+  function open(key=currentDemo, trigger=document.activeElement){
+    if(!display.open){opener=trigger;display.showModal();}
     select(key,true);
   }
   window.RabenShowroom={open};
-  document.querySelectorAll("[data-open-demo]").forEach(button=>button.onclick=()=>open(button.dataset.openDemo));
+  document.querySelectorAll("[data-open-demo]").forEach(button=>button.onclick=()=>open(button.dataset.openDemo,button));
   byId("display-close").onclick=()=>display.close();
+  display.addEventListener("close",()=>{
+    if(opener?.isConnected && !opener.hidden && document.activeElement===document.body)opener.focus({preventScroll:true});
+  });
   display.addEventListener("click",event=>{
     if(event.target!==display)return;
     const r=display.getBoundingClientRect();
@@ -91,6 +111,8 @@
   const units=byId("batch-units");
   const money=new Intl.NumberFormat("he-IL",{style:"currency",currency:"ILS",maximumFractionDigits:2,minimumFractionDigits:0});
   const bars=[...display.querySelectorAll(".cost-bar i")];
+  const presets=[...display.querySelectorAll("[data-batch-units]")];
+  presets.forEach(button=>button.onclick=()=>{units.value=button.dataset.batchUnits;calculate();});
   function calculate(){
     const count=units.valueAsNumber;
     const valid=Number.isInteger(count) && count>=1 && count<=200;
@@ -98,6 +120,7 @@
     byId("cost-error").textContent=valid?"":"בחרו מספר שלם בין 1 ל־200 כלים.";
     byId("quantity-down").disabled=valid && count===1;
     byId("quantity-up").disabled=valid && count===200;
+    presets.forEach(button=>button.setAttribute("aria-pressed",String(valid && Number(button.dataset.batchUnits)===count)));
     const packageCost=Number(display.querySelector('[name="pack-type"]:checked').value);
     const costs=[18*count,packageCost*count,96],total=costs.reduce((sum,n)=>sum+n,0);
     ["clay-cost","pack-cost","setup-cost"].forEach((id,i)=>{
