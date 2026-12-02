@@ -109,16 +109,18 @@
           <p class="purpose">ספרו לנו בקצרה מה אתם צריכים ונחזור אליכם.</p>
           <form class="studio-form" id="studio-contact" method="post" action="https://formspree.io/f/mvkalrnq" aria-label="שליחת פנייה לראבן" aria-describedby="studio-privacy-note">
             <div class="contact-fields">
-              <label for="contact-name">שם<input id="contact-name" name="name" autocomplete="name" maxlength="100" required></label>
-              <label for="contact-email">מייל לחזרה<input id="contact-email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" required></label>
+              <label for="contact-name">שם (חובה)<input id="contact-name" name="name" autocomplete="name" maxlength="100" required></label>
+              <label for="contact-email">מייל לחזרה (חובה)<input id="contact-email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" required></label>
             </div>
             <label for="contact-phone">מספר טלפון לחזרה (לא חובה)<input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="32"></label>
-            <label for="contact-message">איך נוכל לעזור?<textarea id="contact-message" name="message" rows="3" maxlength="2000" required></textarea></label>
+            <label for="inquiry-topic" hidden>נושא הפנייה (לא חובה)<input id="inquiry-topic" name="topic" maxlength="180" disabled></label>
+            <label for="contact-message">איך נוכל לעזור? (חובה)<textarea id="contact-message" name="message" rows="3" maxlength="2000" required></textarea></label>
             <label class="field-trap" aria-hidden="true">אין למלא שדה זה<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
             <input type="hidden" name="_subject" value="פנייה חדשה מאתר ראבן">
             <p class="contact-note" id="studio-privacy-note">מסירת הפרטים היא לבחירתכם. בלי שדות החובה לא ניתן לשלוח את הטופס. ראבן תשתמש בפרטים כדי לחזור אליכם לגבי הפנייה. הפרטים נשלחים דרך Formspree ועשויים להיות מעובדים בארה״ב. אין לשלוח מידע רגיש או פרטי לקוחות. <a href="/privacy/">מידע על פרטיות, עיון ותיקון</a>.</p>
             <button class="solid-link" type="submit">שלחו פנייה</button>
             <p id="mail-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <a class="social-contact" id="contact-alternative" href="https://www.instagram.com/raben10studio/" target="_blank" rel="noopener noreferrer" hidden>כתבו לראבן באינסטגרם</a>
           </form>
         </div>
       </section>
