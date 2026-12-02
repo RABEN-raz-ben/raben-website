@@ -4,6 +4,12 @@
   const display=byId("display-dialog");
   const body=byId("display-content");
   const tabs=[...display.querySelectorAll('[role="tab"]')];
+  const inquiry=byId("showroom-inquiry");
+  const topics={
+    web:["קטלוג מוצרים","נדבר על קטלוג לעסק שלי"],
+    app:["אפליקציה לאריזת הזמנות","נדבר על אפליקציה לצוות שלי"],
+    tool:["כלי לתמחור","נדבר על כלי תמחור לעסק שלי"]
+  };
   const ceramics={
     cup:{title:"ספל בוקר",caption:"זיגוג זית · סדרת בוקר",image:"cup",alt:"ספל קרמיקה ירוק בעבודת אובניים על אבן בהירה",copy:"ספל נמוך עם ידית רחבה, שנוצר לסיבוב הראשון של הקפה.",spec:"חימר אבן בזיגוג זית. גובה 8 ס״מ, נפח 220 מ״ל."},
     vase:{title:"אגרטל ענף",caption:"אבן בהירה · סדרת ענף",image:"vase",alt:"אגרטל קרמיקה בהיר עם צוואר צר על משטח אגוז",copy:"אגרטל צר לפרח אחד או לענף מהגינה, בגימור מט שחושף את גרגרי החימר.",spec:"חימר אבן בגימור מט. גובה 21 ס״מ, קוטר בסיס 10 ס״מ."}
@@ -37,6 +43,7 @@
   };
   function select(key,focus=false){
     currentDemo=key;
+    [inquiry.dataset.inquiryTopic,inquiry.textContent]=topics[key];
     for(const tab of tabs){
       const active=tab.id==="tab-"+key;
       tab.tabIndex=active?0:-1;

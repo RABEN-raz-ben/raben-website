@@ -173,7 +173,7 @@
       </div>
     </section>
     </div>
-    <footer class="display-footer"><span>התנסות לדוגמה · בלי הזמנה אמיתית</span><a href="#projects-room">לפרויקטים שבנינו</a></footer>
+    <footer class="display-footer"><span>התנסות לדוגמה · בלי הזמנה אמיתית</span><a id="showroom-inquiry" href="#contact-room" data-inquiry-topic="קטלוג מוצרים">נדבר על קטלוג לעסק שלי</a><a href="#projects-room">לפרויקטים שבנינו</a></footer>
   </dialog>
   <dialog class="project-gallery" id="project-gallery" aria-labelledby="project-gallery-title">
     <header class="project-gallery-bar">
@@ -182,6 +182,7 @@
     </header>
     <div class="project-gallery-scroll" id="project-gallery-scroll" role="region" aria-label="הפרויקטים של ראבן" tabindex="0">
       <p class="project-gallery-hint" id="project-gallery-status" role="status">טוען את הפרויקטים…</p>
+      <button id="project-gallery-retry" class="project-retry" type="button" hidden>לנסות שוב</button>
       <div class="project-gallery-grid" id="project-gallery-grid"></div>
     </div>
   </dialog>
@@ -190,12 +191,19 @@
       <div class="project-identity"><h2 id="project-name" lang="en" dir="ltr"></h2><span id="project-context"></span></div>
       <button type="button" id="project-close" aria-label="סגירה וחזרה ללוח הפרויקטים"><span aria-hidden="true">×</span> <b id="project-close-label">חזרה ללוח</b></button>
     </header>
+    <div class="project-load" id="project-load" hidden>
+      <p id="project-status" role="status"></p>
+      <button id="project-retry" class="project-retry" type="button" hidden>לנסות שוב</button>
+      <a id="project-direct">לפתוח את הפרויקט ישירות</a>
+    </div>
     <nav class="project-tools" aria-label="תצוגת הפרויקט">
       <button type="button" data-view="demo" aria-pressed="true">הדגמה</button>
       <button type="button" data-view="about" aria-pressed="false">על הפרויקט</button>
       <a id="project-full" target="_blank" rel="noopener noreferrer">פתיחה בחלון נפרד</a>
     </nav>
-    <div id="project-stage" class="project-stage"></div>
+    <div id="project-stage" class="project-stage">
+      <div class="project-load" id="demo-load" hidden><p id="demo-status" role="status"></p><button type="button" class="project-retry" id="demo-retry" hidden>לטעון את ההדגמה שוב</button></div>
+    </div>
     <article id="project-about" class="project-about" hidden>
       <section id="project-case" class="project-case" hidden>
         <div class="project-case-intro">
@@ -219,6 +227,7 @@
       <div class="project-description"><p id="project-summary"></p><ul id="project-facts"></ul><p id="project-edition"></p></div>
       <figure><img id="project-image" alt=""><figcaption id="project-caption"></figcaption></figure>
     </article>
+    <footer class="project-inquiry"><a href="#contact-room" id="project-inquiry" data-inquiry-topic>נדבר על פרויקט דומה</a></footer>
   </dialog>
   <dialog class="help-dialog" id="help" aria-labelledby="help-title"><div class="display-top"><h2 id="help-title">ניווט בסטודיו</h2><button class="close-dialog" id="help-close" type="button" aria-label="סגירה">×</button></div>
     <p>גללו מהקבלה לחדר ההדגמות, לחדר הפרויקטים ולחדר הפגישות. גררו לרוחב התמונה כדי להביט לצדדים. במקלדת אפשר לנווט עם Tab ולסובב את המבט בחצים.</p><label class="motion-option"><input type="checkbox" id="static-view">תצוגת חדרים ללא תנועת מצלמה</label>

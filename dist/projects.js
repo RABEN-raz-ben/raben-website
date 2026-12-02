@@ -14,32 +14,59 @@
   const galleryScroll = byId("project-gallery-scroll");
   const galleryStatus = byId("project-gallery-status");
   const galleryGrid = byId("project-gallery-grid");
-  let catalogRequest, opener, activeProject, pending = 0, galleryOpener, galleryReady = false;
+  const listLinks = [...document.querySelectorAll(".project-list a[data-project]")];
+  const requests = new Map();
+  const galleryRetry = byId("project-gallery-retry");
+  const projectLoad = byId("project-load");
+  const projectRetry = byId("project-retry");
+  const demoLoad = byId("demo-load");
+  const demoRetry = byId("demo-retry");
+  let projects, opener, activeProject, galleryOpener, galleryReady = false;
+  let frame, frameTimer, readyCheck;
   galleryOpen.hidden = false;
 
-  function catalog() {
-    if (!catalogRequest) {
-      catalogRequest = fetch("assets/projects/catalog.json").then(response => {
-        if (!response.ok) throw new Error("Project catalog unavailable");
-        return response.json();
-      }).catch(error => { catalogRequest = null; throw error; });
-    }
-    return catalogRequest;
+  function cancelRequest(owner) {
+    requests.get(owner)?.abort();
+    requests.delete(owner);
   }
 
-  async function openGallery(trigger) {
-    if (gallery.open) return;
-    galleryOpener = trigger;
-    gallery.showModal();
-    galleryClose.focus({preventScroll:true});
+  async function loadCatalog(owner, onReady, onFailure) {
+    cancelRequest(owner);
+    const controller = new AbortController();
+    requests.set(owner, controller);
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      if (!projects) {
+        const response = await fetch("assets/projects/catalog.json", {signal:controller.signal});
+        if (!response.ok) throw new Error("Project catalog unavailable");
+        const catalog = await response.json();
+        if (!listLinks.every(link => catalog[link.dataset.project]?.name)) throw new Error("Incomplete project catalog");
+        if (controller.signal.aborted) throw new Error("Project request expired");
+        projects = catalog;
+      }
+      if (owner.open && requests.get(owner) === controller) onReady(projects);
+    } catch {
+      if (owner.open && requests.get(owner) === controller) onFailure();
+    } finally {
+      clearTimeout(timeout);
+      if (requests.get(owner) === controller) requests.delete(owner);
+    }
+  }
+
+  function openGallery(trigger) {
+    if (!gallery.open) {
+      galleryOpener = trigger;
+      const priorScroll = galleryScroll.scrollTop;
+      gallery.showModal();
+      galleryClose.focus({preventScroll:true});
+      galleryScroll.scrollTop = priorScroll;
+    }
     if (galleryReady) return;
     galleryStatus.textContent = "טוען את הפרויקטים…";
-    try {
-      const projects = await catalog();
-      const links = [...document.querySelectorAll(".project-list a[data-project]")];
-      galleryGrid.replaceChildren(...links.flatMap((original, index) => {
+    galleryRetry.hidden = true;
+    loadCatalog(gallery, projects => {
+      galleryGrid.replaceChildren(...listLinks.map((original, index) => {
         const item = projects[original.dataset.project];
-        if (!item) return [];
         const link = document.createElement("a");
         link.dataset.project = original.dataset.project;
         link.href = original.href;
@@ -62,20 +89,28 @@
         name.dir = item.dir || "ltr";
         name.textContent = item.name;
         const action = document.createElement("span");
-        action.textContent = "לפרויקט ↗";
+        action.textContent = original.dataset.project === "bookeasy" ? "לפרטים ולהדגמה" : "לפרויקט ↗";
         action.className = "project-gallery-action";
-        action.setAttribute("aria-hidden", "true");
         copy.append(meta, name, action);
         link.append(figure, copy);
-        return [link];
+        return link;
       }));
       galleryStatus.textContent = "בחרו פרויקט כדי לראות מה הוא עושה ולפתוח אותו.";
       galleryReady = true;
-    } catch {
-      galleryStatus.textContent = "הלוח לא נטען. אפשר לסגור ולנסות שוב, או לבחור פרויקט מהרשימה בחדר.";
-    }
+    }, () => {
+      galleryStatus.textContent = "לא הצלחנו לטעון את הלוח. אפשר לפתוח פרויקט ישירות.";
+      galleryRetry.hidden = false;
+      galleryGrid.replaceChildren(...listLinks.map(original => {
+        const link = document.createElement("a");
+        link.href = original.href;
+        link.className = "project-direct-card";
+        link.textContent = original.querySelector("strong").textContent;
+        return link;
+      }));
+    });
   }
 
+  galleryRetry.onclick = () => { galleryClose.focus({preventScroll:true}); openGallery(galleryOpener); };
   [galleryOpen, wallOpen].forEach(trigger => trigger.addEventListener("click", () => openGallery(trigger)));
   galleryClose.addEventListener("click", () => gallery.close());
   gallery.addEventListener("click", event => {
@@ -84,11 +119,55 @@
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) gallery.close();
   });
   gallery.addEventListener("close", () => {
-    galleryScroll.scrollTop = 0;
+    if (gallery.open) return;
+    cancelRequest(gallery);
     if (galleryOpener?.isConnected && !galleryOpener.hidden && document.activeElement === document.body) {
       galleryOpener.focus({preventScroll:true});
     }
   });
+
+  function removeFrame() {
+    clearTimeout(frameTimer);
+    clearInterval(readyCheck);
+    frame?.remove();
+    frame = null;
+    demoLoad.hidden = true;
+  }
+
+  function startDemo() {
+    removeFrame();
+    demoLoad.hidden = false;
+    demoRetry.hidden = true;
+    byId("demo-status").textContent = "ההדגמה נטענת…";
+    frame = document.createElement("iframe");
+    frame.title = "הדגמת " + activeProject.name;
+    frame.referrerPolicy = "no-referrer";
+    frame.src = activeProject.demo;
+    frame.hidden = true;
+    stage.append(frame);
+    // The local React demos can finish rendering before the load event of an
+    // unrelated analytics resource. Wait for their actual interactive surface.
+    readyCheck = setInterval(() => {
+      const doc = frame.contentDocument;
+      if (!doc?.querySelector("#root > *")) return;
+      clearInterval(readyCheck);
+      clearTimeout(frameTimer);
+      frame.hidden = false;
+      demoLoad.hidden = true;
+      doc.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !event.defaultPrevented && dialog.open) {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+    }, 100);
+    frameTimer = setTimeout(() => {
+      removeFrame();
+      demoLoad.hidden = false;
+      demoRetry.hidden = false;
+      byId("demo-status").textContent = "ההדגמה לא נטענה. אפשר לנסות שוב או לפתוח אותה בחלון נפרד.";
+    }, 8000);
+  }
 
   function showView(name) {
     const live = name === "demo" && Boolean(activeProject?.demo);
@@ -96,20 +175,14 @@
     aboutButton.setAttribute("aria-pressed", String(!live));
     stage.hidden = !live;
     about.hidden = live;
-    if (live && !stage.firstElementChild) {
-      const frame = document.createElement("iframe");
-      frame.title = "הדגמת " + activeProject.name;
-      frame.referrerPolicy = "no-referrer";
-      frame.src = activeProject.demo;
-      frame.addEventListener("load", () => {
-        // Escape returns a visitor whose keyboard focus is inside a local demo.
-        frame.contentDocument?.addEventListener("keydown", event => {
-          if (event.key === "Escape" && !event.defaultPrevented && dialog.open) dialog.close();
-        });
-      });
-      stage.append(frame);
-    }
+    if (live && !frame && demoLoad.hidden) startDemo();
   }
+  demoRetry.onclick = () => {
+    if (activeProject?.demo) {
+      demoButton.focus({preventScroll:true});
+      startDemo();
+    }
+  };
 
   function renderCase(project) {
     const c = project.case;
@@ -153,18 +226,40 @@
     select(0);
   }
 
-  async function openProject(link) {
-    const request = ++pending;
-    let project;
-    try { project = (await catalog())[link.dataset.project]; } catch {}
-    if (request !== pending || !link.isConnected) return;
-    if (!project) { location.assign(link.href); return; }
+  function openProject(link) {
     opener = link;
+    const source = listLinks.find(original => original.dataset.project === link.dataset.project);
+    const name = source.querySelector("strong");
+    const title = byId("project-name");
+    title.textContent = name.textContent;
+    title.lang = name.lang || "he";
+    title.dir = name.dir || "auto";
+    byId("project-context").textContent = "";
+    byId("project-close-label").textContent = gallery.open ? "חזרה ללוח הגדול" : "חזרה לחדר";
+    byId("project-inquiry").dataset.inquiryTopic = "פרויקט דומה ל־" + name.textContent;
+    byId("project-direct").href = link.href;
+    byId("project-status").textContent = "פרטי הפרויקט נטענים…";
+    projectRetry.hidden = true;
+    projectLoad.hidden = false;
+    dialog.querySelector(".project-tools").hidden = true;
+    dialog.classList.remove("project-has-case", "project-website", "project-interface");
+    stage.hidden = about.hidden = true;
+    removeFrame();
+    if (!dialog.open) dialog.showModal();
+    closeButton.focus({preventScroll:true});
+    loadCatalog(dialog, catalog => renderProject(catalog[link.dataset.project], link), () => {
+      byId("project-status").textContent = "פרטי הפרויקט לא נטענו. אפשר לנסות שוב או להמשיך לפרויקט.";
+      projectRetry.hidden = false;
+    });
+  }
+
+  function renderProject(project, link) {
     activeProject = project;
+    projectLoad.hidden = true;
+    dialog.querySelector(".project-tools").hidden = false;
     renderCase(project);
     dialog.classList.toggle("project-website", Boolean(project.website));
     dialog.classList.toggle("project-interface", project.imageType === "interface");
-    byId("project-close-label").textContent = gallery.open ? "חזרה ללוח הגדול" : "חזרה ללוח";
     const title = byId("project-name");
     title.textContent = project.name;
     title.lang = project.lang || "en";
@@ -184,13 +279,11 @@
     fullLink.href = project.website || project.demo || link.href;
     fullLink.textContent = project.websiteAction || "פתיחה בחלון נפרד";
     demoButton.hidden = !project.demo;
-    stage.replaceChildren();
-    if (!dialog.open) dialog.showModal();
     showView(project.demo ? "demo" : "about");
     about.scrollTop = 0;
-    closeButton.focus({preventScroll:true});
   }
 
+  projectRetry.onclick = () => openProject(opener);
   document.addEventListener("click", event => {
     const link = event.target.closest("a[data-project]");
     if (!link || link.dataset.project === "bookeasy" || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -206,8 +299,9 @@
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    ++pending;
-    stage.replaceChildren();
+    if (dialog.open) return;
+    cancelRequest(dialog);
+    removeFrame();
     activeProject = null;
     if (opener?.isConnected && !opener.hidden && document.activeElement === document.body) opener.focus({preventScroll:true});
   });

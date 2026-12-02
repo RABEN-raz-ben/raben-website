@@ -40,6 +40,14 @@
 .project-about img{display:block;width:100%;height:auto;border:1px solid #c2c2b3}
 .project-about figcaption{margin-top:9px}
 .project-view :focus-visible{outline:3px solid #836b26;outline-offset:-3px}
+.project-load{padding:18px clamp(14px,3vw,36px);color:#344632;line-height:1.5}
+.project-load p{margin:0 0 8px}
+.project-retry,.project-load a,.project-inquiry a,.project-direct-card{min-height:44px;display:inline-flex;align-items:center}
+.project-retry{padding:4px 14px;border:1px solid #757d69;border-radius:4px;color:#293c2a;background:#fffaf0;font:inherit;margin-inline-end:12px}
+.project-load a,.project-inquiry a,.project-direct-card{color:#344c35;text-decoration:underline;text-underline-offset:3px}
+.project-direct-card{padding:10px 14px;border:1px solid #a5ae99}
+.project-inquiry{flex:none;border-top:1px solid var(--line);padding:0 clamp(14px,2.6vw,36px);font-size:14px;font-weight:600}
+.project-stage iframe[hidden]{display:none}
 .project-document{background:#f5f2e7;color:#263327;color-scheme:light}
 .project-document main{width:min(90%,980px);margin:4vh auto 8vh}
 .project-document .back,.project-document .open{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
