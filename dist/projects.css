@@ -1,4 +1,3 @@
-.projects-station{--scene:url("assets/office/projects-still.webp")}
 .projects-station .station-copy{width:min(100%,395px)}
 .projects-station h2{font-size:clamp(49px,4.5vw,70px)}
 .projects-station .purpose{max-width:29ch}
@@ -11,9 +10,6 @@
 .project-list a:hover,.project-list a:focus-visible{background-color:#d4c19812}
 .project-exits{display:flex;justify-content:space-between;gap:18px}
 .project-exits .next-room{font-size:14px;margin-top:12px}
-.project-plate{position:absolute;display:block;cursor:pointer;pointer-events:auto;touch-action:pan-y pinch-zoom}
-.project-plate:hover,.project-plate:focus-visible{background:#fff1c824;box-shadow:inset 0 0 0 4px #fbefbb;outline:none}
-.office-world[data-mode=still][data-room=projects] .office-pins{display:block!important}
 .project-view{--line:#c5c1b0;position:fixed;inset:0;margin:auto;padding:0;width:min(1280px,calc(100% - 64px));height:min(900px,calc(100dvh - 48px));max-height:100dvh;max-width:100%;border:1px solid #9f9780;border-radius:2px;background:#f8f5eb;color:#22271e;color-scheme:light;overflow:hidden;box-shadow:0 24px 80px #11190d70}
 .project-view[open]{display:flex;flex-flow:column}
 .project-view::backdrop{background:#10170ddc}
@@ -69,8 +65,6 @@
   .project-list{margin-top:16px}
   .project-list a{min-height:48px}
   .project-exits .next-room{margin-top:8px}
-  .office-enhanced .projects-station::before{background:linear-gradient(to bottom,transparent 29%,#192018d9 45%,#1a2019 58%);mask-image:none}
-  .office-world[data-room=projects][data-mode=still] .office-poster img{object-position:33% 50%}
   .project-view{width:100%;height:100dvh;border:0;border-radius:0}
   .project-mast{padding:9px 13px;gap:8px;min-height:58px}
   .project-identity{gap:2px 9px}
@@ -88,19 +82,13 @@
 @media(max-width:680px){.project-website figure img{max-height:56dvh}}
 
 
-/* The photographed board is a shortcut to a large, independently scrollable gallery. */
+/* The full project board scrolls independently of the room page. */
 .project-gallery-open{display:inline-flex;align-items:center;justify-content:space-between;gap:15px;min-height:44px;margin-top:17px;padding:8px 16px;
   border:1px solid #e1cf9c;background:#f3e5bc;color:#242b20;border-radius:3px;font:650 15px/1.15 Rubik,Arial,sans-serif;letter-spacing:-.02em}
 .project-gallery-open:hover{background:#fff1c7}
 .project-gallery-open:focus-visible{outline:2px solid #faf2d2;outline-offset:3px}
 .project-gallery-open span{font-size:19px;color:#485842}
 .project-gallery-open+.project-list{margin-top:15px}
-.project-wall-open{position:absolute;display:flex;align-items:center;justify-content:flex-start;padding-inline:3.3%;background:transparent;
-  border:0;pointer-events:auto;cursor:zoom-in;touch-action:pan-y pinch-zoom;text-align:right}
-.project-wall-open span{margin-inline:auto;background:#273226f2;color:#fff8d7;display:inline-flex;align-items:center;padding:4px 9px;border:1px solid #fbf1bca3;
-  border-radius:3px;font:600 clamp(11px,1vw,15px)/1.3 Rubik,Arial,sans-serif;white-space:nowrap}
-.project-wall-open:hover,.project-wall-open:focus-visible{background:#f8eac835;box-shadow:inset 0 0 0 3px #f8eac8;outline:none}
-.project-wall-open:hover span,.project-wall-open:focus-visible span{background:#1c261b}
 html:has(.project-gallery[open]){overflow:hidden}
 .project-gallery{position:fixed;inset:0;width:min(1350px,calc(100vw - 54px));max-width:100%;height:min(920px,calc(100dvh - 54px));max-height:100dvh;overflow:hidden;
   padding:0;margin:auto;border:1px solid #aaa18a;border-radius:4px;background:#f6f1e5;color:#263227;color-scheme:light;box-shadow:0 28px 100px #0e140ae0}
@@ -133,7 +121,6 @@ html:has(.project-gallery[open]){overflow:hidden}
   .projects-station{padding-top:40svh}
   .project-gallery-open{min-height:46px;margin-top:12px}
   .project-gallery-open+.project-list{margin-top:13px}
-  .project-wall-open span{font-size:10.5px;padding:3px 6px}
   .project-gallery{width:100%;height:100dvh;border:0;border-radius:0}
   .project-gallery-bar{padding:13px 15px}
   .project-gallery-bar p{font-size:12px}

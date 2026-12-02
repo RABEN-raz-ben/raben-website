@@ -26,7 +26,6 @@
 <body>
   <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r=".8" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="look" viewBox="0 0 24 24"><path d="M3 12c2.7-4 5.7-5.8 9-5.8s6.3 1.8 9 5.8c-2.7 4-5.7 5.8-9 5.8S5.7 16 3 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
   </svg>
   <a class="skip-tour" href="#home">דילוג לתוכן הראשי</a>
   <header class="studio-bar">
@@ -35,22 +34,6 @@
     <nav class="studio-nav" aria-label="ניווט ראשי"><a href="#home">בית</a><a href="#showroom">הדגמות</a><a href="#projects-room">פרויקטים</a><a href="#contact-room">יצירת קשר</a></nav>
   </header>
   <main class="office-journey" id="office-journey" aria-labelledby="home-title">
-    <div class="office-world" id="office-world">
-      <div class="scene-surface" id="scene-surface" role="group" aria-label="מבט בתוך המשרד. חצי ימין ושמאל מסובבים את המבט">
-
-      </div>
-      <div class="office-pins" aria-label="נקודות בחלל">
-        <a class="office-pin door-pin" href="#showroom" data-door="showroom" aria-label="דרך הדלת לחדר ההדגמות" hidden><span class="pin-core" aria-hidden="true">↗</span><span class="pin-label">חדר ההדגמות</span></a>
-        <button class="office-pin table-pin" id="table-pin" type="button" hidden><span class="pin-core" aria-hidden="true">+</span><span class="pin-label" id="pin-label"></span></button>
-        <a class="project-plate" href="assets/projects/myshift/index.html" data-project="myshift" aria-label="פתיחת MyShift מתוך לוח הפרויקטים" aria-haspopup="dialog" hidden></a>
-        <a class="project-plate" href="assets/projects/gearguard/index.html" data-project="gearguard" aria-label="פתיחת GearGuard מתוך לוח הפרויקטים" aria-haspopup="dialog" hidden></a>
-        <a class="project-plate" href="/bookeasy/" data-project="bookeasy" aria-label="פתיחת BookEasy מתוך לוח הפרויקטים" hidden></a>
-        <a class="project-plate" href="https://etz-umlo-online.vercel.app/" data-project="etz-umlo" aria-label="פתיחת עץ ומלואו מתוך לוח הפרויקטים" aria-haspopup="dialog" hidden></a>
-        <a class="project-plate" href="https://shuon-shifts-il.web.app/demo" data-project="shuon" aria-label="פתיחת שועון מתוך לוח הפרויקטים" aria-haspopup="dialog" hidden></a>
-        <button class="project-wall-open" id="project-wall-open" type="button" aria-label="פתחו את לוח הפרויקטים בתצוגה גדולה" aria-haspopup="dialog" aria-controls="project-gallery" hidden><span aria-hidden="true">להגדלה ↗</span></button>
-      </div>
-      <div class="look-dial" hidden><button id="look-left" type="button" aria-label="להביט שמאלה">‹</button><button id="look-center" type="button" aria-label="למרכז את המבט"><svg class="icon" aria-hidden="true"><use href="#look"/></svg></button><button id="look-right" type="button" aria-label="להביט ימינה">›</button></div>
-    </div>
     <div class="office-trail">
       <section class="station entrance" id="home" data-room="lobby" aria-labelledby="home-title" tabindex="-1">
         <div class="station-copy">
@@ -60,13 +43,12 @@
           <div class="entrance-actions"><a class="solid-link" href="#projects-room">ראו עבודות</a><a class="text-link" id="home-contact" href="#contact-room">דברו איתנו</a></div>
         </div>
         <div class="entrance-visual">
-          <picture class="room-photo"><source media="(max-width:680px)" srcset="assets/office/entry-doorway-mobile.webp"><img src="assets/office/entry-studio.webp" width="1200" height="800" fetchpriority="high" alt="קיר הכניסה לסטודיו ראבן ומעבר לחדר ההדגמות"></picture>
-          <button id="tour-toggle" class="tour-toggle" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#look"/></svg><span>סיור במשרד</span></button>
-          <p class="tour-status" id="tour-status" role="status"></p>
+          <picture class="room-photo"><source media="(max-width:680px)" srcset="assets/office/entry-studio-mobile.webp"><img src="assets/office/entry-studio.webp" width="1536" height="1024" fetchpriority="high" alt="קיר הכניסה לסטודיו ראבן ומעבר לחדר ההדגמות"></picture>
+          <button id="tour-toggle" class="tour-toggle" type="button" aria-haspopup="dialog" aria-controls="office-tour" hidden>סיור במשרד</button>
         </div>
       </section>
       <section class="station room-station" id="showroom" data-room="showroom" aria-labelledby="showroom-title" tabindex="-1">
-        <picture class="room-photo"><source media="(max-width:680px)" srcset="assets/office/showroom-detail-mobile.webp"><img loading="lazy" decoding="async" src="assets/office/showroom-detail.webp" width="1536" height="1024" alt=""></picture>
+        <picture class="room-photo"><source media="(max-width:680px)" srcset="assets/office/showroom-studio-mobile.webp"><img loading="lazy" decoding="async" src="assets/office/showroom-studio.webp" width="1536" height="1024" alt=""></picture>
         <div class="station-copy">
           <p class="room-sign">חדר ההדגמות</p>
           <h2 id="showroom-title">ככה זה <em>עובד בפועל.</em></h2>
@@ -91,7 +73,7 @@
         </div>
       </section>
       <section class="station projects-station" id="projects-room" data-room="projects" aria-labelledby="projects-title" tabindex="-1">
-        <picture class="room-photo"><source media="(max-width:680px)" srcset="assets/office/projects-still-mobile.webp"><img loading="lazy" decoding="async" src="assets/office/projects-still.webp" width="1536" height="1024" alt=""></picture>
+        <picture class="room-photo"><source media="(max-width:680px)" srcset="assets/office/projects-studio-mobile.webp"><img loading="lazy" decoding="async" src="assets/office/projects-studio.webp" width="1536" height="1024" alt=""></picture>
         <div class="station-copy">
           <p class="room-sign">חדר הפרויקטים</p>
           <h2 id="projects-title">הפרויקטים <em>שלנו.</em></h2>
@@ -109,7 +91,7 @@
         </div>
       </section>
       <section class="station final-station" id="contact-room" data-room="contact" aria-labelledby="contact-title" tabindex="-1">
-        <picture class="room-photo"><source media="(max-width:680px)" srcset="assets/office/contact-detail-mobile.webp"><img loading="lazy" decoding="async" src="assets/office/contact-detail.webp" width="1536" height="1024" alt=""></picture>
+        <picture class="room-photo"><source media="(max-width:680px)" srcset="assets/office/contact-studio-mobile.webp"><img loading="lazy" decoding="async" src="assets/office/contact-studio.webp" width="1536" height="1024" alt=""></picture>
         <div class="station-copy">
           <p class="room-sign">חדר הפגישות</p>
           <h2 id="contact-title">מה תרצו <em>שנבנה יחד?</em></h2>
@@ -236,9 +218,23 @@
     </article>
     <footer class="project-inquiry"><a href="#contact-room" id="project-inquiry" data-inquiry-topic>נדבר על פרויקט דומה</a></footer>
   </dialog>
+  <dialog class="photo-tour" id="office-tour" aria-labelledby="tour-title">
+    <header class="photo-tour-heading"><h2 id="tour-title">סיור במשרד</h2><button type="button" id="tour-close" autofocus>סגירה</button></header>
+    <div id="tour-photo" class="photo-tour-frame"></div>
+    <div class="photo-tour-info">
+      <h3 id="tour-room-title"></h3>
+      <p id="tour-status" role="status" aria-atomic="true"></p>
+      <button type="button" class="photo-tour-retry" id="tour-retry" hidden>לטעון שוב</button>
+    </div>
+    <nav class="photo-tour-controls" aria-label="מעבר בין תמונות החדרים">
+      <button type="button" id="tour-prev">החדר הקודם</button>
+      <button type="button" id="tour-next">החדר הבא</button>
+      <a id="tour-content" hidden>לתוכן החדר</a>
+    </nav>
+  </dialog>
   <dialog class="help-dialog" id="help" aria-labelledby="help-title"><div class="display-top"><h2 id="help-title">ניווט בסטודיו</h2><button class="close-dialog" id="help-close" type="button" aria-label="סגירה">×</button></div>
-    <p>בחרו חדר בניווט, או גללו בין ההדגמות, העבודות וטופס הפנייה. בסיור אפשר להביט לצדדים בגרירה או בעזרת מקשי החצים.</p>
-    <label class="motion-option"><input type="checkbox" id="static-view">הפעלת סיור במשרד</label><p id="tour-help-status" role="status"></p>
+    <p>בחרו חדר בתפריט או גללו בין ההדגמות, הפרויקטים וטופס הפנייה. בסיור אפשר לעבור בין צילומי ארבעת החדרים ולפתוח את התוכן של כל חדר.</p>
+    <button type="button" id="help-tour" aria-haspopup="dialog" aria-controls="office-tour">סיור במשרד</button>
   </dialog>
 </body>
 </html>

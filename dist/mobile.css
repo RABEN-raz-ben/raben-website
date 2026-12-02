@@ -1,4 +1,4 @@
-/* A compact document first. Only the optional spatial tour needs a fixed scene. */
+/* Layout of the room sections on small screens. */
 :root{--phone-header:92px;--phone-panel:#20271f;--phone-rule:#56604b}
 .studio-bar{height:var(--phone-header);grid-template-columns:1fr auto;grid-template-rows:46px 46px;gap:0;padding-inline:16px}
 .studio-logo{grid-column:1;grid-row:1}
@@ -9,15 +9,15 @@
 .studio-nav a[aria-current]::after{inset-inline:12px}
 .office-journey{padding-top:var(--phone-header)}
 .station{scroll-margin-top:var(--phone-header)}
-body:not(.office-enhanced) .station{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0;background:#1b221b}
-body:not(.office-enhanced) .station::before{content:none}
-body:not(.office-enhanced) .station-copy{order:0;width:100%;max-width:36rem;margin-inline:auto;padding:26px 20px}
-body:not(.office-enhanced) .entrance .station-copy{padding-block:24px 22px}
-body:not(.office-enhanced) .entrance-visual{position:relative;display:block;width:100%;order:1}
-body:not(.office-enhanced) .room-photo{position:relative;inset:auto;z-index:auto;order:1;width:100%;height:clamp(165px,48vw,265px)}
-body:not(.office-enhanced) .entrance .room-photo img{object-position:50% 46%}
-body:not(.office-enhanced) .station+.station{margin:0}
-body:not(.office-enhanced) #showroom{padding:0}
+body .office-trail .station{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0;background:#1b221b}
+body .office-trail .station::before{content:none}
+body .office-trail .station-copy{order:0;width:100%;max-width:36rem;margin-inline:auto;padding:26px 20px}
+body .office-trail .entrance .station-copy{padding-block:24px 22px}
+body .office-trail .entrance-visual{position:relative;display:block;width:100%;order:1}
+body .office-trail .room-photo{position:relative;inset:auto;z-index:auto;order:1;width:100%;height:clamp(165px,48vw,265px)}
+body .office-trail .entrance .room-photo img{object-position:50% 46%}
+body .office-trail .station+.station{margin:0}
+body .office-trail #showroom{padding:0}
 .room-sign{font-size:13px;margin-bottom:11px}
 .station h1{font-size:clamp(35px,8.5vw,50px);line-height:1.02}
 .station h2,.projects-station h2,.final-station h2{font-size:clamp(33px,8.4vw,47px)}
@@ -26,7 +26,6 @@ body:not(.office-enhanced) #showroom{padding:0}
 .entrance-actions{flex-wrap:wrap;gap:10px 20px;margin-top:16px}
 .entrance-actions a,.next-room,.project-exits .next-room{min-height:44px;font-size:15px}
 .entrance-visual .tour-toggle{inset:auto auto 12px 14px}
-.tour-status:not(:empty){inset:8px auto auto 10px}
 .project-gallery-open{min-height:48px}
 .station .project-list{margin-top:10px}
 .project-list a{min-height:51px}
@@ -40,12 +39,3 @@ body:not(.office-enhanced) #showroom{padding:0}
 #studio-contact .solid-link{width:100%}
 .studio-footer{padding-block:10px}
 .studio-footer nav{gap:18px}
-.office-enhanced .office-world{top:var(--phone-header)}
-.office-enhanced .scene-surface,.office-enhanced .office-pins{height:100%}
-.office-enhanced .look-dial{top:12px;left:12px}
-.office-enhanced .look-dial button{width:44px;height:44px}
-.office-enhanced .station{padding:clamp(155px,44svh,400px) 14px 24px;min-height:calc(100svh - var(--phone-header))}
-.office-enhanced .station+.station{margin-top:34svh}
-.office-enhanced .station-copy{align-self:end;padding:18px;background:#20271ff2;border-inline-start:2px solid #bcad80}
-.office-enhanced .entrance .tour-toggle{inset:16px 16px auto auto}
-.office-enhanced .entrance .tour-status{inset:70px 16px auto auto}

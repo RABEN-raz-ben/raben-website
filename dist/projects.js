@@ -9,7 +9,6 @@
   const aboutButton = dialog.querySelector('[data-view="about"]');
   const gallery = byId("project-gallery");
   const galleryOpen = byId("project-gallery-open");
-  const wallOpen = byId("project-wall-open");
   const galleryClose = byId("project-gallery-close");
   const galleryScroll = byId("project-gallery-scroll");
   const galleryStatus = byId("project-gallery-status");
@@ -111,7 +110,7 @@
   }
 
   galleryRetry.onclick = () => { galleryClose.focus({preventScroll:true}); openGallery(galleryOpener); };
-  [galleryOpen, wallOpen].forEach(trigger => trigger.addEventListener("click", () => openGallery(trigger)));
+  galleryOpen.addEventListener("click", () => openGallery(galleryOpen));
   galleryClose.addEventListener("click", () => gallery.close());
   gallery.addEventListener("click", event => {
     if (event.target !== gallery) return;
