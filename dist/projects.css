@@ -177,3 +177,18 @@ html:has(.project-gallery[open]){overflow:hidden}
   [data-case-style=plant] .project-case-interface{max-height:none;width:100%}
   [data-case-style=shuon] .project-case-screen{min-height:0}
 }
+
+/* The garden portrait's published original is 1200 × 1600 pixels. */
+.project-document .garden-portrait{width:min(100%,810px);height:auto}
+@media(min-resolution:2dppx){.project-document .garden-portrait{max-width:min(100%,600px)}}
+@media(min-resolution:3dppx){.project-document .garden-portrait{max-width:min(100%,400px)}}
+@media(min-resolution:3dppx){
+  .project-gallery-card[data-project=etz-umlo] .project-gallery-image img,
+  [data-case-style=plant] .project-case-screen .project-case-photo{max-width:min(100%,400px);max-height:533px;object-fit:contain;justify-self:center}
+  .project-case-interface[src$="/order.webp"]{max-width:min(100%,368px)}
+  .project-case-interface[src$="/catalog.webp"],.project-case-interface[src$="/sets.webp"]{max-width:min(100%,400px)}
+  .project-case-interface[src$="/example.webp"]{max-width:min(100%,429px)}
+}
+@media(max-width:680px){
+  [data-case-style=plant] .project-case-screen .project-case-photo{width:auto;height:auto;max-height:170px;object-fit:contain;justify-self:center}
+}

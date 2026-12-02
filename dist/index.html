@@ -10,18 +10,18 @@
   <link rel="preload" href="/assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/typography.css">
   <link rel="stylesheet" href="/contact.css">
-  <link rel="stylesheet" href="style.css?v=studio-fonts-4"><link rel="stylesheet" href="showroom.css?v=studio-preview-4">
-  <link rel="stylesheet" href="projects.css?v=studio-3"><link rel="stylesheet" href="studio.css?v=products-1"><link rel="stylesheet" href="mobile.css?v=products-1" media="(max-width:680px)"><link rel="stylesheet" href="sayback.css">
-  <script defer src="showroom.js?v=studio-3"></script><script defer src="projects.js?v=studio-3"></script><script defer src="navigation.js"></script><script defer src="contact.js?v=bookeasy-3"></script>
+  <link rel="stylesheet" href="style.css?v=studio-fonts-4"><link rel="stylesheet" href="showroom.css?v=high-density-1">
+  <link rel="stylesheet" href="projects.css?v=high-density-1"><link rel="stylesheet" href="studio.css?v=high-density-1"><link rel="stylesheet" href="mobile.css?v=high-density-1" media="(max-width:680px)"><link rel="stylesheet" href="sayback.css">
+  <script defer src="showroom.js?v=studio-3"></script><script defer src="projects.js?v=high-density-1"></script><script defer src="navigation.js"></script><script defer src="contact.js?v=bookeasy-3"></script>
   <noscript><style>.exhibit-list,.featured-open,.showroom-open{display:none!important}</style></noscript>
   <meta property="og:title" content="RABEN Studio">
   <meta property="og:description" content="אתרים, אפליקציות וכלים לעסקים">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://raben-studio.onrender.com/">
   <meta property="og:url" content="https://raben-studio.onrender.com/">
-  <meta property="og:image" content="https://raben-studio.onrender.com/assets/raben-share.jpg?v=products">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://raben-studio.onrender.com/assets/raben-share.jpg?v=studio-2x">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
   <meta property="og:image:alt" content="RABEN, הסטודיו של רז ובן, לצד מסך מתוך הדגמת קטלוג הקרמיקה">
   <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -44,13 +44,24 @@
           <div class="entrance-actions"><a class="solid-link" href="#projects-room">לפרויקטים שבנינו</a><a class="text-link" id="home-contact" href="#contact-room">דברו איתנו</a></div>
         </div>
         <figure class="product-showcase">
-          <picture>
-            <source media="(max-width:680px)" srcset="assets/ceramics/catalog-showcase-mobile.webp">
-            <img src="assets/ceramics/catalog-showcase.webp" width="1440" height="810" fetchpriority="high" alt="מסך מהקטלוג של ״חומר״ עם צילום ספל קרמיקה, בחירת כלי ושמירה לבחירה האישית">
-          </picture>
+          <div class="catalog-snapshot" aria-hidden="true">
+            <div class="snapshot-heading"><strong>חֹמֶר</strong><span>בית מלאכה לקרמיקה</span></div>
+            <div class="snapshot-product">
+              <div class="snapshot-details">
+                <span>קולקציית הסטודיו</span>
+                <strong>ספל בוקר</strong>
+                <p>חימר אבן בזיגוג זית</p>
+                <small>נפח 220 מ״ל</small>
+              </div>
+              <img src="assets/ceramics/cup-preview.webp"
+                   srcset="assets/ceramics/cup-320.webp 320w, assets/ceramics/cup-preview.webp 560w, assets/ceramics/cup.webp 720w"
+                   sizes="(max-width:680px) 44vw, (max-width:1440px) 25vw, 380px"
+                   width="720" height="960" fetchpriority="high" alt="">
+            </div>
+          </div>
           <figcaption>
             <span>״חומר״ <span class="caption-separator" aria-hidden="true">/</span> קטלוג קרמיקה לדוגמה</span>
-            <button class="featured-open" type="button" data-open-demo="web" aria-haspopup="dialog" aria-controls="display-dialog">התנסו בקטלוג <span aria-hidden="true">←</span></button>
+            <button class="featured-open" type="button" data-open-demo="web" aria-haspopup="dialog" aria-controls="display-dialog">התנסו בקטלוג <span class="catalog-arrow" aria-hidden="true"></span></button>
           </figcaption>
         </figure>
       </section>
@@ -84,7 +95,7 @@
             <p class="room-sign">תיק עבודות</p>
             <h2 id="projects-title">הפרויקטים <em>שלנו.</em></h2>
             <p class="purpose">אפשר לנסות את הכלים לניהול משמרות וציוד כאן באתר, או לעיין במסכים ובאתרי המוצרים.</p>
-            <button class="project-gallery-open" id="project-gallery-open" type="button" aria-haspopup="dialog" aria-controls="project-gallery" hidden>ללוח הפרויקטים בתמונות <span aria-hidden="true">↗</span></button>
+            <button class="project-gallery-open" id="project-gallery-open" type="button" aria-haspopup="dialog" aria-controls="project-gallery" hidden>ללוח הפרויקטים בתמונות <span class="gallery-arrow" aria-hidden="true"></span></button>
           </div>
           <div class="project-list" aria-label="בחירת פרויקט">
             <a href="assets/projects/myshift/index.html" data-project="myshift"><img class="work-thumb" src="assets/projects/mobile/myshift.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong lang="en" dir="ltr">MyShift</strong><span>שיבוץ משמרות לצוות</span><small data-preview="התנסות כאן">לדף ההדגמה</small></a>
@@ -92,7 +103,7 @@
             <a href="/bookeasy/" data-project="bookeasy"><img class="work-thumb" src="assets/projects/mobile/bookeasy.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong lang="en" dir="ltr">BookEasy</strong><span>קביעת תורים לעסקים</span><small>לפרטים ולהדגמה</small></a>
             <a href="https://etz-umlo-online.vercel.app/" data-project="etz-umlo"><img class="work-thumb" src="assets/projects/mobile/etz-umlo.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong>עץ ומלואו</strong><span>בחירת צמחים לפי תנאי אור</span><small data-preview="מסכים וקישור לחנות">לאתר החנות</small></a>
             <a href="https://shuon-shifts-il.web.app/demo" data-project="shuon"><img class="work-thumb" src="assets/projects/mobile/shuon.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong>שועון</strong><span>רישום משמרות ואומדן שכר</span><small data-preview="מסכים וקישור לדמו">לדמו של שועון</small></a>
-            <a href="assets/projects/sayback/index.html" data-project="sayback"><img class="work-thumb" src="assets/projects/sayback/image.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong lang="en" dir="ltr">SayBack</strong><span>ניסוח תשובות להודעות בעברית</span><small data-preview="מסכים וקישור למוצר">לדף הפרויקט</small></a>
+            <a href="assets/projects/sayback/index.html" data-project="sayback"><img class="work-thumb" src="assets/projects/mobile/sayback.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong lang="en" dir="ltr">SayBack</strong><span>ניסוח תשובות להודעות בעברית</span><small data-preview="מסכים וקישור למוצר">לדף הפרויקט</small></a>
           </div>
           <div class="project-exits"><a class="next-room" href="#showroom">חזרה להדגמות</a><a class="next-room" href="#contact-room">ליצירת קשר</a></div>
         </div>

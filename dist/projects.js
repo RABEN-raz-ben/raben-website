@@ -33,6 +33,12 @@
   let frame, frameTimer, readyCheck;
   galleryOpen.hidden = false;
 
+  function setProjectImage(image, project, sizes) {
+    image.sizes = sizes;
+    image.srcset = project.imageSrcset || "";
+    image.src = project.image;
+  }
+
   function cancelRequest(owner) {
     requests.get(owner)?.abort();
     requests.delete(owner);
@@ -83,7 +89,7 @@
         const figure = document.createElement("div");
         figure.className = "project-gallery-image";
         const img = document.createElement("img");
-        img.src = item.image;
+        setProjectImage(img, item, "(max-width:680px) calc(100vw - 32px), (max-width:980px) 46vw, (max-width:1400px) 32vw, 410px");
         img.alt = "";
         img.decoding = "async";
         if (index > 2) img.loading = "lazy";
@@ -226,7 +232,13 @@
       buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
       const screen = c.screens[index];
       const img = byId("project-case-image");
-      img.src = screen.src;
+      if (screen.src === project.image) {
+        setProjectImage(img, project, "(max-width:680px) 90vw, (max-width:1280px) 63vw, 816px");
+      } else {
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        img.src = screen.src;
+      }
       img.alt = screen.alt;
       byId("project-case-caption").textContent = screen.caption;
     }
@@ -282,7 +294,7 @@
       return item;
     }));
     byId("project-edition").textContent = project.edition;
-    byId("project-image").src = project.image;
+    setProjectImage(byId("project-image"), project, "(max-width:680px) 90vw, (max-width:1280px) 66vw, 870px");
     byId("project-image").alt = project.caption;
     byId("project-caption").textContent = project.caption;
     const fullLink = byId("project-full");

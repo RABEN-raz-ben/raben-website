@@ -11,7 +11,8 @@
     ],
     "caption": "מסך המנהל בדמו של MyShift. סידור שבועי לארבע מחלקות, עם עובדים ממוספרים ושלוש משמרות פנויות.",
     "image": "assets/projects/myshift/image.webp",
-    "demo": "assets/projects/myshift/demo/index.html"
+    "demo": "assets/projects/myshift/demo/index.html",
+    "imageSrcset": "assets/projects/myshift/image.webp 1350w, assets/projects/myshift/image-retina.webp 3456w"
   },
   "gearguard": {
     "name": "GearGuard",
@@ -25,7 +26,8 @@
     ],
     "caption": "לוח ציוד לכנס לדוגמה. הרדאר מציג אילו פריטים נמצאים בשטח, חזרו למחסן או ממתינים לבדיקה.",
     "image": "assets/projects/gearguard/image.webp",
-    "demo": "assets/projects/gearguard/demo/index.html"
+    "demo": "assets/projects/gearguard/demo/index.html",
+    "imageSrcset": "assets/projects/gearguard/image.webp 1350w, assets/projects/gearguard/image-retina.webp 3456w"
   },
   "bookeasy": {
     "name": "BookEasy",
@@ -39,7 +41,8 @@
     ],
     "caption": "דף ההזמנות של ברבר סטודיו, מספרה לדוגמה. לצד כל שירות מופיעים המחיר ומשך התור.",
     "image": "assets/projects/bookeasy/image.webp",
-    "demo": "assets/projects/bookeasy/demo/index.html"
+    "demo": "assets/projects/bookeasy/demo/index.html",
+    "imageSrcset": "assets/projects/bookeasy/image.webp 1350w, assets/projects/bookeasy/image-retina.webp 3456w"
   },
   "etz-umlo": {
     "name": "עץ ומלואו",
@@ -138,7 +141,8 @@
           "src": "assets/projects/shuon/salary.webp"
         }
       ]
-    }
+    },
+    "imageSrcset": "assets/projects/shuon/image.webp 1350w, assets/projects/shuon/today.webp 3180w"
   },
   "sayback": {
     "name": "SayBack",
@@ -179,6 +183,7 @@
           "src": "assets/projects/sayback/example.webp"
         }
       ]
-    }
+    },
+    "imageSrcset": "assets/projects/sayback/image.webp 1350w, assets/projects/sayback/image-retina.webp 3360w"
   }
 }
