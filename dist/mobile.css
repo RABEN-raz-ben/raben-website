@@ -1,41 +1,38 @@
-/* Small screens share the product-led layout and keyboard-accessible navigation. */
-:root { --display-pad:clamp(16px,5vw,30px); }
-.studio-bar { min-height:0; display:grid; grid-template-columns:1fr; gap:0; padding-inline:var(--display-pad); }
-.studio-logo { min-height:45px; gap:11px; }
-.studio-logo b { font-size:27px; }
-.studio-logo>span { font-size:10px; }
-.studio-nav { justify-content:space-between; gap:5px; border-top:1px solid var(--line); }
-.studio-nav a { min-height:44px; padding-inline:4px; font-size:15px; }
-.studio-nav a[aria-current]::after { inset:auto 4px 3px; }
-.station { padding:43px var(--display-pad); scroll-margin-top:90px; }
-.station.entrance { display:grid; grid-template-columns:1fr; gap:25px; padding-block:32px 34px; }
-.station h1 { font-size:clamp(42px,10.4vw,62px); }
-.station h2,.projects-station h2,.final-station h2 { font-size:clamp(34px,8vw,46px); }
-.station .room-sign { font-size:14px; margin-bottom:11px; }
-.station .purpose { font-size:18px; line-height:1.42; margin-top:10px; }
-.entrance-actions { gap:10px 23px; margin-top:18px; }
-.product-showcase { padding:14px 13px 0; border-radius:6px; }
-.product-showcase figcaption { min-height:47px; font-size:14px; gap:5px; }
-.featured-open { font-size:14px; }
-#showroom { padding:43px var(--display-pad); }
-#showroom .station-copy,.projects-station .station-copy,.final-station .station-copy { display:grid; grid-template-columns:1fr; gap:19px; padding:0; }
-#showroom .section-intro :is(h2,em) { display:inline; }
-#showroom .showroom-open { width:fit-content; margin-top:13px; }
-#showroom .exhibit-list { grid-template-columns:1fr; gap:8px; }
-#showroom .exhibit-card { flex-direction:row; align-items:center; min-height:78px; }
-#showroom .exhibit-thumb { width:94px; height:78px; flex:none; }
-#showroom .exhibit-copy { padding:9px 14px; }
-#showroom .next-room,.project-exits { grid-column:1; }
-.projects-station { padding:43px var(--display-pad); }
-.projects-station .project-list a { grid-template-columns:56px minmax(0,1fr) auto 15px; gap:7px; min-height:62px; }
-.work-thumb { width:55px; height:38px; }
-.projects-station .project-list a strong { font-size:22px; }
-.projects-station .project-list a span { font-size:14px; }
-.project-exits { gap:8px; flex-wrap:wrap; }
-.project-gallery-scroll,.project-about { overscroll-behavior:contain; padding-bottom:max(24px,env(safe-area-inset-bottom)); }
-.project-gallery-bar,.project-mast { padding-top:max(11px,env(safe-area-inset-top)); }
-.project-gallery-bar button,#project-close,.project-case-picker button,#project-case-open { min-height:44px; }
-.contact-fields { grid-template-columns:1fr; }
-.studio-form .solid-link { width:100%; }
-.studio-footer { padding-block:12px; }
-.studio-footer nav { gap:14px; }
+:root { --header-offset: 12px; }
+
+.studio-bar { position: relative; }
+.studio-bar-inner { display: grid; grid-template-columns: minmax(56px, 1fr) minmax(0, max-content); gap: 0 8px; padding-top: 5px; }
+.studio-logo { justify-self: start; }
+.studio-logo img { width: 56px; }
+.header-quote { overflow-wrap: anywhere; grid-area: 1 / 2; min-height: 44px; padding-inline: 12px; font-size: .98rem; }
+.studio-nav { grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--border-subtle); margin-block-start: 5px; }
+.studio-nav a { font-size: .98rem; }
+.entrance { padding-block: 38px 42px; }
+.hero-layout, .about-inner, .split-layout { grid-template-columns: 1fr; }
+.hero-layout { gap: 23px; }
+.hero-copy h1 { font-size: clamp(2.85rem, 11.5vw, 4rem); }
+.entrance-actions { margin-block: 19px 12px; gap: 8px; }
+.entrance-actions a { padding-inline: 12px; }
+.hero-work { padding: 19px; border-radius: 18px; }
+.hero-screen { width: 160px; }
+.service-list, .process-list { grid-template-columns: 1fr; gap: 12px; }
+.process-list li { padding-block-start: 13px; }
+.studio-form .solid-link { width: 100%; }
+#showroom .exhibit-list { grid-template-columns: 1fr; gap: 8px; }
+#showroom .exhibit-card { flex-direction: row; align-items: center; }
+#showroom .exhibit-thumb { width: 91px; aspect-ratio: 1.25; flex: none; }
+.project-gallery-scroll, .project-about { overscroll-behavior: contain; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.project-gallery-bar, .project-mast { padding-top: max(11px, env(safe-area-inset-top)); }
+.project-gallery-bar button, #project-close, .project-case-picker button, #project-case-open { min-height: 44px; }
+.studio-footer { padding-block: 13px; }
+
+@media (max-width: 420px) {
+  .contact-fields { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 380px) {
+  .entrance-actions { display: grid; justify-items: start; }
+  .entrance-actions .solid-link { width: 100%; }
+  .hero-screen { width: 128px; }
+  .hero-work { padding: 14px; }
+}

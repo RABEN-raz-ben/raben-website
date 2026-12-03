@@ -6,7 +6,7 @@
   const tabs=[...display.querySelectorAll('[role="tab"]')];
   const inquiry=byId("showroom-inquiry");
   const topics={
-    web:["קטלוג מוצרים","נדבר על קטלוג לעסק שלי"],
+    web:["קטלוג מוצרים","לדבר על אתר לעסק שלי"],
     app:["אפליקציה לאריזת הזמנות","נדבר על אפליקציה לצוות שלי"],
     tool:["כלי לתמחור","נדבר על כלי תמחור לעסק שלי"]
   };
@@ -60,14 +60,19 @@
   }
   window.RabenShowroom={open};
   document.querySelectorAll("[data-open-demo]").forEach(button=>button.onclick=()=>open(button.dataset.openDemo,button));
-  byId("display-close").onclick=()=>display.close();
-  display.addEventListener("close",()=>{
-    if(opener?.isConnected && !opener.hidden && document.activeElement===document.body)opener.focus({preventScroll:true});
+  function dismiss(){
+    display.close();
+    if(opener?.isConnected)opener.focus({preventScroll:true});
+  }
+  byId("display-close").onclick=dismiss;
+  display.addEventListener("cancel",event=>{
+    event.preventDefault();
+    dismiss();
   });
   display.addEventListener("click",event=>{
     if(event.target!==display)return;
     const r=display.getBoundingClientRect();
-    if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)display.close();
+    if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)dismiss();
   });
   tabs.forEach((tab,index)=>{
     tab.onclick=()=>select(tab.id.substring(4),true);

@@ -106,25 +106,10 @@
  background:#242d23df;border:1px solid #d3c9a356;border-radius:5px;box-shadow:inset 0 1px #fff6d611;
 }
 #showroom .exhibit-card:hover{background:#344233;border-color:#ddcfa183}
-#showroom .exhibit-thumb{width:57px;aspect-ratio:1.26;display:block;border-radius:3px;overflow:hidden;background:#435447 center/cover no-repeat}
-#showroom [data-thumb=web] {
-  background-color:#d7c2a3;
-  background-image:image-set(url("assets/ceramics/cup-preview.webp") 1x,url("assets/ceramics/cup.webp") 2x);
-  background-size:min(100%,var(--ceramic-print-width)) auto;
-  background-position:50% 55%;
-}
-#showroom [data-thumb=app] {
-  background-image:image-set(url("assets/ceramics/packing-preview.webp") 2x,url("assets/ceramics/packing-retina.webp") 3x);
-}
-#showroom [data-thumb=tool] {
-  background-image:image-set(url("assets/ceramics/pricing-preview.webp") 2x,url("assets/ceramics/pricing-retina.webp") 3x);
-}
-@media (max-width:680px) {
-  #showroom [data-thumb=web] { background-image:url("assets/ceramics/cup-320.webp"); background-size:cover; }
-  #showroom [data-thumb=app] { background-image:url("assets/ceramics/packing-mini.webp"); }
-  #showroom [data-thumb=tool] { background-image:url("assets/ceramics/pricing-mini.webp"); }
-  #showroom .exhibit-card :is([data-thumb=app],[data-thumb=tool]) { background-size:cover; }
-}
+#showroom .exhibit-thumb { display: block; overflow: hidden; background: #E5E9E2; }
+#showroom .exhibit-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#showroom [data-thumb=web] img { object-position: center 55%; }
+#showroom [data-thumb=app] img, #showroom [data-thumb=tool] img { object-fit: contain; }
 #showroom .exhibit-copy{display:grid;gap:2px;color:#fff9eb}
 #showroom .exhibit-copy small{color:#e6d7ab;font-size:12px;line-height:1.24}
 #showroom .exhibit-copy b{font-size:18px;line-height:1.15}

@@ -13,9 +13,22 @@ async preview => {
     }
     const isImage = element instanceof HTMLImageElement;
     if (isImage) {
-      // Let a new srcset or tab selection take effect before decoding the selected file.
+      // Scrolling into view can start a lazy request after the next frame.
       await new Promise(requestAnimationFrame);
-      await element.decode();
+      if (!element.complete || !element.currentSrc) {
+        await new Promise(resolve => {
+          const timeout = setTimeout(settled, 5000);
+          function settled() {
+            clearTimeout(timeout);
+            element.removeEventListener('load', settled);
+            element.removeEventListener('error', settled);
+            resolve();
+          }
+          element.addEventListener('load', settled);
+          element.addEventListener('error', settled);
+        });
+      }
+      if (!element.naturalWidth) return 'image did not load ' + (element.currentSrc || element.src);
     }
     let src = isImage ? element.currentSrc : style.backgroundImage.match(/^url\("(.*)"\)$/)?.[1];
     if (!isImage && style.backgroundImage.startsWith('image-set(')) {
@@ -78,27 +91,29 @@ async preview => {
         }
       }
       await page.goto(base.href);
-      const heroText = await page.locator('.catalog-snapshot .snapshot-details').innerText();
-      if (!/ספל/.test(heroText)) throw new Error('The featured product name must be live text');
-      await check('.catalog-snapshot .snapshot-details strong, .catalog-snapshot img');
-      await check('.exhibit-thumb');
-      await check('.exhibit-thumb img, .work-thumb');
-      await page.locator('.featured-open').click();
+      const heroText = await page.locator('#home-title').innerText();
+      if (!/אתר מקצועי/.test(heroText)) throw new Error('The service name must be live text');
+      await check('.hero-screen img');
+      await check('.portfolio-preview img');
+      await check('.exhibit-thumb img');
+      await page.locator('#projects-room [data-open-demo="web"]').click();
       await check('#ceramic-photo');
       const cup = await page.locator('#ceramic-photo').evaluate(img => img.currentSrc);
       await page.locator('[data-ceramic="vase"]').click();
       await check('#ceramic-photo');
       if (await page.locator('#ceramic-photo').evaluate(img => img.currentSrc) === cup) throw new Error('Vase still shows the cup');
       await page.locator('#display-close').click();
-      const cases = await page.locator('.project-list [data-project]').evaluateAll(links => links.map(link => link.dataset.project));
+      const cases = await page.locator('a[data-gallery-source]').evaluateAll(links => links.map(link => link.dataset.project));
       if (!cases.length) throw new Error('No portfolio cases found');
+      await page.locator('.projects-more summary').click();
+      await check('.work-thumb');
       await page.locator('#project-gallery-open').click();
       await page.locator('.project-gallery-image img').first().waitFor();
       await check('.project-gallery-image img');
       await page.locator('#project-gallery-close').click();
       // BookEasy opens its product page directly; the remaining projects open dialogs.
       for (const id of cases.filter(id => id !== 'bookeasy')) {
-        await page.locator('.project-list [data-project="' + id + '"]').click();
+        await page.locator('a[data-gallery-source][data-project="' + id + '"]').click();
         await page.locator('#project-load').waitFor({state: 'hidden'});
         if (['etz-umlo', 'shuon', 'sayback'].includes(id)) {
           await page.locator('#project-case').waitFor();

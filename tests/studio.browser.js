@@ -2,18 +2,36 @@
 async preview => {
   const base = new URL('/', preview.url());
   if (!['localhost', '127.0.0.1'].includes(base.hostname)) throw new Error('Open the local preview first');
-  const context = await preview.context().browser().newContext({viewport:{width:390,height:844}});
+  const context = await preview.context().browser().newContext({
+    viewport:{width:390,height:844}, reducedMotion:'reduce'
+  });
   const assert = (condition, reason) => { if (!condition) throw new Error(reason); };
   try {
+    await context.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort());
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(base.href);
+    const campaign = new URL('?utm_source=chatgpt&utm_medium=paid&utm_campaign=raben_first_launch', base);
+    await page.goto(campaign.href);
     await page.evaluate(() => document.fonts.ready);
-    assert(await page.locator('html').getAttribute('dir') === 'rtl', 'The document must use RTL');
+    assert(await page.locator('html[lang="he"][dir="rtl"]').count() === 1, 'The document must use Hebrew and RTL');
+    assert(await page.getByRole('heading', {level:1}).count() === 1, 'Homepage must have a single H1');
+    assert((await page.locator('#home').innerText()).includes('בניית אתרים לעסקים'), 'Website service is missing from the first screen');
+    const analytics = page.locator('script[src^="https://static.cloudflareinsights.com/beacon.min.js"]');
+    assert(await analytics.count() === 1, 'The homepage must include exactly one Cloudflare beacon');
     assert(!await page.evaluate(() => performance.getEntriesByType('resource').some(e => /three-160|photographic-studio/.test(e.name))), '3D loaded before opting in');
-    for (const width of [320, 390, 768, 1440]) {
-      await page.setViewportSize({width, height:844});
+    assert(await page.locator('iframe').count() === 0, 'A demo iframe loaded before opting in');
+    for (const [width, height] of [[320, 844], [390, 844], [768, 1024], [1440, 900]]) {
+      await page.setViewportSize({width, height});
+      if (width <= 390) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const quoteBeforeImage = await page.evaluate(() => {
+          const action = document.getElementById('home-contact').getBoundingClientRect();
+          const artwork = document.querySelector('.hero-work').getBoundingClientRect();
+          return action.top >= 0 && action.bottom < Math.min(artwork.top, innerHeight);
+        });
+        assert(quoteBeforeImage, 'Mobile quote action must appear before the hero image at ' + width);
+      }
       const footer = page.getByRole('contentinfo');
       await footer.scrollIntoViewIfNeeded();
       const reachable = await footer.locator('a').evaluateAll(links => links.length >= 3 && links.every(link => {
@@ -24,11 +42,60 @@ async preview => {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Page overflows at ' + width);
     }
 
+    await page.setViewportSize({width:320,height:844});
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const largeText = await page.addStyleTag({content:'html { font-size: 200%; }'});
+    assert(await page.evaluate(() => {
+      const logo = document.querySelector('.studio-logo').getBoundingClientRect();
+      const quote = document.querySelector('.header-quote').getBoundingClientRect();
+      return quote.right <= logo.left && document.documentElement.scrollWidth <= innerWidth;
+    }), 'The header actions overlap or overflow at 320px with 200% text size');
+    await page.setViewportSize({width:320,height:430});
+    await page.locator('#contact-email').click();
+    assert(await page.locator('#contact-email').evaluate(field => {
+      const rect = field.getBoundingClientRect();
+      return document.activeElement === field && rect.top >= 0 && rect.bottom <= innerHeight &&
+        document.elementFromPoint(rect.left + 10, rect.top + 10) === field;
+    }), 'The focused contact field is obstructed in a short mobile viewport');
+    await largeText.evaluate(style => style.remove());
+
     await page.setViewportSize({width:390,height:844});
+    await page.goto(campaign.href);
+    // WebKit's default macOS keyboard navigation uses Option+Tab to include links.
+    const tabToLink = context.browser().browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
+    await page.keyboard.press(tabToLink);
+    const skip = page.getByRole('link', {name:'דילוג לתוכן הראשי'});
+    assert(await skip.evaluate(e => e === document.activeElement), 'The skip link must be first in keyboard navigation');
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#home').evaluate(e => e === document.activeElement), 'Skip to content did not focus the hero');
+    const quoteLinks = page.getByRole('link', {name:'בקשת הצעת מחיר', exact:true});
+    assert(await quoteLinks.count() >= 2, 'Missing a quote action in the header or hero');
+    for (const quote of await quoteLinks.all()) {
+      await page.keyboard.press('Tab');
+      await quote.focus();
+      assert(await quote.evaluate(e => e.matches(':focus-visible')), 'Keyboard quote action has no focus-visible state');
+      await quote.press('Enter');
+      assert(new URL(page.url()).hash === '#contact-room', 'A quote action did not reach the contact anchor');
+      assert(new URL(page.url()).search === campaign.search, 'A quote action lost campaign attribution');
+      await page.waitForFunction(() => {
+        const heading = document.querySelector('#contact-title').getBoundingClientRect();
+        const header = document.querySelector('.studio-bar').getBoundingClientRect();
+        return heading.top >= header.bottom - 1 && heading.top < innerHeight;
+      }, null, {timeout:4000});
+      await page.keyboard.press('Tab');
+      assert(await page.locator('#contact-name').evaluate(e => e === document.activeElement),
+        'The form name field must be next after keyboard activation of a quote link');
+      await page.locator('a.studio-logo').click();
+    }
+
     await page.goto(new URL('#contact-room', base).href);
     await page.locator('#contact-message').fill('טיוטה קיימת');
     // Manual scroll leaves #contact-room in the address bar. A CTA to the same hash must also work.
-    const demo = page.locator('[data-open-demo=web]:visible').first();
+    const demo = page.locator('#projects-room [data-open-demo=web]');
+    await demo.click();
+    await page.keyboard.press('Escape');
+    await page.locator('#display-dialog').waitFor({state:'hidden'});
+    assert(await demo.evaluate(e => e === document.activeElement), 'Ceramics dialog did not return focus');
     await demo.click();
     await page.locator('#tab-web').press('ArrowLeft');
     assert(await page.locator('#tab-app').getAttribute('aria-selected') === 'true', 'RTL tab navigation failed');
@@ -40,7 +107,8 @@ async preview => {
     assert(await page.locator('#inquiry-topic').inputValue(), 'Missing editable demo topic');
     assert(await page.locator('#contact-message').inputValue() === 'טיוטה קיימת', 'Inquiry overwrote message');
 
-    await page.locator('.studio-nav a[href="#projects-room"]').click();
+    await page.locator('#home a[href="#projects-room"]').click();
+    await page.locator('.projects-more summary').click();
     await page.locator('#project-gallery-open').click();
     const cards = page.locator('#project-gallery-grid a[data-project]');
     await cards.first().waitFor();
@@ -68,8 +136,11 @@ async preview => {
     await page.locator('#project-gallery').waitFor({state:'hidden'});
     assert((await page.locator('#inquiry-topic').inputValue()).includes('GearGuard'), 'Missing project name in contact form');
     assert(await page.locator('#contact-message').inputValue() === 'טיוטה קיימת', 'Second topic erased message');
+    assert(new URL(page.url()).hash === '#contact-room' && await page.locator('#studio-contact').isVisible(),
+      'Project inquiry did not return to the quote form');
+    assert(await analytics.count() === 1, 'Interaction unexpectedly added a second Cloudflare beacon');
     assert(errors.length === 0, errors.join('\n'));
-    return 'Viewport, footer, RTL keyboard, inquiry, six projects and nested dialog checks passed.';
+    return 'Campaign quote CTAs, keyboard and focus, four viewports, 200% text, one analytics tag, ceramics and six projects with nested dialog checks passed.';
   } finally {
     await context.close();
   }

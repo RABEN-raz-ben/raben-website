@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://raben-studio.onrender.com/sitemap.xml
+Sitemap: https://www.raben.co.il/sitemap.xml

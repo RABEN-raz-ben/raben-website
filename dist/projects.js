@@ -13,16 +13,30 @@
   const galleryScroll = byId("project-gallery-scroll");
   const galleryStatus = byId("project-gallery-status");
   const galleryGrid = byId("project-gallery-grid");
-  const listLinks = [...document.querySelectorAll(".project-list a[data-project]")];
-  const directLabels = new Map();
-  for (const link of listLinks) {
-    const action = link.querySelector("small");
-    directLabels.set(link.dataset.project, action.textContent);
-    if (action.dataset.preview) {
-      action.textContent = action.dataset.preview;
-      link.setAttribute("aria-haspopup", "dialog");
-    }
+  const projectSources = new Map(
+    [...document.querySelectorAll("a[data-gallery-source]")].map(link => {
+      const name = link.querySelector("strong") || link.closest("article").querySelector("h3");
+      const action = link.querySelector("small");
+      const directLabel = action.textContent;
+      if (action.dataset.preview) {
+        action.textContent = action.dataset.preview;
+        link.setAttribute("aria-haspopup", "dialog");
+      }
+      return [link.dataset.project, {link, name, directLabel, previewLabel: action.textContent}];
+    })
+  );
+
+  function useProjectDestination(link, source) {
+    link.href = source.href;
+    link.target = source.target;
+    link.rel = source.rel;
   }
+
+  function dismiss(dialog, trigger) {
+    dialog.close();
+    if (trigger?.isConnected) trigger.focus({preventScroll:true});
+  }
+
   const requests = new Map();
   const galleryRetry = byId("project-gallery-retry");
   const projectLoad = byId("project-load");
@@ -54,7 +68,7 @@
         const response = await fetch("assets/projects/catalog.json", {signal:controller.signal});
         if (!response.ok) throw new Error("Project catalog unavailable");
         const catalog = await response.json();
-        if (!listLinks.every(link => catalog[link.dataset.project]?.name)) throw new Error("Incomplete project catalog");
+        if (![...projectSources.keys()].every(id => catalog[id]?.name)) throw new Error("Incomplete project catalog");
         if (controller.signal.aborted) throw new Error("Project request expired");
         projects = catalog;
       }
@@ -79,13 +93,13 @@
     galleryStatus.textContent = "טוען את הפרויקטים…";
     galleryRetry.hidden = true;
     loadCatalog(gallery, projects => {
-      galleryGrid.replaceChildren(...listLinks.map((original, index) => {
-        const item = projects[original.dataset.project];
+      galleryGrid.replaceChildren(...[...projectSources].map(([id, source], index) => {
+        const item = projects[id];
         const link = document.createElement("a");
-        link.dataset.project = original.dataset.project;
-        link.href = original.href;
+        link.dataset.project = id;
+        useProjectDestination(link, source.link);
         link.className = "project-gallery-card";
-        if (original.dataset.project !== "bookeasy") link.setAttribute("aria-haspopup", "dialog");
+        if (id !== "bookeasy") link.setAttribute("aria-haspopup", "dialog");
         const figure = document.createElement("div");
         figure.className = "project-gallery-image";
         const img = document.createElement("img");
@@ -103,7 +117,7 @@
         name.dir = item.dir || "ltr";
         name.textContent = item.name;
         const action = document.createElement("span");
-        action.textContent = original.querySelector("small").textContent;
+        action.textContent = source.previewLabel;
         action.className = "project-gallery-action";
         copy.append(name, description, action);
         link.append(figure, copy);
@@ -114,11 +128,11 @@
     }, () => {
       galleryStatus.textContent = "לא הצלחנו לטעון את הלוח. אפשר לפתוח פרויקט ישירות.";
       galleryRetry.hidden = false;
-      galleryGrid.replaceChildren(...listLinks.map(original => {
+      galleryGrid.replaceChildren(...[...projectSources.values()].map(source => {
         const link = document.createElement("a");
-        link.href = original.href;
+        useProjectDestination(link, source.link);
         link.className = "project-direct-card";
-        link.textContent = original.querySelector("strong").textContent + " · " + directLabels.get(original.dataset.project);
+        link.textContent = source.name.textContent + " · " + source.directLabel;
         return link;
       }));
     });
@@ -126,18 +140,20 @@
 
   galleryRetry.onclick = () => { galleryClose.focus({preventScroll:true}); openGallery(galleryOpener); };
   galleryOpen.addEventListener("click", () => openGallery(galleryOpen));
-  galleryClose.addEventListener("click", () => gallery.close());
+  const closeGallery = () => dismiss(gallery, galleryOpener);
+  galleryClose.addEventListener("click", closeGallery);
+  gallery.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeGallery();
+  });
   gallery.addEventListener("click", event => {
     if (event.target !== gallery) return;
     const r = gallery.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) gallery.close();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeGallery();
   });
   gallery.addEventListener("close", () => {
     if (gallery.open) return;
     cancelRequest(gallery);
-    if (galleryOpener?.isConnected && !galleryOpener.hidden && document.activeElement === document.body) {
-      galleryOpener.focus({preventScroll:true});
-    }
   });
 
   function removeFrame() {
@@ -171,7 +187,7 @@
       doc.addEventListener("keydown", event => {
         if (event.key === "Escape" && !event.defaultPrevented && dialog.open) {
           event.preventDefault();
-          dialog.close();
+          closeProject();
         }
       });
     }, 100);
@@ -248,17 +264,20 @@
 
   function openProject(link) {
     opener = link;
-    const source = listLinks.find(original => original.dataset.project === link.dataset.project);
-    const name = source.querySelector("strong");
+    const source = projectSources.get(link.dataset.project);
+    const {name} = source;
     const title = byId("project-name");
     title.textContent = name.textContent;
     title.lang = name.lang || "he";
     title.dir = name.dir || "auto";
     byId("project-context").textContent = "";
-    byId("project-close-label").textContent = gallery.open ? "חזרה ללוח הפרויקטים" : "חזרה לרשימת הפרויקטים";
-    byId("project-inquiry").dataset.inquiryTopic = "פרויקט דומה ל־" + name.textContent;
-    byId("project-direct").href = link.href;
-    byId("project-direct").textContent = directLabels.get(link.dataset.project);
+    byId("project-close-label").textContent = gallery.open ? "סגירה וחזרה ללוח" : "סגירה וחזרה";
+    const inquiry = byId("project-inquiry");
+    inquiry.dataset.inquiryTopic = "פרויקט דומה ל־" + name.textContent;
+    inquiry.textContent = link.dataset.project === "etz-umlo" ? "לדבר על אתר לעסק שלי" : "לדבר על פרויקט דומה";
+    const direct = byId("project-direct");
+    useProjectDestination(direct, source.link);
+    direct.textContent = source.directLabel;
     byId("project-status").textContent = "פרטי הפרויקט נטענים…";
     projectRetry.hidden = true;
     projectLoad.hidden = false;
@@ -308,23 +327,27 @@
   projectRetry.onclick = () => openProject(opener);
   document.addEventListener("click", event => {
     const link = event.target.closest("a[data-project]");
-    if (!link || link.dataset.project === "bookeasy" || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (!link || link.dataset.project === "bookeasy" || !projectSources.has(link.dataset.project) || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     openProject(link);
   });
   demoButton.onclick = () => showView("demo");
   aboutButton.onclick = () => showView("about");
-  closeButton.onclick = () => dialog.close();
+  const closeProject = () => dismiss(dialog, opener);
+  closeButton.onclick = closeProject;
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeProject();
+  });
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeProject();
   });
   dialog.addEventListener("close", () => {
     if (dialog.open) return;
     cancelRequest(dialog);
     removeFrame();
     activeProject = null;
-    if (opener?.isConnected && !opener.hidden && document.activeElement === document.body) opener.focus({preventScroll:true});
   });
 })();

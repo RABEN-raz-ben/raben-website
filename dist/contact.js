@@ -2,13 +2,33 @@
   "use strict";
   const form = document.getElementById("studio-contact");
   if (!form) return;
+  const query = new URLSearchParams(location.search);
+  const attributionNames = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+  for (const name of attributionNames) {
+    const field = form.elements.namedItem(name);
+    if (!field) continue;
+    const value = (query.get(name) || "").replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu, " ").trim();
+    field.value = Array.from(value).slice(0, 120).join("");
+  }
+
+  /* Keep the contact link printed in earlier BookEasy materials working. */
+  const bookEasyIntro = document.querySelector("#contact-room .purpose");
+  if (bookEasyIntro && query.get("product") === "bookeasy") {
+    const message = form.elements.namedItem("message");
+    const subject = form.elements.namedItem("_subject");
+    if (!message.value.trim()) message.value = "אשמח לקבל פרטים על בוק איזי לעסק שלי.";
+    subject.value = "פנייה על בוק איזי מאתר RABEN";
+    bookEasyIntro.textContent = "רוצים שהלקוחות יקבעו תורים אצלכם דרך קישור אחד? השאירו פרטים ונחזור אליכם לגבי בוק איזי.";
+  }
+
   const topic = document.getElementById("inquiry-topic");
   if (topic) {
     let previousSuggestion = "";
     document.addEventListener("click", event => {
       const link = event.target.closest("a[data-inquiry-topic]");
       if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const suggestion = link.dataset.inquiryTopic.trim();
+      const suggestion = link.dataset.inquiryTopic.trim().slice(0, topic.maxLength);
       if (!suggestion) return;
       if (!topic.value.trim() || topic.value === previousSuggestion) topic.value = suggestion;
       previousSuggestion = suggestion;
@@ -31,7 +51,10 @@
 
   form.addEventListener("input", event => {
     if (event.target.setCustomValidity) event.target.setCustomValidity("");
-    if (!pending && status.dataset.state === "success") status.textContent = "";
+    if (!pending && status.dataset.state === "success") {
+      delete status.dataset.state;
+      status.textContent = "";
+    }
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -45,6 +68,9 @@
     const original = new URLSearchParams(payload).toString();
     for (const [key, value] of payload) {
       if (typeof value === "string") payload.set(key, value.trim());
+    }
+    for (const name of attributionNames) {
+      if (!payload.get(name)) payload.delete(name);
     }
     pending = true;
     submit.disabled = true;
@@ -69,7 +95,9 @@
         : "תודה! שירות הטפסים קיבל את הפנייה.";
     } catch {
       status.dataset.state = "error";
-      status.textContent = "לא התקבל אישור שליחה. הפרטים נשארו בטופס ואפשר לנסות שוב.";
+      status.textContent = controller.signal.aborted
+        ? "לא התקבל אישור שליחה בזמן. הפרטים נשארו בטופס ואפשר לנסות שוב."
+        : "לא התקבל אישור שליחה. הפרטים נשארו בטופס ואפשר לנסות שוב.";
       alternative.hidden = false;
     } finally {
       clearTimeout(timeout);
@@ -78,17 +106,4 @@
       submit.textContent = submitLabel;
     }
   });
-})();
-
-/* Preserve links to the studio contact room from earlier BookEasy materials. */
-(() => {
-  if (new URLSearchParams(location.search).get("product") !== "bookeasy") return;
-  const intro = document.querySelector("#contact-room .purpose");
-  const form = document.getElementById("studio-contact");
-  if (!intro || !form) return;
-  const message = form.elements.namedItem("message");
-  const subject = form.elements.namedItem("_subject");
-  if (!message.value.trim()) message.value = "אשמח לקבל פרטים על בוק איזי לעסק שלי.";
-  subject.value = "פנייה על בוק איזי מאתר RABEN";
-  intro.textContent = "רוצים שהלקוחות יקבעו תורים אצלכם דרך קישור אחד? השאירו פרטים ונחזור אליכם לגבי בוק איזי.";
 })();
