@@ -106,10 +106,6 @@
  background:#242d23df;border:1px solid #d3c9a356;border-radius:5px;box-shadow:inset 0 1px #fff6d611;
 }
 #showroom .exhibit-card:hover{background:#344233;border-color:#ddcfa183}
-#showroom .exhibit-thumb { display: block; overflow: hidden; background: #E5E9E2; }
-#showroom .exhibit-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-#showroom [data-thumb=web] img { object-position: center 55%; }
-#showroom [data-thumb=app] img, #showroom [data-thumb=tool] img { object-fit: contain; }
 #showroom .exhibit-copy{display:grid;gap:2px;color:#fff9eb}
 #showroom .exhibit-copy small{color:#e6d7ab;font-size:12px;line-height:1.24}
 #showroom .exhibit-copy b{font-size:18px;line-height:1.15}

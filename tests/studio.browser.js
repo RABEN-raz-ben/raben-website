@@ -57,6 +57,13 @@ async preview => {
       assert(layout.withinSection && layout.inOrder, 'Main sections overlap or clip their headings at ' + width);
       assert(layout.showroomGap <= 96, 'Showroom starts with ' + layout.showroomGap + 'px of empty space at ' + width);
       assert(layout.separatedHeader, 'Header logo and quote action overlap at ' + width);
+      const readablePreviews = await page.locator('#showroom .exhibit-card').evaluateAll(cards =>
+        cards.length === 3 && cards.every(card => {
+          const image = card.querySelector('img');
+          const imageBox = image.getBoundingClientRect();
+          return imageBox.width >= card.clientWidth - 2 && getComputedStyle(image).objectFit === 'contain';
+        }));
+      assert(readablePreviews, 'Showroom previews must show a complete screen across each card at ' + width);
       if (width >= 681 && width <= 740) {
         assert(layout.captionWidth >= 100, 'Hero caption is cramped at ' + width);
       }
