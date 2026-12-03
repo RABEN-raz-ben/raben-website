@@ -74,7 +74,8 @@ async preview => {
       assert(await page.locator('#contact-email').evaluate(field => getComputedStyle(field).direction === 'ltr'),
         'Email input needs left-to-right entry');
       await page.goBack();
-      await current('#projects-room');
+      // Browsers can restore the position where the visitor clicked the header, above the projects.
+      assert(new URL(page.url()).hash === '#projects-room', 'Back did not restore the previous project anchor');
       await page.locator('.studio-nav a[href="#process"]').click();
       await current('#process');
       await page.locator('.studio-nav a[href="#faq"]').click();

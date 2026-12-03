@@ -21,16 +21,16 @@
   <link rel="stylesheet" href="/typography.css">
   <link rel="stylesheet" href="/contact.css">
   <link rel="stylesheet" href="style.css?v=studio-fonts-4">
-  <link rel="stylesheet" href="showroom.css?v=quote-3">
-  <link rel="stylesheet" href="projects.css?v=quote-1">
-  <link rel="stylesheet" href="studio.css?v=quote-3">
-  <link rel="stylesheet" href="mobile.css?v=quote-3" media="(max-width:680px)">
+  <link rel="stylesheet" href="showroom.css?v=quote-4">
+  <link rel="stylesheet" href="projects.css?v=quote-2">
+  <link rel="stylesheet" href="studio.css?v=quote-4">
+  <link rel="stylesheet" href="mobile.css?v=quote-4" media="(max-width:680px)">
   <link rel="stylesheet" href="sayback.css">
   <script defer src="showroom.js?v=studio-3"></script>
   <script defer src="projects.js?v=quote-1"></script>
-  <script defer src="navigation.js?v=quote-1"></script>
+  <script defer src="navigation.js?v=quote-2"></script>
   <script defer src="contact.js?v=quote-1"></script>
-  <noscript><style>.exhibit-list,[data-open-demo]{display:none!important}</style></noscript>
+  <noscript><style>.capability-demo-list,[data-open-demo]{display:none!important}</style></noscript>
 </head>
 <body>
   <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -138,7 +138,27 @@
           </div>
           <div class="project-exits">
             <button class="project-gallery-open" id="project-gallery-open" type="button" aria-haspopup="dialog" aria-controls="project-gallery" hidden>ללוח הפרויקטים בתמונות</button>
-            <a class="portfolio-inquiry" href="#showroom">להדגמות נוספות</a>
+          </div>
+        </details>
+        <details class="capability-demos" id="showroom">
+          <summary>הדגמות של יכולות שאפשר לשלב באתר</summary>
+          <div class="capability-demo-content">
+            <p>ההדגמות מבוססות על ״חומר״, בית מלאכה דמיוני לקרמיקה.</p>
+            <div class="capability-demo-list" role="group" aria-label="הדגמות אינטראקטיביות">
+              <button type="button" data-open-demo="web" aria-haspopup="dialog" aria-controls="display-dialog">
+                <strong>קטלוג ואיסוף בחירות</strong>
+                <span>לקוחות מדפדפים במוצרים ומרכזים את מה שמעניין אותם.</span>
+              </button>
+              <button type="button" data-open-demo="app" aria-haspopup="dialog" aria-controls="display-dialog">
+                <strong>ניהול הכנת הזמנה</strong>
+                <span>הצוות מסמן מה נארז ויודע מתי ההזמנה מוכנה לאיסוף.</span>
+              </button>
+              <button type="button" data-open-demo="tool" aria-haspopup="dialog" aria-controls="display-dialog">
+                <strong>חישוב עלויות</strong>
+                <span>משנים כמות ואריזה ורואים מיד איך משתנה העלות לסדרה.</span>
+              </button>
+            </div>
+            <noscript><p>להפעלת ההדגמות יש לאפשר JavaScript.</p></noscript>
           </div>
         </details>
       </section>
@@ -218,41 +238,11 @@
         </div>
       </div>
     </section>
-    <section class="station room-station" id="showroom" aria-labelledby="showroom-title" tabindex="-1">
-      <div class="station-copy page-section">
-        <div class="section-intro">
-          <h2 id="showroom-title">עוד הדגמות שאפשר לנסות</h2>
-          <p class="purpose">״חומר״ הוא בית מלאכה דמיוני לקרמיקה. בחרו כלי מהקטלוג, ארזו הזמנה לדוגמה או בדקו כמה עולה לייצר סדרה.</p>
-        </div>
-        <div class="exhibit-list" role="group" aria-label="הדגמות אינטראקטיביות">
-          <button class="exhibit-card" type="button" data-open-demo="web" aria-haspopup="dialog" aria-controls="display-dialog">
-            <span class="exhibit-thumb" aria-hidden="true"><img src="assets/ceramics/catalog-demo-720.webp"
-                   srcset="assets/ceramics/catalog-demo-720.webp 720w, assets/ceramics/catalog-demo.webp 1600w"
-                   sizes="(max-width:680px) 90vw, (max-width:1378px) 30vw, 405px" width="1600" height="906" loading="lazy" decoding="async" alt=""></span>
-            <span class="exhibit-copy"><b>קטלוג קרמיקה</b><small>עוברים בין כלי הקרמיקה ומוסיפים פריטים לבחירה.</small><span class="exhibit-open">לפתוח הדגמה</span></span>
-          </button>
-          <button class="exhibit-card" type="button" data-open-demo="app" aria-haspopup="dialog" aria-controls="display-dialog">
-            <span class="exhibit-thumb" aria-hidden="true"><img src="assets/ceramics/packing-preview.webp"
-                   srcset="assets/ceramics/packing-preview.webp 600w, assets/ceramics/packing-retina.webp 1080w"
-                   sizes="(max-width:680px) 90vw, (max-width:1378px) 30vw, 405px" width="1080" height="675" loading="lazy" decoding="async" alt=""></span>
-            <span class="exhibit-copy"><b>עמדת אריזה</b><small>מסמנים מה נארז ומעבירים את ההזמנה לאיסוף.</small><span class="exhibit-open">לפתוח הדגמה</span></span>
-          </button>
-          <button class="exhibit-card" type="button" data-open-demo="tool" aria-haspopup="dialog" aria-controls="display-dialog">
-            <span class="exhibit-thumb" aria-hidden="true"><img src="assets/ceramics/pricing-controls-710.webp"
-                   srcset="assets/ceramics/pricing-controls-710.webp 710w, assets/ceramics/pricing-controls.webp 1420w"
-                   sizes="(max-width:680px) 90vw, (max-width:1378px) 30vw, 405px" width="1420" height="1050" loading="lazy" decoding="async" alt=""></span>
-            <span class="exhibit-copy"><b>מחשבון תמחור</b><small>משנים כמות וסוג אריזה ורואים את העלות מתעדכנת.</small><span class="exhibit-open">לפתוח הדגמה</span></span>
-          </button>
-        </div>
-        <noscript><p class="travel-hint">להפעלת הדוגמאות יש לאפשר JavaScript.</p></noscript>
-        <a class="next-room" href="#projects-room">חזרה לדוגמאות האתרים</a>
-      </div>
-    </section>
   </main>
   <footer class="studio-footer">
     <div class="page-section">
       <a class="footer-brand" href="#home" aria-label="RABEN, חזרה לראש העמוד"><bdi lang="en">RABEN</bdi><span>הסטודיו של רז ובן</span></a>
-      <nav aria-label="מידע על האתר"><a href="#showroom">הדגמות</a><a href="/privacy/">פרטיות</a><a href="/accessibility/">נגישות</a></nav>
+      <nav aria-label="מידע על האתר"><a href="/privacy/">פרטיות</a><a href="/accessibility/">נגישות</a></nav>
     </div>
   </footer>
   <dialog class="display-dialog" id="display-dialog" aria-labelledby="display-title">

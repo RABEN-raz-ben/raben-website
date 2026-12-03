@@ -64,7 +64,7 @@ async preview => {
     assert(await galleryOpen.evaluate(button => button === document.activeElement), 'Escape did not restore gallery trigger focus');
 
     await page.setViewportSize({width:320,height:660});
-    const ceramic = page.locator('#projects-room [data-open-demo="web"]');
+    const ceramic = page.locator('#projects-room article [data-open-demo="web"]');
     await ceramic.click();
     assert(await page.locator('#panel-web').isVisible(), 'Ceramics example did not open');
     await page.keyboard.press('Escape');

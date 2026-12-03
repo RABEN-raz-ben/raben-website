@@ -46,24 +46,17 @@ async preview => {
             heading.top >= boxes[i].top && heading.bottom <= boxes[i].bottom;
         });
         const inOrder = boxes.every((box, i) => i === 0 || box.top >= boxes[i - 1].bottom - 1);
-        const showroom = document.getElementById('showroom');
-        const showroomGap = showroom.querySelector('h2').getBoundingClientRect().top -
-          showroom.getBoundingClientRect().top;
         const logo = document.querySelector('.studio-logo').getBoundingClientRect();
         const quote = document.querySelector('.header-quote').getBoundingClientRect();
         const heroCaption = document.querySelector('.hero-work figcaption').getBoundingClientRect();
-        return {withinSection, inOrder, showroomGap, separatedHeader: quote.right <= logo.left, captionWidth: heroCaption.width};
+        return {withinSection, inOrder, separatedHeader: quote.right <= logo.left, captionWidth: heroCaption.width};
       });
       assert(layout.withinSection && layout.inOrder, 'Main sections overlap or clip their headings at ' + width);
-      assert(layout.showroomGap <= 96, 'Showroom starts with ' + layout.showroomGap + 'px of empty space at ' + width);
       assert(layout.separatedHeader, 'Header logo and quote action overlap at ' + width);
-      const readablePreviews = await page.locator('#showroom .exhibit-card').evaluateAll(cards =>
-        cards.length === 3 && cards.every(card => {
-          const image = card.querySelector('img');
-          const imageBox = image.getBoundingClientRect();
-          return imageBox.width >= card.clientWidth - 2 && getComputedStyle(image).objectFit === 'contain';
-        }));
-      assert(readablePreviews, 'Showroom previews must show a complete screen across each card at ' + width);
+      assert(await page.locator('main > section').last().getAttribute('id') === 'contact-room',
+        'The quote form must be the final section of the homepage');
+      assert(await page.locator('#projects-room details#showroom:not([open])').count() === 1,
+        'Optional demos must start collapsed within the portfolio');
       if (width >= 681 && width <= 740) {
         assert(layout.captionWidth >= 100, 'Hero caption is cramped at ' + width);
       }
@@ -123,10 +116,21 @@ async preview => {
       await page.locator('a.studio-logo').click();
     }
 
+    await page.goto(new URL('#showroom', base).href);
+    const showroom = page.locator('details#showroom');
+    assert(await showroom.evaluate(element => element.open), 'The old showroom link must reveal the demos');
+    for (const demo of ['web', 'app', 'tool']) {
+      const button = showroom.locator('[data-open-demo="' + demo + '"]');
+      await button.click();
+      assert(await page.locator('#panel-' + demo).isVisible(), 'Wrong demo opened for ' + demo);
+      await page.keyboard.press('Escape');
+      assert(await button.evaluate(element => element === document.activeElement), 'Demo focus was not restored');
+    }
+
     await page.goto(new URL('#contact-room', base).href);
     await page.locator('#contact-message').fill('טיוטה קיימת');
     // Manual scroll leaves #contact-room in the address bar. A CTA to the same hash must also work.
-    const demo = page.locator('#projects-room [data-open-demo=web]');
+    const demo = page.locator('#projects-room article [data-open-demo=web]');
     await demo.click();
     await page.keyboard.press('Escape');
     await page.locator('#display-dialog').waitFor({state:'hidden'});

@@ -88,13 +88,13 @@
 }
 .portfolio-inquiry:hover, .project-gallery-open:hover { color:var(--brand-navy); }
 .project-gallery-open { padding:0; border:0; background:transparent; }
-.projects-more {
+:is(.projects-more, .capability-demos) {
   margin-block-start:16px;
   border:1px solid var(--border-subtle);
   border-radius:var(--radius);
   background:var(--surface);
 }
-.projects-more summary {
+:is(.projects-more, .capability-demos) summary {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -106,8 +106,8 @@
   cursor:pointer;
   list-style:none;
 }
-.projects-more summary::-webkit-details-marker { display:none; }
-.projects-more summary::after {
+:is(.projects-more, .capability-demos) summary::-webkit-details-marker { display:none; }
+:is(.projects-more, .capability-demos) summary::after {
   content:"";
   width:9px;
   height:9px;
@@ -116,7 +116,18 @@
   border-width:0 2px 2px 0;
   transform:rotate(45deg);
 }
-.projects-more[open] summary::after { transform:rotate(225deg); }
+:is(.projects-more, .capability-demos)[open] summary::after { transform:rotate(225deg); }
+
+.capability-demo-content { padding: 0 16px 16px; color: var(--text-secondary); }
+.capability-demo-list { display: grid; gap: 8px; margin-top: 12px; }
+.capability-demo-list button {
+  display: grid; gap: 4px; width: 100%; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--border-subtle); border-radius: 8px;
+  background: var(--page-bg); color: var(--text-secondary); text-align: start;
+}
+.capability-demo-list button:hover { background: var(--surface-blue); }
+.capability-demo-list button strong { color: var(--brand-blue-hover); text-decoration: underline; text-underline-offset: .2em; }
+
 .project-list a {
   display:grid;
   grid-template-columns:72px minmax(0,1fr) auto;
