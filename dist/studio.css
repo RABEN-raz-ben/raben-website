@@ -35,7 +35,13 @@ html:has(dialog[open]) { overflow: hidden; }
 .studio-bar { position: sticky; inset-block-start: 0; z-index: 9; background: var(--surface); border-bottom: 1px solid var(--border-subtle); }
 .studio-bar-inner { width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 78px; }
 .studio-logo { display: block; flex: none; border-radius: 12px; }
-.studio-logo img { display: block; width: 68px; height: auto; border-radius: inherit; }
+/* Fade the pale margins of the approved image into the header. */
+.studio-logo img {
+  display: block;
+  width: 74px;
+  height: auto;
+  mask-image: radial-gradient(ellipse closest-side, #000 89%, transparent);
+}
 .studio-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(14px, 3.2vw, 46px); }
 .studio-nav a { display: grid; place-items: center; min-height: 44px; font-size: 1.02rem; font-weight: 700; text-align: center; text-underline-offset: .3em; }
 .studio-nav a:is(:hover,[aria-current]) { color: var(--brand-blue-hover); text-decoration: underline; text-decoration-thickness: 2px; }
@@ -166,6 +172,10 @@ main h2 { font-size: clamp(2.3rem, 3.7vw, 3.65rem); }
 @media (min-width: 681px) and (max-width: 900px) {
   .entrance-actions { gap: 8px; }
   .entrance-actions a { padding-inline: 12px; font-size: 1rem; }
+}
+
+@media (min-width: 681px) and (max-width: 740px) {
+  .hero-screen { width: 136px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

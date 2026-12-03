@@ -21,7 +21,11 @@ async preview => {
     assert(await analytics.count() === 1, 'The homepage must include exactly one Cloudflare beacon');
     assert(!await page.evaluate(() => performance.getEntriesByType('resource').some(e => /three-160|photographic-studio/.test(e.name))), '3D loaded before opting in');
     assert(await page.locator('iframe').count() === 0, 'A demo iframe loaded before opting in');
-    for (const [width, height] of [[320, 844], [390, 844], [768, 1024], [1440, 900]]) {
+    const viewports = [
+      [320, 568], [390, 844], [472, 904], [600, 960], [680, 900], [681, 900],
+      [768, 1024], [844, 390], [1024, 768], [1440, 900], [1920, 1080], [2560, 1440]
+    ];
+    for (const [width, height] of viewports) {
       await page.setViewportSize({width, height});
       if (width <= 390) {
         await page.evaluate(() => window.scrollTo(0, 0));
@@ -31,6 +35,30 @@ async preview => {
           return action.top >= 0 && action.bottom < Math.min(artwork.top, innerHeight);
         });
         assert(quoteBeforeImage, 'Mobile quote action must appear before the hero image at ' + width);
+      }
+      const layout = await page.evaluate(() => {
+        const sections = [...document.querySelectorAll('main > section')];
+        const boxes = sections.map(section => section.getBoundingClientRect());
+        const withinSection = sections.every((section, i) => {
+          const heading = section.querySelector('h1, h2').getBoundingClientRect();
+          return heading.width > 0 && heading.height > 0 &&
+            heading.left >= 0 && heading.right <= innerWidth + 1 &&
+            heading.top >= boxes[i].top && heading.bottom <= boxes[i].bottom;
+        });
+        const inOrder = boxes.every((box, i) => i === 0 || box.top >= boxes[i - 1].bottom - 1);
+        const showroom = document.getElementById('showroom');
+        const showroomGap = showroom.querySelector('h2').getBoundingClientRect().top -
+          showroom.getBoundingClientRect().top;
+        const logo = document.querySelector('.studio-logo').getBoundingClientRect();
+        const quote = document.querySelector('.header-quote').getBoundingClientRect();
+        const heroCaption = document.querySelector('.hero-work figcaption').getBoundingClientRect();
+        return {withinSection, inOrder, showroomGap, separatedHeader: quote.right <= logo.left, captionWidth: heroCaption.width};
+      });
+      assert(layout.withinSection && layout.inOrder, 'Main sections overlap or clip their headings at ' + width);
+      assert(layout.showroomGap <= 96, 'Showroom starts with ' + layout.showroomGap + 'px of empty space at ' + width);
+      assert(layout.separatedHeader, 'Header logo and quote action overlap at ' + width);
+      if (width >= 681 && width <= 740) {
+        assert(layout.captionWidth >= 100, 'Hero caption is cramped at ' + width);
       }
       const footer = page.getByRole('contentinfo');
       await footer.scrollIntoViewIfNeeded();
@@ -140,7 +168,7 @@ async preview => {
       'Project inquiry did not return to the quote form');
     assert(await analytics.count() === 1, 'Interaction unexpectedly added a second Cloudflare beacon');
     assert(errors.length === 0, errors.join('\n'));
-    return 'Campaign quote CTAs, keyboard and focus, four viewports, 200% text, one analytics tag, ceramics and six projects with nested dialog checks passed.';
+    return 'Campaign quote CTAs, keyboard and focus, twelve viewports, 200% text, one analytics tag, ceramics and six projects with nested dialog checks passed.';
   } finally {
     await context.close();
   }

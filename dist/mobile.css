@@ -1,9 +1,9 @@
 :root { --header-offset: 12px; }
 
 .studio-bar { position: relative; }
-.studio-bar-inner { display: grid; grid-template-columns: minmax(56px, 1fr) minmax(0, max-content); gap: 0 8px; padding-top: 5px; }
+.studio-bar-inner { display: grid; grid-template-columns: minmax(66px, 1fr) minmax(0, max-content); gap: 0 8px; padding-top: 5px; }
 .studio-logo { justify-self: start; }
-.studio-logo img { width: 56px; }
+.studio-logo img { width: 66px; }
 .header-quote { overflow-wrap: anywhere; grid-area: 1 / 2; min-height: 44px; padding-inline: 12px; font-size: .98rem; }
 .studio-nav { grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--border-subtle); margin-block-start: 5px; }
 .studio-nav a { font-size: .98rem; }

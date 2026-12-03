@@ -208,8 +208,6 @@ html:has(#display-dialog[open]){overflow:hidden}
 #display-dialog #batch-total{font-size:clamp(42px,6vw,76px)}
 
 @media(max-width:680px){
- #showroom{padding-top:clamp(215px,38svh,345px)}
- #showroom .station-copy{width:min(100%,520px);padding-top:15px}
  #showroom h2{font-size:clamp(33px,9.7vw,45px)}
  #showroom .purpose{font-size:16px;line-height:1.45}
  #showroom .showroom-open{width:100%;min-height:50px;margin-top:12px;justify-content:center;gap:10px}
