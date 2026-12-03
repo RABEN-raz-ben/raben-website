@@ -42,7 +42,22 @@
   object-fit:contain;
   box-shadow:0 8px 20px #25372a24;
 }
-.portfolio-preview-ceramic { background:#e7dfc7; }
+/* Two screens from the public Shuon demo. Keep the clock visible behind the calendar. */
+.portfolio-preview-shuon {
+  position:relative;
+  isolation:isolate;
+  background: radial-gradient(ellipse at 20% 90%, #b9d3ba, transparent 66%), #e6eee0;
+}
+.portfolio-preview-shuon img {
+  position:absolute;
+  height:auto;
+  border:1px solid #f8faf2;
+  border-radius:clamp(6px,1vw,13px);
+  object-fit:contain;
+  box-shadow:0 9px 22px #23483530;
+}
+.portfolio-preview-shuon .shuon-today { inset-block-start:9%; inset-inline-start:6%; width:76%; }
+.portfolio-preview-shuon .shuon-calendar { inset-block-end:8%; inset-inline-end:6%; width:43%; }
 .portfolio-card-copy {
   display:flex;
   flex:1;
@@ -146,7 +161,7 @@
 .project-exits { padding:5px clamp(14px,2.5vw,26px); border-block-start:1px solid var(--border-subtle); }
 @media (max-width:680px) {
   .portfolio-grid { grid-template-columns:minmax(0,1fr); }
-  .portfolio-preview-plant { aspect-ratio:4 / 3; }
+  .portfolio-preview-plant, .portfolio-preview-shuon { aspect-ratio:4 / 3; }
   .project-list a {
     grid-template-columns:56px minmax(0,1fr);
     grid-template-areas:"thumb name" "thumb purpose" "thumb action";

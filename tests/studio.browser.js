@@ -116,6 +116,18 @@ async preview => {
       await page.locator('a.studio-logo').click();
     }
 
+    const shuon = page.locator('#projects-room article', {has: page.locator('a[data-project="shuon"]')});
+    assert(await shuon.locator('img').count() === 2, 'The featured Shuon case needs two project screens');
+    assert(await page.locator('a[data-gallery-source][data-project="shuon"]').count() === 1,
+      'The featured project must have one gallery entry');
+    await shuon.locator('a[data-project="shuon"]').click();
+    await page.locator('#project-case').waitFor();
+    assert((await page.locator('#project-name').innerText()) === 'שועון', 'The wrong project opened');
+    await page.keyboard.press('Escape');
+    await shuon.locator('a[data-inquiry-topic]').click();
+    assert(new URL(page.url()).hash === '#contact-room' && (await page.locator('#inquiry-topic').inputValue()).includes('שועון'),
+      'The Shuon card did not reach the quote form with its topic');
+
     await page.goto(new URL('#showroom', base).href);
     const showroom = page.locator('details#showroom');
     assert(await showroom.evaluate(element => element.open), 'The old showroom link must reveal the demos');
@@ -130,7 +142,7 @@ async preview => {
     await page.goto(new URL('#contact-room', base).href);
     await page.locator('#contact-message').fill('טיוטה קיימת');
     // Manual scroll leaves #contact-room in the address bar. A CTA to the same hash must also work.
-    const demo = page.locator('#projects-room article [data-open-demo=web]');
+    const demo = page.locator('#showroom [data-open-demo=web]');
     await demo.click();
     await page.keyboard.press('Escape');
     await page.locator('#display-dialog').waitFor({state:'hidden'});

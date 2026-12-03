@@ -95,7 +95,8 @@ async preview => {
       if (!/אתר מקצועי/.test(heroText)) throw new Error('The service name must be live text');
       await check('.hero-screen img');
       await check('.portfolio-preview img');
-      await page.locator('#projects-room article [data-open-demo="web"]').click();
+      await page.locator('#showroom summary').click();
+      await page.locator('#showroom [data-open-demo="web"]').click();
       await check('#ceramic-photo');
       const cup = await page.locator('#ceramic-photo').evaluate(img => img.currentSrc);
       await page.locator('[data-ceramic="vase"]').click();

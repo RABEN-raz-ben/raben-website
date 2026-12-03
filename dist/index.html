@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/contact.css">
   <link rel="stylesheet" href="style.css?v=studio-fonts-4">
   <link rel="stylesheet" href="showroom.css?v=quote-4">
-  <link rel="stylesheet" href="projects.css?v=quote-2">
+  <link rel="stylesheet" href="projects.css?v=quote-3">
   <link rel="stylesheet" href="studio.css?v=quote-4">
   <link rel="stylesheet" href="mobile.css?v=quote-4" media="(max-width:680px)">
   <link rel="stylesheet" href="sayback.css">
@@ -80,7 +80,7 @@
       <section class="page-section portfolio" id="projects-room" aria-labelledby="projects-title" tabindex="-1">
         <div class="section-heading">
           <p class="section-kicker">תיק עבודות</p>
-          <h2 id="projects-title">דוגמאות לאתרים שבנינו</h2>
+          <h2 id="projects-title">אתרים ומוצרים שבנינו</h2>
         </div>
         <div class="portfolio-grid">
           <article class="portfolio-card" aria-labelledby="portfolio-plant">
@@ -106,24 +106,28 @@
               </div>
             </div>
           </article>
-          <article class="portfolio-card" aria-labelledby="portfolio-ceramic">
-            <figure class="portfolio-preview portfolio-preview-ceramic">
-              <img src="assets/ceramics/catalog-demo-720.webp"
-                   srcset="assets/ceramics/catalog-demo-720.webp 720w, assets/ceramics/catalog-demo.webp 1600w"
-                   sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 1200px) 46vw, 560px"
-                   width="1600" height="906" loading="lazy" decoding="async"
-                   alt="מסך הדגמת חומר ובו צילום ספל קרמיקה, פרטי המוצר וכפתור להוספה לבחירה">
+          <article class="portfolio-card" aria-labelledby="portfolio-shuon">
+            <figure class="portfolio-preview portfolio-preview-shuon">
+              <img class="shuon-today" src="assets/projects/shuon/today-840.webp"
+                   srcset="assets/projects/shuon/today-840.webp 840w, assets/projects/shuon/image.webp 1350w, assets/projects/shuon/today.webp 3180w"
+                   sizes="(max-width:680px) 74vw, (max-width:1378px) 36vw, 480px"
+                   width="3180" height="2040" loading="lazy" decoding="async"
+                   alt="מסך היום של שועון, עם שעון נוכחות וכרטיס אומדן שכר">
+              <img class="shuon-calendar" src="assets/projects/shuon/calendar-840.webp"
+                   width="840" height="539" loading="lazy" decoding="async"
+                   alt="יומן המשמרות של שועון, עם משמרות מתוכננות בלוח החודשי">
             </figure>
             <div class="portfolio-card-copy">
-              <p class="portfolio-kind">הדגמה · קטלוג קרמיקה</p>
-              <h3 id="portfolio-ceramic">חומר</h3>
-              <p>מדפדפים בין כלי קרמיקה, קוראים על החומרים והמידות ומוסיפים פריטים לבחירה בקטלוג של עסק דמיוני.</p>
+              <p class="portfolio-kind">מוצר פעיל · יומן משמרות אישי</p>
+              <h3 id="portfolio-shuon">שועון</h3>
+              <p>אפליקציה לעובדים לפי שעה שמרכזת את המשמרות במקום אחד. מתכננים משמרות, רושמים שעות עבודה והפסקות ורואים אומדן לשכר החודשי.</p>
               <div class="portfolio-actions">
-                <button class="outline-link" type="button" data-open-demo="web" aria-haspopup="dialog" aria-controls="display-dialog"
-                        aria-labelledby="portfolio-ceramic-view portfolio-ceramic"><span id="portfolio-ceramic-view">לנסות את הקטלוג</span></button>
-                <a class="portfolio-inquiry" href="#contact-room" data-inquiry-topic="קטלוג מוצרים, בדומה להדגמת חומר">לדבר על אתר לעסק שלי</a>
+                <a class="outline-link" href="https://shuon-shifts-il.web.app/demo" target="_blank" rel="noopener noreferrer"
+                   data-project="shuon" data-gallery-source aria-labelledby="portfolio-shuon-view portfolio-shuon">
+                  <small id="portfolio-shuon-view" data-preview="למסכי המוצר">להתנסות בשועון (בלשונית חדשה)</small>
+                </a>
+                <a class="portfolio-inquiry" href="#contact-room" data-inquiry-topic="אתר או מוצר עם יומן וכלים לניהול, בדומה לשועון">לדבר על פרויקט לעסק שלי</a>
               </div>
-              <noscript><p>להפעלת הקטלוג יש לאפשר JavaScript.</p></noscript>
             </div>
           </article>
         </div>
@@ -133,7 +137,6 @@
             <a href="/bookeasy/" data-project="bookeasy" data-gallery-source><img class="work-thumb" src="assets/projects/mobile/bookeasy.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong lang="en" dir="ltr">BookEasy</strong><span>קביעת תורים לעסקים</span><small>לפרטים ולהדגמה</small></a>
             <a href="assets/projects/myshift/index.html" data-project="myshift" data-gallery-source><img class="work-thumb" src="assets/projects/mobile/myshift.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong lang="en" dir="ltr">MyShift</strong><span>שיבוץ משמרות לצוות</span><small data-preview="התנסות כאן">לדף ההדגמה</small></a>
             <a href="assets/projects/gearguard/index.html" data-project="gearguard" data-gallery-source><img class="work-thumb" src="assets/projects/mobile/gearguard.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong lang="en" dir="ltr">GearGuard</strong><span>הוצאת ציוד והחזרתו למחסן</span><small data-preview="התנסות כאן">לדף ההדגמה</small></a>
-            <a href="https://shuon-shifts-il.web.app/demo" target="_blank" rel="noopener noreferrer" data-project="shuon" data-gallery-source><img class="work-thumb" src="assets/projects/mobile/shuon.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong>שועון</strong><span>רישום משמרות ואומדן שכר</span><small data-preview="מסכים וקישור לדמו">לדמו של שועון (בלשונית חדשה)</small></a>
             <a href="assets/projects/sayback/index.html" data-project="sayback" data-gallery-source><img class="work-thumb" src="assets/projects/mobile/sayback.webp" width="112" height="64" loading="lazy" decoding="async" alt=""><strong lang="en" dir="ltr">SayBack</strong><span>ניסוח תשובות להודעות בעברית</span><small data-preview="מסכים וקישור למוצר">לדף הפרויקט</small></a>
           </div>
           <div class="project-exits">
