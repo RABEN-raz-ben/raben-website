@@ -125,6 +125,20 @@ async preview => {
       await page.locator('a.studio-logo').click();
     }
 
+    const moreProjects = page.locator('.projects-more');
+    await moreProjects.locator('summary').click();
+    const myshift = moreProjects.locator('[data-project="myshift"]');
+    await myshift.click();
+    await page.locator('#project-view').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('#project-view').waitFor({state:'hidden'});
+    assert(await myshift.evaluate(e => e === document.activeElement && getComputedStyle(e).outlineStyle === 'none'),
+      'Closing MyShift must return focus without drawing a frame around the row');
+    await page.keyboard.press('ArrowDown');
+    assert(await myshift.locator('small').evaluate(e => getComputedStyle(e).textDecorationLine === 'underline'),
+      'The project action must provide a visible keyboard focus cue');
+    await moreProjects.locator('summary').click();
+
     const shuon = page.locator('#projects-room article', {has: page.locator('a[data-project="shuon"]')});
     assert(await shuon.locator('img').count() === 2, 'The featured Shuon case needs two project screens');
     assert(await page.locator('a[data-gallery-source][data-project="shuon"]').count() === 1,
