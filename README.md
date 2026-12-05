@@ -20,6 +20,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | --- | --- |
 | דף הבית, התוכן העברי, העוגנים ומטא־נתונים | `dist/index.html`, `dist/navigation.js`, `dist/robots.txt`, `dist/sitemap.xml` |
 | צבעי מותג, ממשק דף הבית והתאמות לרוחב | `dist/studio.css`, `dist/mobile.css` |
+| אייקון הלשונית | [פאביקון RABEN](dist/assets/favicon.png) |
 | הגופן העברי Assistant והרישיון | `dist/typography.css`, `dist/assets/fonts/` |
 | דוגמאות לאתרים, לוח פרויקטים ותצוגת פרויקט | `dist/projects.js`, `dist/projects.css`, `dist/assets/projects/catalog.json` |
 | שלוש הדגמות ״חומר״ | `dist/showroom.js`, `dist/showroom.css`, `dist/assets/ceramics/` |
