@@ -89,6 +89,15 @@ async preview => {
 
     await page.setViewportSize({width:390,height:844});
     await page.goto(campaign.href);
+    const headerQuote = page.locator('.header-quote');
+    await headerQuote.click();
+    await page.mouse.move(0, 0);
+    await page.waitForFunction(() => document.querySelector('.header-quote').hasAttribute('aria-current'));
+    assert(await headerQuote.evaluate(e => getComputedStyle(e).textDecorationLine === 'none'),
+      'The current section must not leave the quote link underlined after a click');
+    assert(await page.locator('#contact-room').evaluate(e => getComputedStyle(e).outlineStyle === 'none'),
+      'Clicking the quote link must not draw a frame around the contact section');
+    await page.goto(campaign.href);
     // WebKit's default macOS keyboard navigation uses Option+Tab to include links.
     const tabToLink = context.browser().browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
     await page.keyboard.press(tabToLink);
@@ -101,7 +110,7 @@ async preview => {
     for (const quote of await quoteLinks.all()) {
       await page.keyboard.press('Tab');
       await quote.focus();
-      assert(await quote.evaluate(e => e.matches(':focus-visible')), 'Keyboard quote action has no focus-visible state');
+      assert(await quote.evaluate(e => e.matches(':focus-visible') && getComputedStyle(e).outlineWidth === '3px'), 'Keyboard quote action has no focus-visible state');
       await quote.press('Enter');
       assert(new URL(page.url()).hash === '#contact-room', 'A quote action did not reach the contact anchor');
       assert(new URL(page.url()).search === campaign.search, 'A quote action lost campaign attribution');
