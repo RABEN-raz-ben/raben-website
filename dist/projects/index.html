@@ -43,41 +43,111 @@
   <link rel="preload" href="/assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/typography.css">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
   <link rel="stylesheet" href="/projects.css">
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03c5fc4322f74a5bae738881b3baf158"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
-<body class="project-document portfolio-index">
-  <main>
-    <nav aria-label="מיקום באתר"><a class="back" href="/" lang="en">RABEN</a> <span aria-hidden="true">/</span> <span aria-current="page">תיק פרויקטים</span></nav>
-    <h1>אתרים ומוצרי תוכנה שבנינו</h1>
-    <p>בתיק הפרויקטים של <bdi lang="en">RABEN</bdi> (ראבן) אפשר לראות חנות עם קטלוג מוצרים, מערכת לקביעת תורים, יומן משמרות וכלי לניסוח תשובות בעברית. בכל פרויקט יש הסבר על מה שנבנה וקישור לאתר או להדגמה, לפי הפרויקט.</p>
+<body class="portfolio-index">
+  <header class="portfolio-mast">
+    <nav class="page-section portfolio-mast-inner" aria-label="מיקום באתר">
+      <a class="studio-logo" href="/" aria-label="RABEN, דף הבית"><img src="/assets/raben-approved-logo.webp" width="240" height="240" alt=""></a>
+      <span aria-current="page">תיק פרויקטים</span>
+      <a class="portfolio-home" href="/">לדף הבית <span aria-hidden="true">←</span></a>
+    </nav>
+  </header>
+  <main class="page-section">
+    <header class="portfolio-intro">
+      <div class="portfolio-intro-copy">
+        <h1>אתרים ומוצרי תוכנה <em>שבנינו</em></h1>
+        <p>מחנות צמחים ועד יומן משמרות. הכירו את האתרים והמוצרים שבנינו ב־<bdi lang="en">RABEN</bdi> וגלו מה אפשר לעשות בכל אחד מהם.</p>
+      </div>
+    </header>
     <ul class="portfolio-index-list">
-      <li>
-        <h2><a href="/assets/projects/etz-umlo/">עץ ומלואו – חנות צמחים אונליין</a></h2>
-        <p>קטלוג עם סינון לפי תנאי גידול, סל מוצרים והמשך הזמנה בוואטסאפ.</p>
+      <li class="portfolio-case">
+        <a href="/assets/projects/etz-umlo/" aria-labelledby="case-etz-umlo" aria-describedby="kind-etz-umlo about-etz-umlo">
+          <div class="portfolio-preview portfolio-preview-plant">
+              <img src="/assets/projects/etz-umlo/catalog-600.webp" width="600" height="975" alt="">
+              <img src="/assets/projects/etz-umlo/order-560.webp" width="560" height="1040" alt="">
+            </div>
+          <div class="portfolio-case-copy">
+            <p class="portfolio-case-kind" id="kind-etz-umlo">חנות צמחים אונליין</p>
+            <h2 id="case-etz-umlo">עץ ומלואו</h2>
+            <p class="portfolio-case-description" id="about-etz-umlo">קטלוג עם סינון לפי תנאי גידול, סל מוצרים והמשך הזמנה בוואטסאפ.</p>
+            <span class="portfolio-case-action" aria-hidden="true">לפרויקט <span>←</span></span>
+          </div>
+        </a>
       </li>
-      <li>
-        <h2><a href="/assets/projects/shuon/">שועון – יומן משמרות ואומדן שכר</a></h2>
-        <p>יומן אישי לעובדים לפי שעה עם תכנון משמרות, שעון נוכחות ואומדן שכר.</p>
+      <li class="portfolio-case">
+        <a href="/assets/projects/shuon/" aria-labelledby="case-shuon" aria-describedby="kind-shuon about-shuon">
+          <div class="portfolio-preview portfolio-preview-shuon">
+              <img class="shuon-today" src="/assets/projects/shuon/today-840.webp" width="840" height="539" alt="">
+              <img class="shuon-calendar" src="/assets/projects/shuon/calendar-840.webp" width="840" height="539" alt="">
+            </div>
+          <div class="portfolio-case-copy">
+            <p class="portfolio-case-kind" id="kind-shuon">יומן משמרות ואומדן שכר</p>
+            <h2 id="case-shuon">שועון</h2>
+            <p class="portfolio-case-description" id="about-shuon">יומן אישי לעובדים לפי שעה עם תכנון משמרות, שעון נוכחות ואומדן שכר.</p>
+            <span class="portfolio-case-action" aria-hidden="true">לפרויקט <span>←</span></span>
+          </div>
+        </a>
       </li>
-      <li>
-        <h2><a href="/bookeasy/"><bdi lang="en">BookEasy</bdi> – מערכת לקביעת תורים לעסקים</a></h2>
-        <p>דף תורים לעסק שמאפשר ללקוחות לבחור שירות ושעה פנויה בקישור אחד.</p>
+      <li class="portfolio-case">
+        <a href="/bookeasy/" aria-labelledby="case-bookeasy" aria-describedby="kind-bookeasy about-bookeasy">
+          <div class="portfolio-preview portfolio-case-preview portfolio-case-preview--bookeasy">
+              <img src="/assets/projects/bookeasy/image.webp" width="1350" height="882" loading="lazy" decoding="async" alt="">
+            </div>
+          <div class="portfolio-case-copy">
+            <p class="portfolio-case-kind" id="kind-bookeasy">קביעת תורים לעסקים</p>
+            <h2 id="case-bookeasy"><bdi lang="en">BookEasy</bdi></h2>
+            <p class="portfolio-case-description" id="about-bookeasy">דף תורים שמאפשר ללקוחות לבחור שירות ושעה פנויה בקישור אחד.</p>
+            <span class="portfolio-case-action" aria-hidden="true">לפרויקט <span>←</span></span>
+          </div>
+        </a>
       </li>
-      <li>
-        <h2><a href="/assets/projects/myshift/"><bdi lang="en">MyShift</bdi> – שיבוץ משמרות לצוותים</a></h2>
-        <p>דמו לתכנון סידור שבועי, הקצאת עובדים ומעבר מתצוגת מנהל לתצוגת עובד.</p>
+      <li class="portfolio-case">
+        <a href="/assets/projects/myshift/" aria-labelledby="case-myshift" aria-describedby="kind-myshift about-myshift">
+          <div class="portfolio-preview portfolio-case-preview portfolio-case-preview--myshift">
+              <img src="/assets/projects/myshift/image.webp" width="1350" height="882" loading="lazy" decoding="async" alt="">
+            </div>
+          <div class="portfolio-case-copy">
+            <p class="portfolio-case-kind" id="kind-myshift">שיבוץ משמרות לצוותים</p>
+            <h2 id="case-myshift"><bdi lang="en">MyShift</bdi></h2>
+            <p class="portfolio-case-description" id="about-myshift">דמו לתכנון סידור שבועי, הקצאת עובדים ומעבר בין תצוגת מנהל לתצוגת עובד.</p>
+            <span class="portfolio-case-action" aria-hidden="true">לפרויקט <span>←</span></span>
+          </div>
+        </a>
       </li>
-      <li>
-        <h2><a href="/assets/projects/gearguard/"><bdi lang="en">GearGuard</bdi> – ניהול ציוד בשטח ובמחסן</a></h2>
-        <p>דמו למעקב אחר הוצאת ציוד מהמחסן לשטח, החזרות ופריטים חסרים.</p>
+      <li class="portfolio-case">
+        <a href="/assets/projects/gearguard/" aria-labelledby="case-gearguard" aria-describedby="kind-gearguard about-gearguard">
+          <div class="portfolio-preview portfolio-case-preview portfolio-case-preview--gearguard">
+              <img src="/assets/projects/gearguard/image.webp" width="1350" height="882" loading="lazy" decoding="async" alt="">
+            </div>
+          <div class="portfolio-case-copy">
+            <p class="portfolio-case-kind" id="kind-gearguard">ניהול ציוד בשטח ובמחסן</p>
+            <h2 id="case-gearguard"><bdi lang="en">GearGuard</bdi></h2>
+            <p class="portfolio-case-description" id="about-gearguard">דמו למעקב אחר ציוד שיוצא מהמחסן לשטח, החזרות ופריטים חסרים.</p>
+            <span class="portfolio-case-action" aria-hidden="true">לפרויקט <span>←</span></span>
+          </div>
+        </a>
       </li>
-      <li>
-        <h2><a href="/assets/projects/sayback/"><bdi lang="en">SayBack</bdi> – ניסוח תשובות להודעות בעברית</a></h2>
-        <p>כלי שמציע שלוש תשובות בעברית להודעה או לצילום מסך, לפי הטון שבחרתם.</p>
+      <li class="portfolio-case">
+        <a href="/assets/projects/sayback/" aria-labelledby="case-sayback" aria-describedby="kind-sayback about-sayback">
+          <div class="portfolio-preview portfolio-case-preview portfolio-case-preview--sayback">
+              <img src="/assets/projects/sayback/image.webp" width="1350" height="892" loading="lazy" decoding="async" alt="">
+            </div>
+          <div class="portfolio-case-copy">
+            <p class="portfolio-case-kind" id="kind-sayback">ניסוח תשובות בעברית</p>
+            <h2 id="case-sayback"><bdi lang="en">SayBack</bdi></h2>
+            <p class="portfolio-case-description" id="about-sayback">שלוש תשובות אפשריות להודעה או לצילום מסך, לפי הטון שבחרתם.</p>
+            <span class="portfolio-case-action" aria-hidden="true">לפרויקט <span>←</span></span>
+          </div>
+        </a>
       </li>
     </ul>
-    <a class="back" href="/#contact-room">נדבר על הפרויקט שלכם</a>
+    <footer class="portfolio-contact">
+      <h2>מה נבנה בשבילכם?</h2>
+      <a href="/#contact-room">נדבר על הפרויקט שלכם <span aria-hidden="true">←</span></a>
+    </footer>
   </main>
 </body>
 </html>
