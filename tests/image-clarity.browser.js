@@ -92,7 +92,7 @@ async preview => {
       }
       await page.goto(base.href);
       const heroText = await page.locator('#home-title').innerText();
-      if (!/אתר מקצועי/.test(heroText)) throw new Error('The service name must be live text');
+      if (!/בניית אתרים\s+לעסקים/.test(heroText)) throw new Error('The service name must be live text');
       await check('.hero-screen img');
       await check('.portfolio-preview img');
       await page.locator('#showroom summary').click();

@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.raben.co.il/</loc></url>
+  <url><loc>https://www.raben.co.il/en/</loc></url>
+  <url><loc>https://www.raben.co.il/projects/</loc></url>
   <url><loc>https://www.raben.co.il/bookeasy/</loc></url>
+  <url><loc>https://www.raben.co.il/assets/projects/etz-umlo/</loc></url>
+  <url><loc>https://www.raben.co.il/assets/projects/shuon/</loc></url>
+  <url><loc>https://www.raben.co.il/assets/projects/myshift/</loc></url>
+  <url><loc>https://www.raben.co.il/assets/projects/gearguard/</loc></url>
+  <url><loc>https://www.raben.co.il/assets/projects/sayback/</loc></url>
+  <url><loc>https://www.raben.co.il/privacy/</loc></url>
+  <url><loc>https://www.raben.co.il/accessibility/</loc></url>
 </urlset>

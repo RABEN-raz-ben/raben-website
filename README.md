@@ -19,6 +19,9 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | תחום | מיקום |
 | --- | --- |
 | דף הבית, התוכן העברי, העוגנים ומטא־נתונים | `dist/index.html`, `dist/navigation.js`, `dist/robots.txt`, `dist/sitemap.xml` |
+| תיק עבודות ועמודי פרויקט שנגישים ללא JavaScript | `dist/projects/`, `dist/assets/projects/*/index.html` |
+| סקירה באנגלית | `dist/en/index.html` |
+| תחזוקת חיפוש ובקרת אינדוקס | [מדריך SEO](docs/SEO.md), `tests/seo.py` |
 | צבעי מותג, ממשק דף הבית והתאמות לרוחב | `dist/studio.css`, `dist/mobile.css` |
 | אייקון הלשונית | [פאביקון RABEN](dist/assets/favicon.png) |
 | כרטיס שיתוף של דף הבית | [מקור הכרטיס](docs/share-card.html), [תמונת השיתוף](dist/assets/raben-website-share-v2.jpg), תגי Open Graph ב־`dist/index.html` |
@@ -42,6 +45,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 ```sh
 bash build-static.sh
 node --test tests/*.test.js
+python3 tests/seo.py
 ```
 
 כשהשרת המקומי פועל, אפשר להריץ את בדיקות הדפדפן ב־Playwright CLI וב־Chrome. בדיקות הטפסים מיירטות את הבקשות לספק ועונות מקומית.

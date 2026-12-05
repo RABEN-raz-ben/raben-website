@@ -103,7 +103,7 @@ async preview => {
     await page.locator('main a[href="/bookeasy/join/"]').first().click();
     assert(await page.locator('#business-name').isVisible(), 'BookEasy join link did not open its business preview');
 
-    const publicPages = ['/', '/bookeasy/', '/bookeasy/join/', '/privacy/', '/accessibility/',
+    const publicPages = ['/', '/bookeasy/', '/bookeasy/join/', '/privacy/', '/accessibility/', '/projects/',
       ...projects.map(id => '/assets/projects/' + id + '/index.html')];
     for (const path of publicPages) {
       const response = await page.goto(new URL(path, base).href);
@@ -121,7 +121,8 @@ async preview => {
           rtl: document.documentElement.lang === 'he' && document.documentElement.dir === 'rtl',
           font: heading && getComputedStyle(heading).fontFamily.includes('Assistant') &&
             [...document.fonts].some(face => face.family.includes('Assistant') && face.status === 'loaded'),
-          brand: !/ראבן|רייבן/.test(content.join(' ')),
+          brand: /RABEN/.test(content.join(' ')) && !/ראבאן|רייבן/.test(content.join(' ')) &&
+            (location.pathname !== '/' || /ראבן/.test(document.querySelector('.about-inner').innerText)),
           photos: !document.querySelector('img[src*="/office/"],source[srcset*="/office/"],meta[content*="/assets/office/"]'),
           analytics: document.querySelectorAll('script[src^="https://static.cloudflareinsights.com/beacon.min.js"]').length === 1,
           tour: !document.querySelector('#office-tour,#tour-toggle,#help-open,.look-dial,#scene-surface,#look,use[href="#look"]') &&

@@ -212,8 +212,15 @@
 .project-document h2{font:550 clamp(22px,4vw,34px)/1.25 var(--studio-font);max-width:35ch}
 .project-document li,.project-document p,.project-document figcaption{line-height:1.55}
 .project-document .open{margin:14px 0 22px;background:#263327;color:#fbf8e9;padding:0 21px;text-decoration:none}
-.project-document figure img{display:block;max-width:100%;border:1px solid #c5c3b5}
+.project-document figure img{display:block;max-width:100%;height:auto;border:1px solid #c5c3b5}
 .project-document figcaption{margin-top:9px}
+.portfolio-index{min-height:100vh;background:#f6f9ff;color:#071a3a}
+.portfolio-index main{max-width:1050px}
+.portfolio-index main>p{max-width:65ch}
+.portfolio-index-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:16px;margin:28px 0}
+.portfolio-index-list li{display:grid;align-content:start;gap:8px;padding:18px 20px;background:#fff;border:1px solid #dbe7ff;border-radius:12px}
+.portfolio-index-list h2{font-size:1.25rem}
+.portfolio-index-list a{color:#155eef;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:680px){
   .project-view{width:100%;height:100dvh;border:0;border-radius:0}
   .project-mast{padding: max(9px,env(safe-area-inset-top)) 13px 9px;gap:8px;min-height:58px}
