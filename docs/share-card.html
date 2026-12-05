@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<title>RABEN | כרטיס שיתוף</title>
+<style>
+  @import url("../dist/studio.css");
+  @font-face {
+    font-family: Assistant;
+    src: url("../dist/assets/fonts/assistant-hebrew.woff2");
+    font-weight: 200 800;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 27%, var(--surface) 0%, transparent 65%),
+      radial-gradient(ellipse at 100% 100%, #c8ddff 0%, transparent 58%),
+      linear-gradient(145deg, var(--page-bg), var(--surface-blue));
+    color: var(--brand-navy);
+    font-family: Assistant, sans-serif;
+  }
+  .work {
+    position: absolute;
+    width: 252px;
+    border-radius: 28px;
+    border: 7px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--border-subtle), 0 24px 55px #071a3a26;
+  }
+  .shop { width: 220px; left: 37px; top: 131px; transform: rotate(-9deg); }
+  .journal { right: 30px; top: 230px; transform: rotate(9deg); }
+  main {
+    position: absolute;
+    inset: 94px 290px auto;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .logo {
+    width: 242px;
+    height: 242px;
+    border-radius: 56px;
+    box-shadow: 0 22px 65px #155eef24, 0 0 0 1px var(--border-subtle);
+  }
+  h1 {
+    margin: 25px 0 0;
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .domain {
+    font: 600 26px/1 system-ui, sans-serif;
+    letter-spacing: .045em;
+    margin: 23px 0 0;
+    color: var(--brand-blue);
+  }
+</style>
+<img class="work shop" src="../dist/assets/projects/etz-umlo/catalog-600.webp" alt="קטלוג עץ ומלואו">
+<img class="work journal" src="../dist/assets/projects/shuon/today-840.webp" alt="יומן המשמרות של שועון">
+<main>
+  <img class="logo" src="../dist/assets/raben-approved-logo.webp" alt="RABEN">
+  <h1>בניית אתרים לעסקים</h1>
+  <p class="domain" dir="ltr">raben.co.il</p>
+</main>
+</html>

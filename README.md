@@ -21,6 +21,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | דף הבית, התוכן העברי, העוגנים ומטא־נתונים | `dist/index.html`, `dist/navigation.js`, `dist/robots.txt`, `dist/sitemap.xml` |
 | צבעי מותג, ממשק דף הבית והתאמות לרוחב | `dist/studio.css`, `dist/mobile.css` |
 | אייקון הלשונית | [פאביקון RABEN](dist/assets/favicon.png) |
+| כרטיס שיתוף של דף הבית | [מקור הכרטיס](docs/share-card.html), [תמונת השיתוף](dist/assets/raben-website-share-v2.jpg), תגי Open Graph ב־`dist/index.html` |
 | הגופן העברי Assistant והרישיון | `dist/typography.css`, `dist/assets/fonts/` |
 | דוגמאות לאתרים, לוח פרויקטים ותצוגת פרויקט | `dist/projects.js`, `dist/projects.css`, `dist/assets/projects/catalog.json` |
 | שלוש הדגמות ״חומר״ | `dist/showroom.js`, `dist/showroom.css`, `dist/assets/ceramics/` |
@@ -40,7 +41,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 
 ```sh
 bash build-static.sh
-node --test tests/project-verifier.test.js
+node --test tests/*.test.js
 ```
 
 כשהשרת המקומי פועל, אפשר להריץ את בדיקות הדפדפן ב־Playwright CLI וב־Chrome. בדיקות הטפסים מיירטות את הבקשות לספק ועונות מקומית.
@@ -56,6 +57,8 @@ playwright-cli run-code --filename=tests/home-performance.browser.js
 ```
 
 [תוצאות הבדיקות והשוואת הביצועים](docs/DESIGN-VERIFICATION.md). הקובץ `tests/gallery.browser.js` מתעד את הגלריה מהגרסה הקודמת.
+
+לעדכון כרטיס השיתוף מרנדרים את `docs/share-card.html` ב־1200×630, שומרים כ־JPEG בשם חדש ומעדכנים את `og:image` בדף הבית כדי שסורקים יוכלו למשוך את הגרסה החדשה.
 
 ## פרסום
 
