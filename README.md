@@ -68,4 +68,4 @@ playwright-cli run-code --filename=tests/home-performance.browser.js
 
 Render מגיש את תיקיית `dist` מהענף `main`. הפקודה `bash build-static.sh` בודקת את דפי הכניסה הנדרשים לפריסה. הודעת הצלחה מופיעה כאשר Formspree מחזיר אישור קבלה מפורש. אימות מסירה לתיבת הדואר מחייב פנייה מסומנת מהאתר החי באישור ובדיקה בתיבת הסטודיו.
 
-[אתר הסטודיו](https://www.raben.co.il/) · [ריל ההיכרות וקובצי ההפקה](reel/README.md)
+[אתר הסטודיו](https://www.raben.co.il/)
