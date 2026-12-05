@@ -156,7 +156,6 @@
 .project-list a:hover { background:var(--page-bg); }
 .project-list a:focus-visible { outline:none; box-shadow:none; }
 .project-list a:focus-visible small { text-decoration:underline; text-underline-offset:.2em; }
-.project-list a:focus-visible,
 :is(.projects-more,.capability-demos) summary:focus-visible {
   outline-offset:-3px;
   box-shadow:none;
@@ -445,7 +444,7 @@ html:has(.project-gallery[open], .project-view[open]){overflow:hidden}
 }
 
 /* Featured project details use the studio palette around the original media. */
-.project-has-case { height:auto; max-height:calc(100dvh - 48px); }
+.project-has-case { height:max-content; max-height:calc(100dvh - 48px); }
 .project-has-case .project-mast { background:var(--surface); }
 .project-has-case .project-tools,
 .project-has-case #project-about > .project-description,
@@ -568,7 +567,7 @@ html:has(.project-gallery[open], .project-view[open]){overflow:hidden}
   .project-case-tags { margin:12px 0 14px; }
   [data-case-style=plant] .project-case-screen { grid-template-columns:minmax(0,1fr); gap:10px; }
   [data-case-style=plant] .project-case-screen .project-case-photo { max-height:170px; }
-  [data-case-style=plant] .project-case-interface { width:100%; max-height:none; }
+  [data-case-style=plant] .project-case-interface { grid-row:1; width:100%; max-height:none; }
 }
 
 /* The garden portrait's published original is 1200 × 1600 pixels. */

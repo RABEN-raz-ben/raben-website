@@ -146,6 +146,14 @@ async preview => {
     await shuon.locator('a[data-project="shuon"]').click();
     await page.locator('#project-case').waitFor();
     assert((await page.locator('#project-name').innerText()) === 'שועון', 'The wrong project opened');
+    const caseLink = page.locator('#project-case-open');
+    const mainAction = page.locator('#home-contact');
+    const backgroundColor = e => getComputedStyle(e).backgroundColor;
+    assert(await caseLink.evaluate(backgroundColor) === await mainAction.evaluate(backgroundColor),
+      'The case study action must use the same primary button color as the homepage');
+    const screens = page.locator('#project-case-picker button');
+    await screens.last().click();
+    assert(await screens.last().getAttribute('aria-pressed') === 'true', 'Selecting a project screen must show it as active');
     await page.keyboard.press('Escape');
     await shuon.locator('a[data-inquiry-topic]').click();
     assert(new URL(page.url()).hash === '#contact-room' && (await page.locator('#inquiry-topic').inputValue()).includes('שועון'),

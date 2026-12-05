@@ -28,7 +28,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | אייקון הלשונית | [פאביקון RABEN](dist/assets/favicon.png) |
 | כרטיס שיתוף של דף הבית | [מקור הכרטיס](docs/share-card.html), [תמונת השיתוף](dist/assets/raben-website-share-v2.jpg), תגי Open Graph ב־`dist/index.html` |
 | הגופן העברי Assistant והרישיון | `dist/typography.css`, `dist/assets/fonts/` |
-| דוגמאות לאתרים, לוח פרויקטים ותצוגת פרויקט | `dist/projects.js`, `dist/projects.css`, `dist/assets/projects/catalog.json` |
+| חלונות תצוגה והדגמה ולוח פרויקטים | `dist/projects.js` להתנהגות, `dist/projects.css` לעיצוב לפי צבעי המותג, `dist/assets/projects/catalog.json` לתוכן |
 | שלוש הדגמות ״חומר״ | `dist/showroom.js`, `dist/showroom.css`, `dist/assets/ceramics/` |
 | בקשות הצעת מחיר והצטרפות ל־BookEasy | `dist/contact.js`, `dist/contact.css`, `dist/bookeasy/join/` |
 | עמוד המוצר של BookEasy | `dist/bookeasy/index.html`, `dist/bookeasy/ocean.css` |
