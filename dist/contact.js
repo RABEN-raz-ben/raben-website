@@ -49,6 +49,34 @@
   const submitLabel = submit.textContent;
   let pending = false;
 
+  const quote = form.hasAttribute("data-thank-you");
+  const draftFields = ["name", "email", "phone", "topic", "message"];
+  let leaving = false;
+
+  // Keep edits made during a request on the form's own history entry.
+  // Remove that temporary draft as soon as the visitor returns.
+  function restoreDraft() {
+    const state = history.state;
+    if (!quote || !state?.quoteDraft) return;
+    for (const name of draftFields) {
+      if (!(name in state.quoteDraft)) continue;
+      const field = form.elements.namedItem(name);
+      field.value = state.quoteDraft[name];
+      if (field === topic) {
+        field.disabled = false;
+        field.closest("label").hidden = false;
+      }
+    }
+    const { quoteDraft, ...rest } = state;
+    history.replaceState(rest, "");
+  }
+
+  window.addEventListener("pageshow", () => {
+    leaving = false;
+    if (!pending) submit.disabled = false;
+    restoreDraft();
+  });
+
   form.addEventListener("input", event => {
     if (event.target.setCustomValidity) event.target.setCustomValidity("");
     if (!pending && status.dataset.state === "success") {
@@ -58,7 +86,7 @@
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (pending) return;
+    if (pending || leaving) return;
     for (const field of form.querySelectorAll("input[required], textarea[required]")) {
       field.setCustomValidity(field.value && !field.value.trim() ? "יש למלא את השדה." : "");
     }
@@ -88,11 +116,40 @@
       const result = await response.json();
       if (!response.ok || result?.ok !== true) throw new Error("Submission unconfirmed");
       const draftChanged = original !== new URLSearchParams(new FormData(form)).toString();
-      if (!draftChanged) form.reset();
+      if (!draftChanged) {
+        form.reset();
+        // reset() also resets the hidden campaign and legacy subject fields.
+        for (const field of form.querySelectorAll('input[type="hidden"]')) {
+          if (payload.has(field.name)) field.value = payload.get(field.name);
+        }
+      }
       status.dataset.state = "success";
       status.textContent = draftChanged
         ? "שירות הטפסים קיבל את הפנייה המקורית. השינויים שערכתם מאז נשארו בטופס."
         : "תודה! שירות הטפסים קיבל את הפנייה.";
+      if (quote) {
+        if (draftChanged) {
+          const current = new FormData(form);
+          const quoteDraft = Object.fromEntries(draftFields.filter(name => current.has(name))
+            .map(name => [name, current.get(name)]));
+          try {
+            history.replaceState({ ...history.state, quoteDraft }, "");
+          } catch {
+            return; // Keep the edited form visible if history is unavailable.
+          }
+        }
+        let destination = "/thank-you/";
+        try {
+          const receipt = crypto.randomUUID();
+          sessionStorage.setItem("raben-quote-receipt", receipt);
+          destination += "#" + receipt;
+        } catch { /* Confirmation still works when storage is unavailable. */ }
+        leaving = true;
+        const confirmation = document.createElement("a");
+        confirmation.href = destination;
+        confirmation.rel = "noreferrer";
+        confirmation.click();
+      }
     } catch {
       status.dataset.state = "error";
       status.textContent = controller.signal.aborted
@@ -102,7 +159,7 @@
     } finally {
       clearTimeout(timeout);
       pending = false;
-      submit.disabled = false;
+      submit.disabled = leaving;
       submit.textContent = submitLabel;
     }
   });
