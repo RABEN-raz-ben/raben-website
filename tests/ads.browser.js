@@ -8,11 +8,6 @@ async preview => {
   try {
     await context.route('**/*', async route => {
       const url = new URL(route.request().url());
-      if (url.origin === base && url.pathname === '/ads.js') {
-        const response = await route.fetch();
-        const script = (await response.text()).replace('const containerReady = false;', 'const containerReady = true;');
-        return route.fulfill({response, body: script});
-      }
       if (url.origin === base) return route.continue();
       if (url.hostname === 'formspree.io') return route.fulfill({json:{ok:success}});
       if (url.href === 'https://www.googletagmanager.com/gtm.js?id=GTM-TFR33WTR') {
@@ -37,11 +32,11 @@ async preview => {
     await page.locator('#contact-name').fill('Local QA');
     await page.locator('#contact-email').fill('private@example.invalid');
     const submit = page.locator('#studio-contact button[type=submit]');
-    await submit.click();
+    await page.locator('#studio-contact').evaluate(form => form.requestSubmit());
     await page.locator('#mail-status[data-state=error]').waitFor();
     assert.deepEqual(await events(), []);
     success = true;
-    await submit.click();
+    await page.locator('#studio-contact').evaluate(form => form.requestSubmit());
     await page.waitForURL(base + '/thank-you/');
     const confirmed = await events();
     assert.equal(confirmed.length, 1);

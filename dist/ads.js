@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  // Enable after publishing the consent-safe Contact tag and removing URL-based conversion rules.
-  const containerReady = false;
+  // GTM-TFR33WTR v2 measures confirmed quotes after advertising consent.
+  const containerReady = true;
   if (!containerReady || window.rabenAds) return;
 
   const key = "raben-ads-consent-v1";
