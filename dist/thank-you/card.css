@@ -1,0 +1,68 @@
+.thank-you-stage {
+  min-height: calc(100svh - 79px);
+  display: grid;
+  place-items: center;
+  padding: clamp(40px, 8vh, 88px) var(--gutter);
+  background:
+    radial-gradient(ellipse at 12% 80%, #d1e1ff 0, transparent 51%),
+    radial-gradient(ellipse at 82% 10%, #e3f5ff 0, transparent 52%),
+    radial-gradient(#c4d4ed 1px, transparent 1px) 0 0 / 18px 18px,
+    var(--page-bg);
+}
+
+.thank-you-card {
+  width: min(100%, 38rem);
+  padding: clamp(26px, 6vw, 64px);
+  background: rgb(255 255 255 / 94%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  box-shadow: 0 24px 64px -28px #244f974a, 0 4px 14px -8px #213f7130;
+  backdrop-filter: blur(6px);
+}
+
+.thank-you-status, .thank-you-projects {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand-blue-hover);
+  font-weight: 750;
+}
+.thank-you-check {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--surface-blue);
+  border-radius: 50%;
+}
+.thank-you-card h1 {
+  margin-block: 22px 14px;
+  font-size: clamp(2.7rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  color: var(--brand-navy);
+}
+.thank-you-card h1 span { color: var(--brand-blue-hover); }
+.thank-you-message { max-width: 34ch; color: var(--text-secondary); font-size: 1.25rem; line-height: 1.5; }
+.thank-you-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-block-start: 30px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+.thank-you-projects { min-height: 44px; text-underline-offset: .25em; }
+.thank-you-projects:hover { text-decoration: underline; }
+
+@media (max-width: 680px) {
+  .thank-you-stage { min-height: calc(100svh - 124px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thank-you-card { animation: card-arrive 300ms ease-out; }
+  @keyframes card-arrive {
+    from { opacity: .8; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
