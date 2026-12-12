@@ -9,21 +9,7 @@
     sessionStorage.removeItem("raben-quote-receipt");
   } catch { return; }
 
-  // Configure the verified Ads destination here when the account is connected.
-  // Only this accepted visit may load the tag and send its automatic page view.
-  const adsId = "";
-  if (!adsId) return;
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  gtag("js", new Date());
-  gtag("config", adsId, {
-    page_location: location.origin + "/thank-you/",
-    page_referrer: "",
-    allow_enhanced_conversions: false,
-    allow_ad_personalization_signals: false
-  });
-  const tag = document.createElement("script");
-  tag.async = true;
-  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(adsId);
-  document.head.append(tag);
+  // Deferred scripts run in document order. Scrub the URL first, then notify
+  // the shared consent-aware loader once all deferred scripts are ready.
+  document.addEventListener("DOMContentLoaded", () => window.rabenAds?.confirmed(token), {once: true});
 })();
