@@ -164,3 +164,46 @@ main h2 { font-size: clamp(2.3rem, 3.7vw, 3.65rem); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+@keyframes studio-arrive {
+  from { transform: translateY(var(--arrival-distance)); opacity: .72; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes studio-depth {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--screen-travel)); }
+}
+
+@keyframes portfolio-arrive {
+  from { transform: translateY(var(--arrival-distance)); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #home, #projects-room { --arrival-distance: 12px; --screen-travel: 14px; }
+  #home-title, .hero-work {
+    animation: studio-arrive 560ms cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .hero-work { animation-delay: 70ms; }
+
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    #home { view-timeline-name: --studio-home; }
+    .hero-screen {
+      animation: studio-depth linear both;
+      animation-timeline: --studio-home;
+      animation-range: exit 0% exit 100%;
+    }
+    #projects-room > .section-heading {
+      animation: portfolio-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+  #home, #projects-room { --arrival-distance: 5px; --screen-travel: 4px; }
+  #home-title, .hero-work { animation-duration: 360ms; }
+  .hero-work { animation-delay: 40ms; }
+}
