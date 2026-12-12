@@ -120,6 +120,7 @@ while queue:
 assert seen == set(locations), set(locations) - seen
 
 excluded = [
+    "/thank-you/",
     "/bookeasy/join/",
     "/assets/projects/bookeasy/demo/",
     "/assets/projects/gearguard/demo/",

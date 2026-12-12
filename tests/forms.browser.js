@@ -1,9 +1,9 @@
 // Both forms use the real page handlers and a local interception of the provider.
-async preview => {
+async (preview, viewport = {width: 390, height: 844}) => {
   const base = new URL('/', preview.url());
   if (!['localhost', '127.0.0.1'].includes(base.hostname)) throw new Error('Open the local preview first');
   const context = await preview.context().browser().newContext({
-    reducedMotion: 'reduce', viewport: {width: 390, height: 844}
+    reducedMotion: 'reduce', viewport, isMobile: viewport.width < 600, hasTouch: viewport.width < 600
   });
   const assert = (condition, reason) => { if (!condition) throw new Error(reason); };
   try {
@@ -88,7 +88,7 @@ async preview => {
         await form.locator('#business-name').fill('סטודיו לבדיקה');
         assert((await page.locator('#preview-business').innerText()).includes('סטודיו לבדיקה'), 'Preview does not reflect the name');
         const previewBottom = await page.locator('.surface-preview').evaluate(e => e.getBoundingClientRect().bottom);
-        assert(previewBottom <= (await name.boundingBox()).y, 'Mobile preview appears after the contact fields');
+        assert(viewport.width >= 600 || previewBottom <= (await name.boundingBox()).y, 'Mobile preview appears after the contact fields');
       }
       await message.fill('Original draft');
       const [privacy] = await Promise.all([
@@ -112,7 +112,13 @@ async preview => {
       }
       await message.fill('Edited while sending');
       finish();
-      await page.locator('#mail-status[data-state=success]').waitFor();
+      if (join) {
+        await page.locator('#mail-status[data-state=success]').waitFor();
+      } else {
+        await page.waitForURL(new URL('/thank-you/', base).href);
+        await page.goBack();
+        await message.waitFor();
+      }
       assert(received === 1 && content.includes('Original draft') && !content.includes('Edited while sending'), 'Duplicate or mutated submission');
       assert(await message.inputValue() === 'Edited while sending', 'Edits were erased by a late response');
       response = 'offline';
@@ -144,6 +150,12 @@ async preview => {
       response = 'success';
       await submit.click();
       const accepted = page.locator('#mail-status[data-state=success]');
+      if (!join) {
+        await page.waitForURL(new URL('/thank-you/', base).href);
+        assert(received === 5, 'Unexpected number of quote requests');
+        await page.close();
+        continue;
+      }
       await accepted.waitFor();
       assert((await accepted.innerText()).includes('שירות הטפסים קיבל'), 'The success message does not identify provider acceptance');
       assert(received === (join ? 3 : 5) && await message.inputValue() === '' && await submit.innerText() === label, 'Retry or reset failed');
