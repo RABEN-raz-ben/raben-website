@@ -1,0 +1,51 @@
+/* Keep the site's Assistant font, studio palette and portfolio masthead. */
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.6rem;
+  margin-block: 1rem 0;
+  color: var(--brand-blue-hover);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.guide-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.guide-links a, .faq-list a, .about-inner a, .reading a, .case-note a, .service-note a {
+  text-decoration: underline;
+  text-underline-offset: .21em;
+  text-decoration-thickness: .08em;
+}
+.reading a, .faq-list a, .service-note a { color: var(--brand-blue-hover); }
+.about-inner a { color: white; }
+.portfolio-index main > .guide-links { margin-block: 1rem 2rem; }
+.guide .portfolio-intro h1 { max-width: 23ch; font-size: clamp(2.1rem, 5vw, 4.7rem); line-height: 1.08; }
+.guide .portfolio-intro p { max-width: 53ch; }
+.reading {
+  width: min(100%, 47rem);
+  margin: clamp(2rem, 5vw, 4.5rem) auto;
+  font-size: clamp(1.13rem, 1.6vw, 1.27rem);
+  line-height: 1.65;
+}
+.reading section + section { margin-top: 2rem; border-block-start: 1px solid var(--border-subtle); padding-top: 2rem; }
+.reading h2 { margin-block: .5rem 1rem; font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.2; }
+.reading :is(p,li) + :is(p,li), .reading :is(dt,ol) { margin-top: .9rem; }
+.reading ol { padding-inline-start: 1.4em; }
+.reading dt, .reading li::marker { font-weight: 750; color: var(--brand-navy); }
+.reading blockquote {
+  margin: 1em 0;
+  border-inline-start: 4px solid var(--brand-blue);
+  padding: .9em 1.1em;
+  background: var(--surface-blue);
+}
+.case-note { border-block-start: 1px solid var(--border-subtle); margin-top: 2rem; padding-top: 2rem; }
+.case-note p { max-width: 43rem; margin-top: .8rem; font-size: 1.15rem; }
+.portfolio-mast-inner { flex-wrap: wrap; }
+@media (max-width: 500px) {
+  .portfolio-mast-inner [aria-current] { flex: 1 0 8ch; }
+  .portfolio-mast-inner .portfolio-home { max-width: 8ch; line-height: 1.2; }
+}
+/* Leave the last action reachable while the existing fixed consent prompt is open. */
+body:has(> aside[aria-label] a[href="/privacy/#ads-settings"]) > :is(.studio-footer, main:only-of-type:not(:has(~ footer))) { padding-block-end: 9rem; }
+@media (max-width: 600px) {
+  body:has(> aside[aria-label] a[href="/privacy/#ads-settings"]) > :is(.studio-footer, main:only-of-type:not(:has(~ footer))) { padding-block-end: 12rem; }
+}
+.contact-panel:has(#contact-alternative:not([hidden])) > .studio-profile { display: none; }

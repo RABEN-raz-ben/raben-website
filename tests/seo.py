@@ -6,6 +6,7 @@ from collections import Counter, deque
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 ORIGIN = "https://www.raben.co.il"
 DIST = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "dist"
@@ -51,13 +52,21 @@ def file_for(path):
 locations = [item.text for item in ET.parse(DIST / "sitemap.xml").iter(SITEMAP + "loc")]
 assert len(locations) == len(set(locations)) and ORIGIN + "/" in locations
 assert "Sitemap: " + ORIGIN + "/sitemap.xml" in (DIST / "robots.txt").read_text()
-assert "Disallow:" not in (DIST / "robots.txt").read_text()
+robots = RobotFileParser()
+robots.parse((DIST / "robots.txt").read_text().splitlines())
+for bot in ("OAI-SearchBot", "PerplexityBot", "Googlebot", "bingbot", "Google-InspectionTool"):
+    for resource in locations + [ORIGIN + path for path in ("/sitemap.xml", "/studio.css", "/guides.css", "/assets/favicon.png")]:
+        assert robots.can_fetch(bot, resource), (bot, resource)
+guides = {"/websites/", "/business-apps/", "/website-cost/"}
+assert {ORIGIN + path for path in guides}.issubset(locations)
 titles, descriptions = Counter(), Counter()
 pages = {}
 for url in locations:
     parts = urlsplit(url)
     assert url == ORIGIN + parts.path and parts.path.endswith("/"), url
     page = pages[url] = Page(file_for(parts.path))
+    assert len([1 for tag, attrs in page.elements if tag == "script" and "data-cf-beacon" in attrs]) == 1, url
+    assert all("alt" in attrs for tag, attrs in page.elements if tag == "img"), url
     assert page.values("link", "rel", "canonical", "href") == [url], url
     assert page.meta("og:url", "property") == [url], url
     assert page.meta("og:title", "property") and page.meta("og:description", "property"), url
@@ -77,7 +86,7 @@ for url in locations:
         assert schema["@context"] == "https://schema.org", url
         if schema.get("@type") == "BreadcrumbList":
             breadcrumbs.append(schema)
-    if parts.path.startswith("/assets/projects/") or parts.path in ("/projects/", "/bookeasy/"):
+    if parts.path.startswith("/assets/projects/") or parts.path in guides | {"/projects/", "/bookeasy/"}:
         breadcrumb, = breadcrumbs
         items = breadcrumb["itemListElement"]
         assert len(items) >= 2 and items[0]["item"] == ORIGIN + "/" and items[-1]["item"] == url
@@ -94,6 +103,25 @@ assert (website["@type"], website["name"], website["alternateName"]) == ("WebSit
 organization = nodes[website["publisher"]["@id"]]
 assert organization["@type"] == "Organization"
 assert all(nodes[person["@id"]]["@type"] == "Person" for person in organization["founder"])
+assert organization["contactPoint"]["url"] == ORIGIN + "/#contact-room"
+assert len(home.meta("google-site-verification")) == 1
+def entities(url):
+    return {node["@id"]: node for raw in pages[url].text["script"]
+            for node in json.loads(raw).get("@graph", [])}
+
+offers = [offer["itemOffered"] for offer in organization["makesOffer"]]
+assert {offer["url"] for offer in offers} == {ORIGIN + "/websites/", ORIGIN + "/business-apps/"}
+for offer in offers:
+    service = entities(offer["url"])[offer["@id"]]
+    assert service["@type"] == "Service" and service["provider"]["@id"] == organization["@id"]
+    assert service["name"] == offer["name"]
+portfolio_url = ORIGIN + "/projects/"
+works = entities(portfolio_url)[portfolio_url + "#webpage"]["mainEntity"]["itemListElement"]
+assert len(works) == len({work["url"] for work in works}) == 6
+for pos, work in enumerate(works, 1):
+    assert work["position"] == pos
+    entry = entities(work["url"])[work["url"] + "#work"]
+    assert entry["creator"]["@id"] == organization["@id"] and entry["name"] == work["name"]
 
 seen, queue = set(), deque([ORIGIN + "/"])
 while queue:
