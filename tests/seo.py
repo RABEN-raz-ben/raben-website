@@ -96,6 +96,8 @@ for url in locations:
 
 assert max(titles.values()) == max(descriptions.values()) == 1
 home = pages[ORIGIN + "/"]
+previews = [a["alt"] for tag, a in home.elements if tag == "img" and a.get("class") == "work-thumb"]
+assert len(set(previews)) == len(previews) == 4 and all(text.strip() for text in previews)
 graph = json.loads(home.text["script"][0])["@graph"]
 nodes = {node["@id"]: node for node in graph}
 website = nodes[ORIGIN + "/#website"]
