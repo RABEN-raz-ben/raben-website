@@ -1,8 +1,10 @@
 """Verify the published crawl surface without a browser or network."""
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter, deque
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -49,11 +51,34 @@ def file_for(path):
     return path / "index.html" if path.is_dir() else path
 
 
-locations = [item.text for item in ET.parse(DIST / "sitemap.xml").iter(SITEMAP + "loc")]
+def check_variants(path, page):
+    """Render can serve a directory with or without its final slash."""
+    for tag, attrs in page.elements:
+        refs = [attrs.get(key) for key in ("href", "src", "poster", "action")]
+        for candidate in attrs.get("srcset", "").split(","):
+            if candidate.strip():
+                refs.append(candidate.split()[0])
+        for ref in refs:
+            if not ref or ref.startswith(("#", "?", "data:", "mailto:", "tel:")):
+                continue
+            target = urlsplit(urljoin(ORIGIN + path, ref))
+            if target.netloc != urlsplit(ORIGIN).netloc:
+                continue
+            assert file_for(target.path).is_file(), (path, tag, ref)
+            for alias in (path.rstrip("/"), path + "index.html"):
+                actual = urlsplit(urljoin(ORIGIN + alias, ref))
+                assert actual == target, (alias, ref, actual.path, target.path)
+
+
+tree = ET.parse(DIST / "sitemap.xml")
+locations = [item.text for item in tree.iter(SITEMAP + "loc")]
 assert len(locations) == len(set(locations)) and ORIGIN + "/" in locations
 assert "Sitemap: " + ORIGIN + "/sitemap.xml" in (DIST / "robots.txt").read_text()
 robots = RobotFileParser()
 robots.parse((DIST / "robots.txt").read_text().splitlines())
+keys = [file for file in DIST.glob("*.txt") if re.fullmatch(r"[A-Za-z0-9-]{8,128}", file.stem)]
+assert any(file.read_text(encoding="utf-8").strip() == file.stem
+           and robots.can_fetch("bingbot", ORIGIN + "/" + file.name) for file in keys), "Missing public IndexNow key"
 for bot in ("OAI-SearchBot", "PerplexityBot", "Googlebot", "bingbot", "Google-InspectionTool"):
     for resource in locations + [ORIGIN + path for path in ("/sitemap.xml", "/studio.css", "/guides.css", "/assets/favicon.png")]:
         assert robots.can_fetch(bot, resource), (bot, resource)
@@ -71,7 +96,16 @@ for url in locations:
     assert page.meta("og:url", "property") == [url], url
     assert page.meta("og:title", "property") and page.meta("og:description", "property"), url
     assert page.meta("twitter:card"), url
-    assert not any("noindex" in value.lower() for value in page.meta("robots")), url
+    check_variants(parts.path, page)
+    for tag, attrs in page.elements:
+        if tag == "meta" and attrs.get("name", "").lower() in {
+            "robots", "googlebot", "bingbot", "oai-searchbot", "perplexitybot"
+        }:
+            rules = re.split(r"[,\s]+", attrs.get("content", "").lower())
+            assert not {"none", "noindex", "nofollow", "nosnippet"}.intersection(rules), (url, rules)
+        if tag == "img" and (attrs.get("src") == "/assets/raben-approved-logo.webp"
+                             or (parts.path == "/projects/" and attrs.get("src", "").startswith("/assets/projects/"))):
+            assert attrs["alt"].strip(), (url, attrs.get("src"))
     for tag in ("title", "h1"):
         assert len(page.text.get(tag, [])) == 1 and page.text[tag][0].strip(), (url, tag)
     titles[page.text["title"][0].strip()] += 1
@@ -149,6 +183,18 @@ while queue:
             if tag == "a" and key == "href" and destination in pages:
                 queue.append(destination)
 assert seen == set(locations), set(locations) - seen
+for path in guides:
+    incoming = {url for url, page in pages.items() if url != ORIGIN + path and any(
+        tag == "a" and attrs.get("href") == path and "nofollow" not in attrs.get("rel", "").lower().split()
+        for tag, attrs in page.elements)}
+    assert {ORIGIN + "/", portfolio_url} <= incoming and len(incoming) >= 3, (path, incoming)
+
+for entry in tree.iter(SITEMAP + "url"):
+    dates = entry.findall(SITEMAP + "lastmod")
+    assert len(dates) <= 1
+    if dates:
+        modified = datetime.fromisoformat(dates[0].text.replace("Z", "+00:00"))
+        assert modified.tzinfo and modified <= datetime.now(timezone.utc), entry.findtext(SITEMAP + "loc")
 
 excluded = [
     "/thank-you/",
@@ -158,9 +204,11 @@ excluded = [
     "/assets/projects/myshift/demo/",
 ]
 for path in excluded:
+    check_variants(path, Page(file_for(path)))
     assert ORIGIN + path not in locations
     assert any("noindex" in value.lower() for value in Page(file_for(path)).meta("robots")), path
 legacy = Page(file_for("/assets/projects/bookeasy/"))
+check_variants("/assets/projects/bookeasy/", legacy)
 assert legacy.values("link", "rel", "canonical", "href") == [ORIGIN + "/bookeasy/"]
 assert ORIGIN + "/assets/projects/bookeasy/" not in locations
 

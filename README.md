@@ -50,6 +50,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 bash build-static.sh
 node --test tests/*.test.js
 python3 tests/seo.py
+python3 tests/ai-referrals.py
 ```
 
 כשהשרת המקומי פועל, אפשר להריץ את בדיקות הדפדפן ב־Playwright CLI וב־Chrome. בדיקות הטפסים מיירטות את הבקשות לספק ועונות מקומית.
@@ -59,6 +60,9 @@ playwright-cli open http://127.0.0.1:4388/ --browser chrome
 playwright-cli run-code --filename=tests/studio.browser.js
 playwright-cli run-code --filename=tests/orientation.browser.js
 playwright-cli run-code --filename=tests/project-loading.browser.js
+playwright-cli run-code --filename=tests/portfolio-paths.browser.js
+playwright-cli run-code --filename=tests/discovery.browser.js
+playwright-cli run-code --filename=tests/ads.browser.js
 playwright-cli run-code --filename=tests/forms.browser.js
 playwright-cli run-code --filename=tests/image-clarity.browser.js
 playwright-cli run-code --filename=tests/home-performance.browser.js
