@@ -105,6 +105,7 @@ assert organization["@type"] == "Organization"
 assert all(nodes[person["@id"]]["@type"] == "Person" for person in organization["founder"])
 assert organization["contactPoint"]["url"] == ORIGIN + "/#contact-room"
 assert len(home.meta("google-site-verification")) == 1
+assert len(home.meta("msvalidate.01")) == 1
 def entities(url):
     return {node["@id"]: node for raw in pages[url].text["script"]
             for node in json.loads(raw).get("@graph", [])}
