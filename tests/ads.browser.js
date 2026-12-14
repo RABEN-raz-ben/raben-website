@@ -36,7 +36,7 @@ async preview => {
       assert.equal(geometry.buttons.length, 1);
       assert(geometry.buttons.every(b => b.height >= 44));
       assert(geometry.buttons[0].width >= 44);
-      assert.match(await notice.innerText(), /עוגיות אופציונליות/);
+      assert.match(await notice.innerText(), /מדידה ב־Google Ads היא אופציונלית/);
       assert.equal(await notice.getByRole("link",{name:"הגדרות פרטיות"}).getAttribute("href"), "/privacy/#ads-settings");
     }
     await page.getByRole('button',{name:'סגירה בלי לאפשר מדידה',exact:true}).focus();
@@ -81,7 +81,7 @@ async preview => {
     await page.evaluate(() => localStorage.removeItem('raben-ads-consent-v1'));
     await page.goto(base + '/en/');
     const englishNotice = page.getByRole('complementary', {name:'Your privacy choices'});
-    assert.match(await englishNotice.innerText(), /Optional cookies/);
+    assert.match(await englishNotice.innerText(), /Google Ads measurement is optional/);
     assert.equal(await englishNotice.getByRole('button', {name:'Close without allowing ad measurement', exact:true}).count(), 1);
     assert.equal(loads, previous);
     return 'Consent, withdrawal, mock receipt and navigation checks passed';

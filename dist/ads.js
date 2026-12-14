@@ -5,6 +5,25 @@
   if (!containerReady || window.rabenAds) return;
 
   const key = "raben-ads-consent-v1";
+  const policyVersion = "ads-measurement-2026-12-14";
+  const en = document.documentElement.lang === "en";
+  const copy = en ? {
+    title: "Your privacy choices",
+    detail: "If you allow measurement, Google Ads uses cookies, ad-click identifiers and technical data such as your IP address to measure which ads led to quote requests. We do not use this for personalised ads.",
+    optional: "You can use the site and send a request without allowing measurement.",
+    allow: "Allow ad measurement", decline: "No, thanks",
+    strip: "Google Ads measurement is optional.",
+    privacy: "Privacy settings", close: "Close without allowing ad measurement",
+    google: "How Google uses data"
+  } : {
+    title: "בחירת הפרטיות שלכם",
+    detail: "אם תאשרו מדידה, Google Ads ישתמש בעוגיות, במזהי קליקים ובנתונים טכניים כמו כתובת IP כדי למדוד אילו מודעות הובילו לפניות. לא נשתמש בזה להתאמה אישית של מודעות.",
+    optional: "אפשר לגלוש ולשלוח פנייה גם בלי לאשר מדידה.",
+    allow: "לאפשר מדידה", decline: "לא, תודה",
+    strip: "מדידה ב־Google Ads היא אופציונלית.",
+    privacy: "הגדרות פרטיות", close: "סגירה בלי לאפשר מדידה",
+    google: "איך Google משתמשת במידע"
+  };
   const layer = window.dataLayer = window.dataLayer || [];
   function command() { layer.push(arguments); }
   const denied = {
@@ -15,7 +34,18 @@
   command("set", {allow_enhanced_conversions: false, allow_ad_personalization_signals: false});
   let loaded = false;
   function choice() {
-    try { return localStorage.getItem(key); } catch { return null; }
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === "denied") return "denied";
+      const record = JSON.parse(raw);
+      if (record?.choice === "granted" && record.version === policyVersion
+          && typeof record.at === "string" && Number.isFinite(Date.parse(record.at))
+          && ["he", "en"].includes(record.language) && Array.isArray(record.presented)
+          && record.presented.length === 4 && record.presented.every(value => typeof value === "string" && value.length)) {
+        return "granted";
+      }
+    } catch { /* Legacy or unreadable choices do not enable measurement. */ }
+    return null;
   }
   function activate() {
     if (loaded || choice() !== "granted") return;
@@ -38,23 +68,7 @@
 
   const settings = document.getElementById("ads-settings");
   if (!choice() || settings) {
-    const en = document.documentElement.lang === "en";
     const box = document.createElement("aside");
-    const copy = en ? {
-      title: "Your privacy choices",
-      detail: "Google Ads cookies help us see which ads led to quote requests.",
-      optional: "You can send a request without them.",
-      allow: "Allow ad measurement", decline: "No, thanks",
-      strip: "Optional cookies help us measure ads.",
-      privacy: "Privacy settings", close: "Close without allowing ad measurement"
-    } : {
-      title: "בחירת הפרטיות שלכם",
-      detail: "עוגיות Google Ads עוזרות לראבן למדוד פניות ממודעות.",
-      optional: "אפשר לפנות גם בלי להסכים.",
-      allow: "לאפשר מדידה", decline: "לא, תודה",
-      strip: "עוגיות אופציונליות עוזרות לנו למדוד פניות ממודעות.",
-      privacy: "הגדרות פרטיות", close: "סגירה בלי לאפשר מדידה"
-    };
     box.className = "raben-ads-notice" + (settings ? " raben-ads-notice--settings" : "");
 
     const style = document.createElement("style");
@@ -109,7 +123,10 @@
       const detail = document.createElement("p");
       detail.id = "raben-ads-notice-detail";
       detail.className = "raben-ads-notice__copy";
-      detail.textContent = copy.detail + " " + copy.optional;
+      const google = document.createElement("a");
+      google.href = "https://business.safety.google/privacy/";
+      google.textContent = copy.google;
+      detail.append(copy.detail + " " + copy.optional + " ", google);
       const actions = document.createElement("div");
       actions.className = "raben-ads-notice__actions";
       box.append(header, detail, actions);
@@ -118,7 +135,15 @@
         button.type = "button";
         button.textContent = label;
         button.onclick = () => {
-          try { localStorage.setItem(key, value); } catch { box.remove(); return; }
+          try {
+            localStorage.setItem(key, value === "granted" ? JSON.stringify({
+              choice: value,
+              version: policyVersion,
+              at: new Date().toISOString(),
+              language: en ? "en" : "he",
+              presented: [copy.detail, copy.optional, copy.allow, copy.decline]
+            }) : value);
+          } catch { box.remove(); return; }
           if (value === "granted") activate();
           else if (loaded) { command("consent", "update", denied); location.reload(); }
           renderChoice();
