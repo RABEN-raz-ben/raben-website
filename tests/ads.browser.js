@@ -32,10 +32,12 @@ async preview => {
       });
       assert(geometry.left >= 0 && geometry.right <= width && geometry.top >= 0);
       assert(geometry.bottom <= (width < 400 ? 568 : 900));
+      assert(geometry.bottom - geometry.top <= 165, "Consent should not cover too much of the page");
+      if (width >= 640) assert(geometry.left < 30, "RTL desktop notice should stay in the corner");
       assert(geometry.buttons.every(b => b.height >= 44));
       assert.equal(geometry.buttons[0].width, geometry.buttons[1].width);
       assert.match(await notice.innerText(), /Google Ads/);
-      assert.match(await notice.innerText(), /גם בלי לאפשר/);
+      assert.match(await notice.innerText(), /גם בלי להסכים/);
     }
     await page.getByRole('button',{name:'לא, תודה',exact:true}).focus();
     await page.keyboard.press('Enter');
@@ -77,7 +79,7 @@ async preview => {
     await page.evaluate(() => localStorage.removeItem('raben-ads-consent-v1'));
     await page.goto(base + '/en/');
     const englishNotice = page.getByRole('complementary', {name:'Your privacy choices'});
-    assert.match(await englishNotice.innerText(), /You can browse and send a request either way/);
+    assert.match(await englishNotice.innerText(), /You can send a request without them/);
     assert.equal(await englishNotice.getByRole('button', {name:'No, thanks', exact:true}).count(), 1);
     assert.equal(loads, previous);
     return 'Consent, withdrawal, mock receipt and navigation checks passed';

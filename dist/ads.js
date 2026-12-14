@@ -42,13 +42,13 @@
     const box = document.createElement("aside");
     const copy = en ? {
       title: "Your privacy choices",
-      detail: "If you allow it, we’ll use Google Ads cookies to understand which ads lead to quote requests.",
-      optional: "You can browse and send a request either way.",
+      detail: "Google Ads cookies help us see which ads led to quote requests.",
+      optional: "You can send a request without them.",
       allow: "Allow ad measurement", decline: "No, thanks", privacy: "Privacy policy"
     } : {
       title: "בחירת הפרטיות שלכם",
-      detail: "אם תבחרו לאפשר, נשתמש בעוגיות של Google Ads כדי להבין אילו מודעות הובילו לבקשות להצעת מחיר.",
-      optional: "אפשר להמשיך לגלוש ולשלוח פנייה גם בלי לאפשר.",
+      detail: "עוגיות Google Ads עוזרות לראבן למדוד פניות ממודעות.",
+      optional: "אפשר לפנות גם בלי להסכים.",
       allow: "לאפשר מדידה", decline: "לא, תודה", privacy: "מדיניות פרטיות"
     };
     box.className = "raben-ads-notice" + (settings ? " raben-ads-notice--settings" : "");
@@ -56,17 +56,17 @@
     box.setAttribute("aria-describedby", "raben-ads-notice-detail");
     const style = document.createElement("style");
     style.textContent = `
-      .raben-ads-notice{box-sizing:border-box;position:fixed;inset:auto max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));z-index:10000;margin-inline:auto;max-inline-size:31rem;max-block-size:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:clamp(14px,4vw,22px);border:1px solid #dce5f7;border-radius:22px;background:#f8fbff;color:#172441;box-shadow:0 18px 48px #14295630;font:400 .9375rem/1.5 system-ui,sans-serif;text-align:start}
+      .raben-ads-notice{box-sizing:border-box;position:fixed;inset-block-end:calc(10px + env(safe-area-inset-bottom));inset-inline:12px;z-index:10000;margin-inline:auto;max-inline-size:24rem;max-block-size:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:8px 10px;border:1px solid #dce5f7;border-radius:16px;background:#f8fbff;color:#172441;box-shadow:0 10px 30px #14295625;font:400 .875rem/1.4 system-ui,sans-serif;text-align:start}
+      @media(min-width:640px){.raben-ads-notice:not(.raben-ads-notice--settings){inset-inline-start:auto;inset-inline-end:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));inline-size:24rem;margin:0}}
       .raben-ads-notice--settings{position:relative;inset:auto;margin:12px 0;max-block-size:none;box-shadow:none}
-      .raben-ads-notice__title{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:#152744;font-size:1.125rem;font-weight:750;line-height:1.35}
-      .raben-ads-notice__icon{display:grid;flex:0 0 32px;height:32px;place-items:center;border-radius:11px;background:#e5eeff;color:#224b9c;font-size:1.125rem}
+      .raben-ads-notice__header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin-block-end:3px}
+      .raben-ads-notice__title{margin:0;color:#152744;font-size:1rem;font-weight:750;line-height:1.3}
       .raben-ads-notice__copy{margin:0;color:#344563;font-size:inherit}
-      .raben-ads-notice__copy span{display:block;margin-block-start:4px}
-      .raben-ads-notice__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:14px 8px}
-      .raben-ads-notice button{box-sizing:border-box;min-width:0;min-height:44px;padding:7px 8px;border:1px solid #bac9e6;border-radius:12px;background:#fff;color:#20417f;font:inherit;font-weight:680;cursor:pointer;line-height:1.3}
+      .raben-ads-notice__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block-start:5px}
+      .raben-ads-notice button{box-sizing:border-box;min-width:0;min-height:44px;padding:5px 8px;border:1px solid #bac9e6;border-radius:10px;background:#fff;color:#20417f;font:inherit;font-weight:680;cursor:pointer;line-height:1.3}
       .raben-ads-notice button:hover:not(:disabled){background:#e8f0ff;border-color:#527ed0}
       .raben-ads-notice button:disabled{background:#e5edfa;color:#334869;cursor:default}
-      .raben-ads-notice__link{display:inline-flex;align-items:center;min-height:34px;color:#294f98;text-decoration:underline;text-underline-offset:3px;font-size:.875rem}
+      .raben-ads-notice__link{display:inline-flex;align-items:center;min-height:32px;color:#294f98;text-decoration:underline;text-underline-offset:3px;font-size:.8125rem}
       .raben-ads-notice :is(button,a):focus-visible{outline:3px solid #2456ae;outline-offset:2px}
       @media(forced-colors:active){.raben-ads-notice,.raben-ads-notice button{border:1px solid CanvasText}.raben-ads-notice :is(button,a):focus-visible{outline-color:Highlight}}
     `;
@@ -74,20 +74,17 @@
     const heading = document.createElement(settings ? "h3" : "p");
     heading.id = "raben-ads-notice-title";
     heading.className = "raben-ads-notice__title";
-    const icon = document.createElement("span");
-    icon.setAttribute("aria-hidden", "true");
-    icon.className = "raben-ads-notice__icon";
-    icon.textContent = "◇";
-    heading.append(icon, copy.title);
+    heading.textContent = copy.title;
+    const header = document.createElement("div");
+    header.className = "raben-ads-notice__header";
+    header.append(heading);
     const detail = document.createElement("p");
     detail.id = "raben-ads-notice-detail";
     detail.className = "raben-ads-notice__copy";
-    const note = document.createElement("span");
-    note.textContent = copy.optional;
-    detail.append(copy.detail, note);
+    detail.textContent = copy.detail + " " + copy.optional;
     const actions = document.createElement("div");
     actions.className = "raben-ads-notice__actions";
-    box.append(heading, detail, actions);
+    box.append(header, detail, actions);
     for (const [value, label] of [["granted", copy.allow], ["denied", copy.decline]]) {
       const button = document.createElement("button");
       button.type = "button";
@@ -112,7 +109,7 @@
       link.href = "/privacy/#ads-settings";
       link.textContent = copy.privacy;
       link.className = "raben-ads-notice__link";
-      box.append(link);
+      header.append(link);
     }
     (settings || document.body).append(box);
   }
