@@ -20,10 +20,29 @@ async preview => {
     const events = () => page.evaluate(() => window.dataLayer.filter(e => e.event === 'raben_quote_confirmed'));
     await page.goto(base + '/?gclid=test-click#contact-room');
     assert.equal(loads, 0);
-    await page.getByRole('button',{name:'סירוב',exact:true}).click();
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({width, height: width < 400 ? 568 : 900});
+      const notice = page.getByRole('complementary', {name: 'בחירת הפרטיות שלכם'});
+      const geometry = await notice.evaluate(box => {
+        const rect = box.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
+          buttons: [...box.querySelectorAll('button')].map(b => ({
+            width: b.getBoundingClientRect().width, height: b.getBoundingClientRect().height
+          })) };
+      });
+      assert(geometry.left >= 0 && geometry.right <= width && geometry.top >= 0);
+      assert(geometry.bottom <= (width < 400 ? 568 : 900));
+      assert(geometry.buttons.every(b => b.height >= 44));
+      assert.equal(geometry.buttons[0].width, geometry.buttons[1].width);
+      assert.match(await notice.innerText(), /Google Ads/);
+      assert.match(await notice.innerText(), /גם בלי לאפשר/);
+    }
+    await page.getByRole('button',{name:'לא, תודה',exact:true}).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.raben-ads-notice').count(), 0);
     await page.goto(base + '/privacy/');
     assert.equal(loads, 0);
-    await page.getByRole('button',{name:'אישור',exact:true}).click();
+    await page.getByRole('button',{name:'לאפשר מדידה',exact:true}).click();
     await page.waitForFunction(() => window.mockContainerLoaded);
     assert.equal(loads, 1);
     await page.goto(base + '/?gclid=test-click#contact-room');
@@ -50,10 +69,16 @@ async preview => {
     await page.goto(base + '/thank-you/#unmatched');
     assert.deepEqual(await events(), []);
     await page.goto(base + '/privacy/');
-    await page.getByRole('button',{name:'סירוב',exact:true}).click();
+    await page.getByRole('button',{name:'לא, תודה',exact:true}).click();
     await page.waitForFunction(() => !window.mockContainerLoaded);
     const previous = loads;
     await page.goto(base + '/thank-you/');
+    assert.equal(loads, previous);
+    await page.evaluate(() => localStorage.removeItem('raben-ads-consent-v1'));
+    await page.goto(base + '/en/');
+    const englishNotice = page.getByRole('complementary', {name:'Your privacy choices'});
+    assert.match(await englishNotice.innerText(), /You can browse and send a request either way/);
+    assert.equal(await englishNotice.getByRole('button', {name:'No, thanks', exact:true}).count(), 1);
     assert.equal(loads, previous);
     return 'Consent, withdrawal, mock receipt and navigation checks passed';
   } finally { await context.close(); }
