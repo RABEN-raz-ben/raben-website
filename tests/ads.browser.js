@@ -32,14 +32,15 @@ async preview => {
       });
       assert(geometry.left >= 0 && geometry.right <= width && geometry.top >= 0);
       assert(geometry.bottom <= (width < 400 ? 568 : 900));
-      assert(geometry.bottom - geometry.top <= 105, "Consent should not cover too much of the page");
-      assert.equal(geometry.buttons.length, 1);
+      assert(geometry.bottom - geometry.top <= 124, "Consent should not cover too much of the page");
+      assert.equal(geometry.buttons.length, 2);
+      assert.equal(geometry.buttons[0].width, geometry.buttons[1].width);
       assert(geometry.buttons.every(b => b.height >= 44));
       assert(geometry.buttons[0].width >= 44);
-      assert.match(await notice.innerText(), /מדידה ב־Google Ads היא אופציונלית/);
+      assert.match(await notice.innerText(), /זה לא חובה/);
       assert.equal(await notice.getByRole("link",{name:"הגדרות פרטיות"}).getAttribute("href"), "/privacy/#ads-settings");
     }
-    await page.getByRole('button',{name:'סגירה בלי לאפשר מדידה',exact:true}).focus();
+    await page.getByRole('button',{name:'לא, תודה',exact:true}).focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('.raben-ads-notice').count(), 0);
     assert.equal(await page.evaluate(() => localStorage.getItem("raben-ads-consent-v1")), "denied");
@@ -81,8 +82,8 @@ async preview => {
     await page.evaluate(() => localStorage.removeItem('raben-ads-consent-v1'));
     await page.goto(base + '/en/');
     const englishNotice = page.getByRole('complementary', {name:'Your privacy choices'});
-    assert.match(await englishNotice.innerText(), /Google Ads measurement is optional/);
-    assert.equal(await englishNotice.getByRole('button', {name:'Close without allowing ad measurement', exact:true}).count(), 1);
+    assert.match(await englishNotice.innerText(), /It’s optional/);
+    assert.equal(await englishNotice.getByRole('button', {name:'No, thanks', exact:true}).count(), 1);
     assert.equal(loads, previous);
     return 'Consent, withdrawal, mock receipt and navigation checks passed';
   } finally { await context.close(); }

@@ -32,12 +32,13 @@ function launch({ settings = false, stored = null, lang = 'he' } = {}) {
     stored: () => stored, scripts: () => document.head.querySelectorAll('script').length,
     reloads: () => reloads };
 }
-test('first-visit strip links to settings and closing never loads measurement', () => {
+test('first-visit strip presents an explicit choice; declining never loads measurement', () => {
   for (const lang of ['he', 'en']) {
     const page = launch({ lang });
-    const [close] = page.buttons;
-    assert.equal(page.buttons.length, 1);
-    assert.equal(close.textContent, '×');
+    const [grant, close] = page.buttons;
+    assert.equal(page.buttons.length, 2);
+    assert.match(grant.textContent, /לאפשר מדידה|Allow ad measurement/);
+    assert.match(close.textContent, /לא, תודה|No, thanks/);
     assert.equal(page.document.body.querySelectorAll('a')[0].href, '/privacy/#ads-settings');
     page.window.rabenAds.confirmed('synthetic');
     close.onclick();
@@ -72,6 +73,17 @@ test('legacy grants without a dated receipt cannot start measurement', () => {
   for (const stored of ['granted', '{"choice":"granted","at":"invalid"}']) {
     const page = launch({ stored });
     assert.equal(page.scripts(), 0);
-    assert.equal(page.buttons.length, 1);
+    assert.equal(page.buttons.length, 2);
   }
+});
+
+test('grant from ribbon records the choices actually displayed, then loads the tag once', () => {
+  const page = launch();
+  assert.equal(page.scripts(), 0);
+  page.buttons[0].onclick();
+  const receipt = JSON.parse(page.stored());
+  assert.match(receipt.presented[0], /Google Ads/);
+  assert.equal(receipt.presented[1], 'הגדרות פרטיות');
+  assert.deepEqual(receipt.presented.slice(2), ['לאפשר מדידה', 'לא, תודה']);
+  assert.equal(page.scripts(), 1);
 });
