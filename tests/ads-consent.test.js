@@ -53,11 +53,25 @@ test('settings retain explicit grant and withdrawal', () => {
   const [grant, deny] = page.buttons;
   assert.equal(page.scripts(), 0);
   grant.onclick();
-  assert.equal(page.stored(), 'granted');
+  const receipt = JSON.parse(page.stored());
+  assert.equal(receipt.choice, 'granted');
+  assert.equal(receipt.language, 'he');
+  assert.equal(receipt.version, 'ads-measurement-2026-12-14');
+  assert.ok(Number.isFinite(Date.parse(receipt.at)));
+  assert.equal(receipt.presented.length, 4);
+  assert.equal(launch({ stored: page.stored() }).scripts(), 1);
   assert.equal(page.scripts(), 1);
   page.window.rabenAds.confirmed('synthetic');
   deny.onclick();
   assert.equal(page.stored(), 'denied');
   assert.equal(page.reloads(), 1);
   assert.equal(page.window.dataLayer.filter(row => row.event === 'raben_quote_confirmed').length, 1);
+});
+
+test('legacy grants without a dated receipt cannot start measurement', () => {
+  for (const stored of ['granted', '{"choice":"granted","at":"invalid"}']) {
+    const page = launch({ stored });
+    assert.equal(page.scripts(), 0);
+    assert.equal(page.buttons.length, 1);
+  }
 });
