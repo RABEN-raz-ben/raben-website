@@ -56,7 +56,7 @@
     activeProfile: "studio",
     profiles: {
       studio: {
-        name: "RABEN Wash",
+        name: "Demo Wash",
         description: "בחרו טיפול וראו איך הוא עובד.",
         selectionLabel: "בחירה לפי הבעיה",
         logo: "",
