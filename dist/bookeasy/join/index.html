@@ -18,24 +18,35 @@
 <link rel="preload" href="/assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/typography.css">
   <link rel="stylesheet" href="/contact.css">
-  <link rel="stylesheet" href="/bookeasy/ocean.css?v=3"><link rel="stylesheet" href="/motion.css?v=1"><script defer src="/contact.js?v=bookeasy-3"></script><script defer src="/bookeasy/join/preview.js?v=2"></script><script defer src="/ads.js"></script></head>
-<body><div class="hero-stage"><header class="top shell"><a class="brand" href="/bookeasy/" aria-label="חזרה לבוק איזי" lang="en" dir="ltr">BookEasy</a><a class="back" href="/bookeasy/">חזרה לבוק איזי</a></header>
+  <link rel="stylesheet" href="/bookeasy/ocean.css?v=5"><link rel="stylesheet" href="/motion.css?v=1"><script defer src="/bookeasy/contact.js?v=1"></script><script defer src="/bookeasy/join/preview.js?v=4"></script><script defer src="/ads.js"></script></head>
+<body><div class="hero-stage"><header class="top shell"><a class="brand" href="/bookeasy/#plans" aria-label="חזרה לבוק איזי" lang="en" dir="ltr">BookEasy</a><a class="back" href="/bookeasy/#plans">חזרה לבוק איזי</a></header>
 <main class="shell">
-<section class="join-head" aria-labelledby="join-title"><p class="kicker">בוק איזי לעסק שלכם</p><h1 id="join-title">רוצים דף תורים <span class="highlight">משלכם?</span></h1><p class="lede">כתבו את שם העסק וראו דוגמה מיד. אם זה הכיוון, מלאו פרטי קשר ושלחו בקשה. נחזור אליכם במייל או בטלפון כדי להבין אילו שירותים ושעות צריך להגדיר.</p><p class="offer"><strong>29 ₪ לחודש</strong><span class="price-badge">הטבה למצטרפים עכשיו</span></p><p class="lock-copy">המחיר נשמר לשנתיים ממועד תחילת המנוי בתשלום. שליחת הטופס אינה מתחילה מנוי. לפני אישור מנוי תקבלו בכתב מה כלול, את המחיר הכולל ואת תנאי הביטול.</p></section>
+<section class="join-head" aria-labelledby="join-title"><p class="kicker"><bdi id="plan-name" lang="en">BookEasy Basic</bdi></p><h1 id="join-title">רוצים דף תורים <span class="highlight">משלכם?</span></h1><p class="lede">כתבו את שם העסק וראו דוגמה מיד. אם זה הכיוון, מלאו פרטי קשר ושלחו בקשה. נחזור אליכם במייל או בטלפון כדי להבין אילו שירותים ושעות צריך להגדיר.</p><div id="basic-terms"><p class="offer"><strong>29 ₪ לחודש</strong><span class="price-badge">הטבה למצטרפים עכשיו</span></p><p class="lock-copy">המחיר נשמר לשנתיים ממועד תחילת המנוי בתשלום. שליחת הטופס אינה מתחילה מנוי. לפני אישור מנוי תקבלו בכתב מה כלול, את המחיר הכולל ואת תנאי הביטול.</p></div>
+<div id="premium-terms" hidden>
+  <p class="offer"><strong>הצעת מחיר אישית</strong></p>
+  <p class="lock-copy">ההצעה תכלול הקמת אתר מותאם ומנוי חודשי למערכת. שליחת הטופס אינה מתחילה מנוי ואין חיוב באתר. לפני אישור תקבלו בכתב את היקף הפיתוח, המחיר הכולל ותנאי הביטול.</p>
+</div></section>
 <form class="glass join-form join-grid" id="studio-contact" action="https://formspree.io/f/mvkalrnq" method="post" aria-labelledby="form-title" aria-describedby="bookeasy-privacy-note">
   <div class="join-business">
     <h2 id="form-title">העסק שלכם</h2>
+    <div class="join-group"><label for="plan">המסלול המבוקש</label>
+      <select id="plan" name="plan" required aria-describedby="plan-hint">
+        <option value="basic">Basic · דף תורים</option>
+        <option value="premium">Premium · אתר עם תורים</option>
+      </select>
+    </div>
+    <p id="plan-hint" role="status" class="quiet"></p>
     <p class="quiet">התצוגה נוצרת בדפדפן. הפרטים יישלחו רק כשתבחרו לשלוח בקשה.</p>
     <div class="input-grid">
       <div class="join-group">
         <label for="business-name">שם העסק (חובה)</label>
-        <input id="business-name" name="business_name" placeholder="למשל, המספרה של דניאל" autocomplete="organization" maxlength="100" required>
+        <input id="business-name" name="business_name" placeholder="למשל, המספרה של דניאל" autocomplete="organization" enterkeyhint="next" maxlength="100" required>
       </div>
       <div class="join-group">
         <label for="business-type">סוג העסק (לא חובה)</label>
         <select id="business-type" name="business_type">
           <option value="barber">מספרה</option><option value="beauty">טיפוח ויופי</option>
-          <option value="clinic">קליניקה</option><option value="other" selected>עסק אחר</option>
+          <option value="clinic">קליניקה</option><option value="wash">שטיפת רכב</option><option value="other" selected>עסק אחר</option>
         </select>
       </div>
     </div>
@@ -52,23 +63,23 @@
     <div class="input-grid">
       <div class="join-group">
         <label for="contact-name">השם שלכם (חובה)</label>
-        <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+        <input id="contact-name" name="name" autocomplete="name" enterkeyhint="next" maxlength="100" required>
       </div>
       <div class="join-group">
         <label for="contact-email">מייל לחזרה (חובה)</label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required>
+        <input id="contact-email" name="email" type="email" autocomplete="email" enterkeyhint="next" autocapitalize="none" maxlength="254" dir="ltr" required>
       </div>
       <div class="join-group wide">
         <label for="contact-phone">מספר טלפון לחזרה (לא חובה)</label>
-        <input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" dir="ltr">
+        <input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="32" dir="ltr">
       </div>
       <div class="join-group wide">
         <label for="business-details">מה חשוב שנסדר? (לא חובה)</label>
         <textarea id="business-details" name="business_details" rows="2" maxlength="800" placeholder="למשל, שני סוגי תספורת ושעות שונות בסופי שבוע"></textarea>
       </div>
     </div>
-<input name="message" type="hidden" value="בקשת הצטרפות לבוק איזי לעסק.">
-<input name="_subject" type="hidden" value="בקשת הצטרפות לבוק איזי">
+<input name="message" type="hidden" value="פנייה על BookEasy לעסק.">
+<input name="_subject" type="hidden" value="פנייה על BookEasy">
 <label class="field-trap" aria-hidden="true">אין למלא שדה זה<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
 <div class="form-action-row">
   <button class="button" type="submit">שלחו בקשת הצטרפות</button>
@@ -78,4 +89,4 @@
 <a id="contact-alternative" href="https://www.instagram.com/raben10studio/" target="_blank" rel="noopener noreferrer" hidden>כתבו ל־RABEN באינסטגרם</a>
   </div>
 </form>
-</main><footer class="shell footer"><a href="/assets/projects/bookeasy/demo/index.html">לדמו המספרה</a> · <a href="/privacy/">פרטיות</a> · <a href="/accessibility/">נגישות</a></footer></div></body></html>
+</main><footer class="shell footer"><a id="plan-demo" href="/bookeasy/demo/?plan=basic">לדמו המספרה</a> · <a href="/privacy/">פרטיות</a> · <a href="/accessibility/">נגישות</a></footer></div></body></html>
