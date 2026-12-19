@@ -34,8 +34,10 @@ async preview => {
       assert.deepEqual(await shots.evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['/bookeasy/','/bookeasy/#plans']);
       const a = await shots.first().boundingBox();
       const b = await shots.last().boundingBox();
-      if (width < 681) assert(b.y >= a.y+a.height,'The two raw screenshots must stack on phones');
-      else assert(Math.abs(b.y-a.y)<1 && b.x<a.x,'The two raw screenshots must sit side by side on desktop');
+      assert(Math.abs(b.y-a.y)<1 && b.x<a.x && Math.abs(a.width-b.width)<1,
+        'The two raw screenshots must be equal-width and side by side on every viewport');
+      assert.match(await book.locator('.bookeasy-site-heading strong').innerText(),/מקליק לתור/);
+      assert.equal(await book.locator('.bookeasy-site-heading svg').count(),1);
       for (const img of await book.locator('.bookeasy-actual-shots img').all()) {
         await img.scrollIntoViewIfNeeded();
         assert(await img.evaluate(i=>i.decode().then(()=>i.naturalWidth>=780)));

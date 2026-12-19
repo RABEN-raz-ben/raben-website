@@ -99,19 +99,20 @@
   margin:0;
   padding:clamp(8px,1.4vw,15px);
   border-block-end:1px solid var(--border-subtle);
+  background:radial-gradient(ellipse at 75% 35%, #dbeaff,transparent 85%),#eff5ff;
 }
+.bookeasy-site-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.bookeasy-site-heading strong { color:var(--brand-navy); font-size:clamp(1.54rem,3vw,2.45rem); font-weight:800; line-height:1.04; }
+.bookeasy-site-heading svg { display:block; width:clamp(76px,15vw,124px); flex:none; }
 .bookeasy-actual-shots {
   display:grid;
-  grid-template-columns:minmax(0,32fr) minmax(0,68fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:start;
   gap:clamp(7px,1vw,12px);
 }
 .bookeasy-actual-shots a { display:block; min-width:0; border-radius:8px; }
 .bookeasy-actual-shots img { display:block; width:100%; height:auto; border-radius:inherit; }
 .bookeasy-site-preview figcaption { color:var(--text-secondary); font-size:.88rem; line-height:1.35; }
-@media (max-width:680px) {
-  .bookeasy-actual-shots { grid-template-columns:minmax(0,1fr); }
-}
 .portfolio-card--bookeasy .portfolio-card-copy {
   justify-content:center;
   gap:clamp(8px,1.25vw,15px);
