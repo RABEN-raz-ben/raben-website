@@ -14,9 +14,9 @@ async preview => {
     const brandDomain = 'https://www.raben.co.il/';
     const projects = await page.locator('a[data-gallery-source]').evaluateAll(links => links.map(link => link.dataset.project));
     assert(projects.length === 6, 'The homepage must link to all six projects');
-    assert(await page.locator('a[data-gallery-source][href^="https://"]').evaluateAll(links => links.length === 2 && links.every(link => (
+    assert(await page.locator('a[data-gallery-source][href^="https://"]').evaluateAll(links => links.length === 1 && links.every(link => (
       link.target === '_blank' && link.relList.contains('noopener') && link.relList.contains('noreferrer')
-    ))), 'The two external portfolio destinations must open safely');
+    ))), 'The featured external storefront must open safely');
     const metadata = await page.evaluate(async domain => {
       const canonical = document.querySelector('link[rel="canonical"]')?.href;
       const field = property => document.querySelector('meta[property="' + property + '"]')?.content;
@@ -82,7 +82,7 @@ async preview => {
       await current('#faq');
     }
     for (const [path, target] of [
-      ['/#home', '#home'], ['/#lobby', '#home'], ['/#showroom', '#showroom'],
+      ['/#home', '#home'], ['/#lobby', '#home'], ['/#showroom', '#projects-room'],
       ['/#projects-room', '#projects-room'], ['/#control-room', '#projects-room'], ['/#contact-room', '#contact-room']
     ]) {
       await page.goto(new URL(path, base).href);
@@ -97,8 +97,7 @@ async preview => {
     await page.goto(new URL('?product=bookeasy#contact-room', base).href);
     assert((await page.locator('#contact-message').inputValue()).includes('בוק איזי'), 'Legacy BookEasy inquiry lost its prefill');
     assert((await page.locator('#contact-room').innerText()).includes('בוק איזי'), 'Legacy BookEasy inquiry is not identified');
-    await page.locator('.projects-more summary').click();
-    await page.locator('.project-list a[data-project="bookeasy"]').click();
+    await page.locator('.portfolio-grid a[data-project="bookeasy"]').click();
     assert(new URL(page.url()).pathname === '/bookeasy/', 'BookEasy did not open its product page');
     await page.locator('main a[href="/bookeasy/join/"]').first().click();
     assert(await page.locator('#business-name').isVisible(), 'BookEasy join link did not open its business preview');

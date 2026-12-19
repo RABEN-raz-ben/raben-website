@@ -95,14 +95,6 @@ async preview => {
       if (!/בניית אתרים\s+לעסקים/.test(heroText)) throw new Error('The service name must be live text');
       await check('.hero-screen img');
       await check('.portfolio-preview img');
-      await page.locator('#showroom summary').click();
-      await page.locator('#showroom [data-open-demo="web"]').click();
-      await check('#ceramic-photo');
-      const cup = await page.locator('#ceramic-photo').evaluate(img => img.currentSrc);
-      await page.locator('[data-ceramic="vase"]').click();
-      await check('#ceramic-photo');
-      if (await page.locator('#ceramic-photo').evaluate(img => img.currentSrc) === cup) throw new Error('Vase still shows the cup');
-      await page.locator('#display-close').click();
       const cases = await page.locator('a[data-gallery-source]').evaluateAll(links => links.map(link => link.dataset.project));
       if (!cases.length) throw new Error('No portfolio cases found');
       await page.locator('.projects-more summary').click();

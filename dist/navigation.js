@@ -5,8 +5,7 @@
   const highlightTargets = new Set(["#home", ...links.map(link => link.hash)]);
   const sections = [...document.querySelectorAll("main section[id]")]
     .filter(section => highlightTargets.has("#" + section.id));
-  const showroom = document.getElementById("showroom");
-  const legacyHashes = {"#control-room": "projects-room", "#lobby": "home"};
+  const legacyHashes = {"#control-room": "projects-room", "#showroom": "projects-room", "#lobby": "home"};
   let frame;
 
   function updateNavigation() {
@@ -48,7 +47,6 @@
 
   function followHash() {
     closeDialogs();
-    if (location.hash === "#showroom") showroom.open = true;
     const legacyId = Object.hasOwn(legacyHashes, location.hash) && legacyHashes[location.hash];
     if (legacyId) {
       history.replaceState(history.state, "", "#" + legacyId);
