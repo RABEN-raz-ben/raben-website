@@ -16,7 +16,7 @@ async preview => {
         window.homeMotionCalls = [];
         const original = Element.prototype.animate;
         Element.prototype.animate = function (...args) {
-          if (this.matches('#projects-room .portfolio-preview img')) window.homeMotionCalls.push(this.currentSrc || this.src);
+          if (this.matches('#projects-room :is(.portfolio-preview img,[data-portfolio-motion])')) window.homeMotionCalls.push(this.currentSrc || this.id || 'copy');
           return original.apply(this,args);
         };
       });
@@ -28,18 +28,21 @@ async preview => {
       assert.deepEqual(await cards.locator('h3').allTextContents(),['עץ ומלואו','BookEasy']);
       const book = cards.nth(1);
       assert.match(await book.innerText(),/קל יותר להפוך התעניינות לתור/);
-      for (const card of await cards.all()) {
-        await card.locator('figure').scrollIntoViewIfNeeded();
-        for (const img of await card.locator('figure img').all()) assert(await img.evaluate(i=>i.decode().then(()=>i.naturalWidth>0)));
-      }
+      assert.equal(await book.locator('figure, img').count(),0);
+      assert.match(await page.locator('#website-services').innerText(),/להביא יותר לקוחות/);
+      const plant = cards.first();
+      await plant.locator('figure').scrollIntoViewIfNeeded();
+      for (const img of await plant.locator('figure img').all()) assert(await img.evaluate(i=>i.decode().then(()=>i.naturalWidth>0)));
+      await book.locator('[data-portfolio-motion]').scrollIntoViewIfNeeded();
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       if (javaScriptEnabled) {
         const hasMotion = width < 681 && reducedMotion === 'no-preference';
-        if (hasMotion) await page.waitForFunction(()=>window.homeMotionCalls.length===4);
-        assert.equal(await page.evaluate(()=>window.homeMotionCalls.length),hasMotion ? 4 : 0);
+        if (hasMotion) await page.waitForFunction(()=>window.homeMotionCalls.length===3);
+        assert.equal(await page.evaluate(()=>window.homeMotionCalls.length),hasMotion ? 3 : 0);
         if (hasMotion) {
-          for (const card of (await cards.all()).reverse()) await card.locator('figure').scrollIntoViewIfNeeded();
-          assert.equal(await page.evaluate(()=>window.homeMotionCalls.length),4,'Each image should animate only once');
+          await plant.locator('figure').scrollIntoViewIfNeeded();
+          await book.locator('[data-portfolio-motion]').scrollIntoViewIfNeeded();
+          assert.equal(await page.evaluate(()=>window.homeMotionCalls.length),3,'Each element should animate only once');
           await page.emulateMedia({reducedMotion:'reduce'});
           assert.equal(await page.locator('.hero-screen').evaluate(e=>getComputedStyle(e).animationName),'none');
         }
