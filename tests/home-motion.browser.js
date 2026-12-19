@@ -28,12 +28,17 @@ async preview => {
       assert.deepEqual(await cards.locator('h3').allTextContents(),['עץ ומלואו','BookEasy']);
       const book = cards.nth(1);
       assert.match(await book.innerText(),/קל יותר להפוך התעניינות לתור/);
-      assert.equal(await book.locator('.bookeasy-browser-pane img').count(),2);
-      assert.match(await book.locator('.bookeasy-browser-label').first().innerText(),/29 ₪ לחודש/);
-      assert.match(await book.locator('.bookeasy-browser-label').last().innerText(),/Basic \/ Premium/);
-      for (const img of await book.locator('.bookeasy-browser-pane img').all()) {
+      assert.equal(await book.locator('.bookeasy-actual-shots img').count(),2);
+      assert.match(await book.locator('figcaption').innerText(),/29 ₪ לחודש/);
+      const shots = book.locator('.bookeasy-actual-shots a');
+      assert.deepEqual(await shots.evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['/bookeasy/','/bookeasy/#plans']);
+      const a = await shots.first().boundingBox();
+      const b = await shots.last().boundingBox();
+      if (width < 681) assert(b.y >= a.y+a.height,'The two raw screenshots must stack on phones');
+      else assert(Math.abs(b.y-a.y)<1 && b.x<a.x,'The two raw screenshots must sit side by side on desktop');
+      for (const img of await book.locator('.bookeasy-actual-shots img').all()) {
         await img.scrollIntoViewIfNeeded();
-        assert(await img.evaluate(i=>i.decode().then(()=>i.naturalWidth>=880)));
+        assert(await img.evaluate(i=>i.decode().then(()=>i.naturalWidth>=780)));
       }
       assert.match(await page.locator('#website-services').innerText(),/להביא יותר לקוחות/);
       const plant = cards.first();

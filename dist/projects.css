@@ -92,35 +92,26 @@
   border-block-start:3px solid var(--brand-blue);
   background:linear-gradient(160deg,var(--surface),var(--page-bg));
 }
+/* Actual product-page screenshots, with no decorative browser frame. */
 .bookeasy-site-preview {
   display:grid;
-  align-content:center;
-  gap:clamp(6px,1.3vw,13px);
+  gap:clamp(7px,1.3vw,14px);
   margin:0;
-  padding:clamp(9px,1.9vw,20px);
+  padding:clamp(8px,1.4vw,15px);
   border-block-end:1px solid var(--border-subtle);
-  background:radial-gradient(ellipse at 75% 35%, #dbeaff,transparent 85%),#eff5ff;
 }
-.bookeasy-site-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-.bookeasy-site-heading strong { color:var(--brand-navy); font-size:clamp(1.54rem,3vw,2.45rem); font-weight:800; line-height:1.04; }
-.bookeasy-site-heading svg { display:block; width:clamp(76px,15vw,124px); flex:none; }
-.bookeasy-browser {
-  min-width:0;
-  border:1px solid #7899c8;
-  border-radius:13px;
-  overflow:hidden;
-  background:#0d2541;
+.bookeasy-actual-shots {
+  display:grid;
+  grid-template-columns:minmax(0,32fr) minmax(0,68fr);
+  align-items:start;
+  gap:clamp(7px,1vw,12px);
 }
-.bookeasy-browser-bar { text-align:center; padding:5px 3px; background:#ebf3ff; color:#224571; font-weight:730; font-size:.8rem; }
-.bookeasy-browser-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.bookeasy-browser-pane { min-width:0; display:grid; grid-template-rows:auto 1fr auto; }
-.bookeasy-browser-pane + .bookeasy-browser-pane { border-inline-start:1px solid #58779d; }
-.bookeasy-browser-tab { padding:5px 4px; text-align:center; background:#163559; color:#eaf2ff; font-weight:700; font-size:.77rem; }
-.bookeasy-browser-pane img { display:block; width:100%; height:auto; align-self:start; }
-.bookeasy-browser-label { display:grid; gap:1px; align-content:center; padding:5px 4px 6px; color:#fff; border-block-start:1px solid #58779d; text-align:center; line-height:1.14; }
-.bookeasy-browser-label b { font-weight:800; font-size:clamp(.9rem,1.6vw,1.12rem); overflow-wrap:anywhere; }
-.bookeasy-browser-label small { color:#c8e3f5; font-size:.73rem; }
-.bookeasy-site-preview figcaption { color:var(--text-secondary); font-size:.78rem; line-height:1.24; }
+.bookeasy-actual-shots a { display:block; min-width:0; border-radius:8px; }
+.bookeasy-actual-shots img { display:block; width:100%; height:auto; border-radius:inherit; }
+.bookeasy-site-preview figcaption { color:var(--text-secondary); font-size:.88rem; line-height:1.35; }
+@media (max-width:680px) {
+  .bookeasy-actual-shots { grid-template-columns:minmax(0,1fr); }
+}
 .portfolio-card--bookeasy .portfolio-card-copy {
   justify-content:center;
   gap:clamp(8px,1.25vw,15px);
