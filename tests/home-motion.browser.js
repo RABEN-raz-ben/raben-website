@@ -29,7 +29,7 @@ async preview => {
       const book = cards.nth(1);
       assert.match(await book.innerText(),/קל יותר להפוך התעניינות לתור/);
       assert.equal(await book.locator('.bookeasy-actual-shots img').count(),2);
-      assert.match(await book.locator('figcaption').innerText(),/29 ₪ לחודש/);
+      assert.equal(await book.locator('figcaption').count(),0,'Do not repeat the pricing caption below the images');
       const shots = book.locator('.bookeasy-actual-shots a');
       assert.deepEqual(await shots.evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['/bookeasy/','/bookeasy/#plans']);
       const a = await shots.first().boundingBox();
