@@ -28,7 +28,13 @@ async preview => {
       assert.deepEqual(await cards.locator('h3').allTextContents(),['עץ ומלואו','BookEasy']);
       const book = cards.nth(1);
       assert.match(await book.innerText(),/קל יותר להפוך התעניינות לתור/);
-      assert.equal(await book.locator('figure, img').count(),0);
+      assert.equal(await book.locator('.bookeasy-browser-pane img').count(),2);
+      assert.match(await book.locator('.bookeasy-browser-label').first().innerText(),/29 ₪ לחודש/);
+      assert.match(await book.locator('.bookeasy-browser-label').last().innerText(),/Basic \/ Premium/);
+      for (const img of await book.locator('.bookeasy-browser-pane img').all()) {
+        await img.scrollIntoViewIfNeeded();
+        assert(await img.evaluate(i=>i.decode().then(()=>i.naturalWidth>=880)));
+      }
       assert.match(await page.locator('#website-services').innerText(),/להביא יותר לקוחות/);
       const plant = cards.first();
       await plant.locator('figure').scrollIntoViewIfNeeded();
