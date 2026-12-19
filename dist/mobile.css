@@ -33,3 +33,29 @@
   .hero-screen { width: 128px; }
   .hero-work { padding: 14px; }
 }
+
+/* Mobile home: short, compositor-friendly movement without hiding text or links. */
+@keyframes home-phone-enter {
+  from { translate: 0 12px; scale: .965; opacity: .86; }
+  to { translate: 0 0; scale: 1; opacity: 1; }
+}
+@keyframes home-actions-enter {
+  from { translate: 0 9px; }
+  to { translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home .hero-work { animation: none; }
+  #home .hero-screen { animation: home-phone-enter 560ms cubic-bezier(.19,.76,.26,1) 65ms backwards; }
+  #home .entrance-actions { animation: home-actions-enter 410ms cubic-bezier(.19,.76,.26,1) 55ms backwards; }
+  #projects-room > .section-heading, #projects-room .portfolio-preview { animation: none; }
+
+  #office-journey :is(.entrance-actions a, .portfolio-actions .outline-link, .portfolio-all, .projects-more summary) {
+    transition: scale 150ms cubic-bezier(.2,.7,.25,1), background-color 150ms ease-out;
+  }
+  #office-journey :is(.entrance-actions a, .portfolio-actions .outline-link, .portfolio-all, .projects-more summary):active {
+    scale: .975;
+  }
+  #projects-room .projects-more[open] .project-list {
+    animation: home-actions-enter 235ms cubic-bezier(.19,.76,.26,1);
+  }
+}
