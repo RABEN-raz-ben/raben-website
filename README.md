@@ -1,6 +1,6 @@
 # RABEN · בניית אתרים לעסקים
 
-אתר הסטודיו של רז ובן. דף הבית מציג את שירות בניית האתרים, דוגמאות אמיתיות של הממשקים והתהליך מהפנייה להצעת מחיר. הדוגמאות המובילות הן עץ ומלואו, חנות פעילה, ו־BookEasy, מערכת לקביעת תורים לעסקים עם דמו של מספרה. ״חומר״ הוא עסק דמיוני המשמש להדגמת קטלוג קרמיקה, עמדת אריזה ומחשבון תמחור. הדגמות היכולות נפתחות לפי בחירה באזור הדוגמאות. תיק העבודות כולל גם את שועון, MyShift, GearGuard ו־SayBack.
+אתר הסטודיו של רז ובן. דף הבית מציג את שירות בניית האתרים, דוגמאות אמיתיות של הממשקים והתהליך מהפנייה להצעת מחיר. הדוגמאות המובילות הן עץ ומלואו, חנות פעילה, ו־BookEasy, מערכת לקביעת תורים לעסקים עם דמו של מספרה. תיק העבודות כולל גם את שועון, MyShift, GearGuard ו־SayBack.
 
 ![פתיח דף הבית במחשב](docs/screenshots/desktop.png)
 
@@ -29,7 +29,6 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | כרטיס שיתוף של דף הבית | [מקור הכרטיס](docs/share-card.html), [תמונת השיתוף](dist/assets/raben-website-share-v2.jpg), תגי Open Graph ב־`dist/index.html` |
 | הגופן העברי Assistant והרישיון | `dist/typography.css`, `dist/assets/fonts/` |
 | חלונות תצוגה והדגמה ולוח פרויקטים | `dist/projects.js` להתנהגות, `dist/projects.css` לעיצוב לפי צבעי המותג, `dist/assets/projects/catalog.json` לתוכן |
-| שלוש הדגמות ״חומר״ | `dist/showroom.js`, `dist/showroom.css`, `dist/assets/ceramics/` |
 | בקשות הצעת מחיר והצטרפות ל־BookEasy | `dist/contact.js`, `dist/contact.css`, `dist/bookeasy/join/` |
 | עמוד המוצר של BookEasy | `dist/bookeasy/index.html`, `dist/bookeasy/ocean.css` |
 | פרטיות ונגישות | `dist/privacy/`, `dist/accessibility/` |

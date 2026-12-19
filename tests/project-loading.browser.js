@@ -64,18 +64,6 @@ async preview => {
     assert(await galleryOpen.evaluate(button => button === document.activeElement), 'Escape did not restore gallery trigger focus');
 
     await page.setViewportSize({width:320,height:660});
-    await page.locator('#showroom summary').click();
-    const ceramic = page.locator('#showroom [data-open-demo="web"]');
-    await ceramic.click();
-    assert(await page.locator('#panel-web').isVisible(), 'Ceramics example did not open');
-    await page.keyboard.press('Escape');
-    assert(await ceramic.evaluate(button => button === document.activeElement), 'Escape did not restore ceramics trigger focus');
-    await ceramic.click();
-    await page.locator('#showroom-inquiry').click();
-    assert(new URL(page.url()).hash === '#contact-room' && !await page.locator('dialog[open]').count(),
-      'Ceramics inquiry did not close the example and reach contact');
-    assert((await page.locator('#inquiry-topic').inputValue()).includes('קטלוג'), 'Ceramics inquiry lost its topic');
-
     await galleryOpen.click();
     await boardPlant.click();
     await page.locator('#project-case').waitFor();

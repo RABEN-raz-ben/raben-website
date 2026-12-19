@@ -55,8 +55,8 @@ async preview => {
       assert(layout.separatedHeader, 'Header logo and quote action overlap at ' + width);
       assert(await page.locator('main > section').last().getAttribute('id') === 'contact-room',
         'The quote form must be the final section of the homepage');
-      assert(await page.locator('#projects-room details#showroom:not([open])').count() === 1,
-        'Optional demos must start collapsed within the portfolio');
+      assert(await page.locator('#projects-room details.projects-more:not([open])').count() === 1,
+        'Additional projects must start collapsed within the portfolio');
       if (width >= 681 && width <= 740) {
         assert(layout.captionWidth >= 100, 'Hero caption is cramped at ' + width);
       }
@@ -163,34 +163,13 @@ async preview => {
     assert(await shuon.evaluate(e => e === document.activeElement), 'Closing Shuon must restore focus to the row');
 
     await page.goto(new URL('#showroom', base).href);
-    const showroom = page.locator('details#showroom');
-    assert(await showroom.evaluate(element => element.open), 'The old showroom link must reveal the demos');
-    for (const demo of ['web', 'app', 'tool']) {
-      const button = showroom.locator('[data-open-demo="' + demo + '"]');
-      await button.click();
-      assert(await page.locator('#panel-' + demo).isVisible(), 'Wrong demo opened for ' + demo);
-      await page.keyboard.press('Escape');
-      assert(await button.evaluate(element => element === document.activeElement), 'Demo focus was not restored');
-    }
-
+    await page.waitForURL(new URL('#projects-room', base).href);
+    assert(await page.locator('#showroom, #display-dialog, [data-open-demo], script[src*="showroom.js"], link[href*="showroom.css"]').count() === 0,
+      'Retired capability demos must not be shown or loaded');
+    assert(await page.locator('#projects-room').evaluate(e => e === document.activeElement),
+      'A legacy demo link must focus the real portfolio');
     await page.goto(new URL('#contact-room', base).href);
     await page.locator('#contact-message').fill('טיוטה קיימת');
-    // Manual scroll leaves #contact-room in the address bar. A CTA to the same hash must also work.
-    const demo = page.locator('#showroom [data-open-demo=web]');
-    await demo.click();
-    await page.keyboard.press('Escape');
-    await page.locator('#display-dialog').waitFor({state:'hidden'});
-    assert(await demo.evaluate(e => e === document.activeElement), 'Ceramics dialog did not return focus');
-    await demo.click();
-    await page.locator('#tab-web').press('ArrowLeft');
-    assert(await page.locator('#tab-app').getAttribute('aria-selected') === 'true', 'RTL tab navigation failed');
-    await page.locator('#tab-tool').click();
-    await page.locator('[data-batch-units="24"]').click();
-    assert(await page.locator('#batch-units').inputValue() === '24', 'Calculator preset failed');
-    await page.locator('#showroom-inquiry').click();
-    await page.locator('#display-dialog').waitFor({state:'hidden'});
-    assert(await page.locator('#inquiry-topic').inputValue(), 'Missing editable demo topic');
-    assert(await page.locator('#contact-message').inputValue() === 'טיוטה קיימת', 'Inquiry overwrote message');
 
     await page.locator('#home a[href="#projects-room"]').click();
     await page.locator('.projects-more summary').click();
@@ -225,7 +204,7 @@ async preview => {
       'Project inquiry did not return to the quote form');
     assert(await analytics.count() === 1, 'Interaction unexpectedly added a second Cloudflare beacon');
     assert(errors.length === 0, errors.join('\n'));
-    return 'Campaign quote CTAs, keyboard and focus, twelve viewports, 200% text, one analytics tag, ceramics and six projects with nested dialog checks passed.';
+    return 'Campaign quote CTAs, keyboard and focus, twelve viewports, 200% text, one analytics tag, six portfolio projects with nested dialog checks passed.';
   } finally {
     await context.close();
   }

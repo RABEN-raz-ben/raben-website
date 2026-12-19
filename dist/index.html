@@ -134,17 +134,14 @@
   <link rel="stylesheet" href="/typography.css">
   <link rel="stylesheet" href="/contact.css">
   <link rel="stylesheet" href="style.css?v=studio-fonts-4">
-  <link rel="stylesheet" href="showroom.css?v=quote-4">
   <link rel="stylesheet" href="projects.css?v=bookeasy-home-1">
   <link rel="stylesheet" href="studio.css?v=portfolio-button-1">
   <link rel="stylesheet" href="mobile.css?v=home-motion-1" media="(max-width:680px)">
   <link rel="stylesheet" href="sayback.css"><link rel="stylesheet" href="/motion.css?v=1">
-  <script defer src="showroom.js?v=studio-3"></script>
   <script defer src="projects.js?v=quote-1"></script>
-  <script defer src="navigation.js?v=quote-2"></script>
+  <script defer src="navigation.js?v=portfolio-redirect-1"></script>
   <script defer src="/home-motion.js?v=1"></script>
   <script defer src="contact.js?v=thanks-1"></script>
-  <noscript><style>.capability-demo-list,[data-open-demo]{display:none!important}</style></noscript>
 <script defer src="/ads.js"></script></head>
 <body>
   <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -257,27 +254,6 @@
             <button class="project-gallery-open" id="project-gallery-open" type="button" aria-haspopup="dialog" aria-controls="project-gallery" hidden>ללוח הפרויקטים בתמונות</button>
           </div>
         </details>
-        <details class="capability-demos" id="showroom">
-          <summary>הדגמות של יכולות שאפשר לשלב באתר</summary>
-          <div class="capability-demo-content">
-            <p>ההדגמות מבוססות על ״חומר״, בית מלאכה דמיוני לקרמיקה.</p>
-            <div class="capability-demo-list" role="group" aria-label="הדגמות אינטראקטיביות">
-              <button type="button" data-open-demo="web" aria-haspopup="dialog" aria-controls="display-dialog">
-                <strong>קטלוג ואיסוף בחירות</strong>
-                <span>לקוחות מדפדפים במוצרים ומרכזים את מה שמעניין אותם.</span>
-              </button>
-              <button type="button" data-open-demo="app" aria-haspopup="dialog" aria-controls="display-dialog">
-                <strong>ניהול הכנת הזמנה</strong>
-                <span>הצוות מסמן מה נארז ויודע מתי ההזמנה מוכנה לאיסוף.</span>
-              </button>
-              <button type="button" data-open-demo="tool" aria-haspopup="dialog" aria-controls="display-dialog">
-                <strong>חישוב עלויות</strong>
-                <span>משנים כמות ואריזה ורואים מיד איך משתנה העלות לסדרה.</span>
-              </button>
-            </div>
-            <noscript><p>להפעלת ההדגמות יש לאפשר JavaScript.</p></noscript>
-          </div>
-        </details>
       </section>
     <section class="station service-section" id="website-services" aria-labelledby="service-title">
       <div class="page-section">
@@ -369,54 +345,6 @@
       <nav aria-label="מידע על האתר"><a href="/privacy/">פרטיות</a><a href="/accessibility/">נגישות</a><a href="/en/" lang="en">English</a></nav>
     </div>
   </footer>
-  <dialog class="display-dialog" id="display-dialog" aria-labelledby="display-title">
-    <header class="display-top">
-      <div><p class="display-eyebrow">סטודיו RABEN · התנסות</p><h2 id="display-title">הדגמות אינטראקטיביות</h2></div>
-      <button class="close-dialog" type="button" id="display-close"><span>סגירת ההדגמה</span><b aria-hidden="true">×</b></button>
-    </header>
-    <div class="display-tabs" role="tablist" aria-label="מוצר להתנסות">
-      <button role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true" type="button"><bdi aria-hidden="true">01</bdi> קטלוג</button>
-      <button role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1" type="button"><bdi aria-hidden="true">02</bdi> אריזה</button>
-      <button role="tab" id="tab-tool" aria-controls="panel-tool" aria-selected="false" tabindex="-1" type="button"><bdi aria-hidden="true">03</bdi> תמחור</button>
-    </div>
-    <div class="display-content" id="display-content">
-    <section class="sample catalog" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
-      <div class="catalog-bar"><div class="catalog-brand"><strong class="ceramics-logo">חֹמֶר</strong><span>בית מלאכה לקרמיקה</span></div><span class="catalog-sample">קטלוג לדוגמה</span></div>
-      <div class="catalog-grid">
-        <figure class="catalog-photo"><img id="ceramic-photo" width="560" height="740" alt="ספל קרמיקה ירוק בעבודת אובניים על אבן בהירה"><figcaption id="ceramic-caption">זיגוג זית · סדרת בוקר</figcaption></figure>
-        <div class="catalog-product"><p class="sample-kicker">קולקציית הסטודיו</p><h3 id="ceramic-title">ספל בוקר</h3><p class="product-copy" id="ceramic-copy">ספל נמוך עם ידית רחבה, שנוצר לסיבוב הראשון של הקפה.</p>
-          <div class="product-options" role="group" aria-label="כלי מהקולקציה"><button type="button" data-ceramic="cup" aria-pressed="true"><i></i>ספל</button><button type="button" data-ceramic="vase" aria-pressed="false"><i></i>אגרטל</button></div>
-          <div class="catalog-choice"><button type="button" id="ceramic-save" aria-pressed="false">להוסיף לבחירה</button><p id="ceramic-status" role="status">עוד לא נבחרו פריטים.</p></div>
-          <details class="product-spec"><summary>חומר ומידות</summary><p id="ceramic-spec">חימר אבן בזיגוג זית. גובה 8 ס״מ, נפח 220 מ״ל.</p></details>
-        </div>
-      </div>
-    </section>
-    <section class="sample dispatch" id="panel-app" role="tabpanel" aria-labelledby="tab-app" hidden>
-      <div class="dispatch-intro"><p class="sample-kicker">אפליקציית הצוות</p><h3>גם כשעמוס, <br>לא שוכחים פריט.</h3><p>סמנו מה כבר נארז. רק אחרי שכל סוגי הפריטים סומנו אפשר להעביר את ההזמנה לאיסוף.</p></div>
-      <div class="packing-screen"><header><div><small>חומר · מסך צוות</small><strong>עמדת אריזה</strong></div><span id="order-state">בהכנה</span></header>
-        <div class="order-summary"><div><small>הזמנה לאיסוף</small><h4 id="order-id" dir="ltr">#1042</h4></div><b id="packed-count" dir="ltr">0 / 2</b></div>
-        <progress id="packing-progress" value="0" max="2" aria-label="התקדמות האריזה"></progress>
-        <div id="packing-lines"></div><button type="button" id="advance-order" disabled>להעביר לאיסוף</button>
-        <p class="pack-status" id="pack-status" role="status"></p>
-      </div>
-    </section>
-    <section class="sample batch" id="panel-tool" role="tabpanel" aria-labelledby="tab-tool" hidden>
-      <div class="batch-heading"><div><p class="sample-kicker">כלי לניהול · נתוני דוגמה</p><h3>כמה תעלה הסדרה?</h3><p class="batch-description">שנו את הכמות או האריזה וראו איך העלות לכל כלי משתנה.</p></div><span aria-hidden="true">₪</span></div>
-      <div class="batch-grid">
-        <div class="batch-inputs"><label for="batch-units">מספר כלים</label><div class="quantity"><button type="button" id="quantity-down" aria-label="להפחית כלי אחד">−</button><input type="number" id="batch-units" min="1" max="200" step="1" value="12" inputmode="numeric"><button type="button" id="quantity-up" aria-label="להוסיף כלי אחד">+</button></div>
-          <div class="batch-presets" role="group" aria-label="כמויות לדוגמה"><button type="button" data-batch-units="12" aria-pressed="true">12 כלים</button><button type="button" data-batch-units="24" aria-pressed="false">24 כלים</button><button type="button" data-batch-units="48" aria-pressed="false">48 כלים</button></div>
-          <fieldset class="pack-options"><legend>אריזה לכל כלי</legend><label><input type="radio" name="pack-type" value="4" checked>רגילה</label><label><input type="radio" name="pack-type" value="9">מתנה</label></fieldset>
-          <p id="cost-error" class="cost-error" role="status"></p>
-        </div>
-        <div class="batch-output" aria-live="polite"><small>עלות הסדרה</small><strong id="batch-total">₪360</strong><p id="unit-total">₪30 לכלי</p>
-          <div class="cost-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <dl><div><dt>חומר ושריפה</dt><dd id="clay-cost">₪216</dd></div><div><dt>אריזה</dt><dd id="pack-cost">₪48</dd></div><div><dt>הכנת הסדרה</dt><dd id="setup-cost">₪96</dd></div></dl>
-        </div>
-      </div>
-    </section>
-    </div>
-    <footer class="display-footer"><span>התנסות לדוגמה · בלי הזמנה אמיתית</span><a id="showroom-inquiry" href="#contact-room" data-inquiry-topic="קטלוג מוצרים">נדבר על קטלוג לעסק שלי</a><a href="#projects-room">לפרויקטים שבנינו</a></footer>
-  </dialog>
   <dialog class="project-gallery" id="project-gallery" aria-labelledby="project-gallery-title">
     <header class="project-gallery-bar">
       <div><p>תיק העבודות של RABEN</p><h2 id="project-gallery-title">לוח הפרויקטים</h2></div>
