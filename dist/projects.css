@@ -58,23 +58,6 @@
 }
 .portfolio-preview-shuon .shuon-today { inset-block-start:9%; inset-inline-start:6%; width:76%; }
 .portfolio-preview-shuon .shuon-calendar { inset-block-end:8%; inset-inline-end:6%; width:43%; }
-/* Readable, unmodified UI captures from the public BookEasy salon demo. */
-.portfolio-preview-bookeasy {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:clamp(8px,1.6vw,20px);
-  padding:clamp(12px,1.6vw,23px);
-  background:radial-gradient(ellipse at 75% 10%,#254f76,transparent 68%),#0d2541;
-}
-.portfolio-preview-bookeasy img {
-  width:auto;
-  max-width:48%;
-  height:100%;
-  object-fit:contain;
-  border-radius:clamp(6px,1vw,13px);
-}
-.portfolio-preview-bookeasy img + img { height:88%; }
 .portfolio-card-copy {
   display:flex;
   flex:1;
@@ -105,6 +88,15 @@
   align-items:center;
   gap:4px 16px;
 }
+.portfolio-card--bookeasy {
+  border-block-start:3px solid var(--brand-blue);
+  background:linear-gradient(160deg,var(--surface),var(--page-bg));
+}
+.portfolio-card--bookeasy .portfolio-card-copy {
+  justify-content:center;
+  gap:clamp(8px,1.25vw,15px);
+}
+.portfolio-card--bookeasy .portfolio-actions { margin-block-start:0; }
 .portfolio-actions { margin-block-start:auto; padding-block-start:12px; }
 .portfolio-actions small { font:inherit; }
 .portfolio-inquiry, .project-gallery-open {
@@ -185,7 +177,7 @@
 .project-exits { padding:5px clamp(14px,2.5vw,26px); border-block-start:1px solid var(--border-subtle); }
 @media (max-width:680px) {
   .portfolio-grid { grid-template-columns:minmax(0,1fr); }
-  .portfolio-preview-plant, .portfolio-preview-shuon, .portfolio-preview-bookeasy { aspect-ratio:4 / 3; }
+  .portfolio-preview-plant, .portfolio-preview-shuon { aspect-ratio:4 / 3; }
   .project-list a {
     grid-template-columns:56px minmax(0,1fr);
     grid-template-areas:"thumb name" "thumb purpose" "thumb action";
