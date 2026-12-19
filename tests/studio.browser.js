@@ -137,13 +137,18 @@ async preview => {
     await page.keyboard.press('ArrowDown');
     assert(await myshift.locator('small').evaluate(e => getComputedStyle(e).textDecorationLine === 'underline'),
       'The project action must provide a visible keyboard focus cue');
-    await moreProjects.locator('summary').click();
-
-    const shuon = page.locator('#projects-room article', {has: page.locator('a[data-project="shuon"]')});
-    assert(await shuon.locator('img').count() === 2, 'The featured Shuon case needs two project screens');
+    const featured = page.locator('.portfolio-grid .portfolio-card');
+    assert((await featured.locator('h3').allTextContents()).join('|') === 'עץ ומלואו|BookEasy',
+      'BookEasy must feature after Etz Umlo');
+    const bookeasy = featured.nth(1);
+    assert(await bookeasy.locator('img').count() === 2, 'BookEasy needs two real demo screens');
+    assert((await bookeasy.innerText()).includes('קל יותר להפוך התעניינות לתור'), 'The card should explain the business benefit');
+    assert(await bookeasy.locator('a[data-project="bookeasy"]').getAttribute('href') === '/bookeasy/',
+      'BookEasy must link to the product page');
+    const shuon = moreProjects.locator('a[data-project="shuon"]');
     assert(await page.locator('a[data-gallery-source][data-project="shuon"]').count() === 1,
-      'The featured project must have one gallery entry');
-    await shuon.locator('a[data-project="shuon"]').click();
+      'Keep one Shuon entry in additional projects');
+    await shuon.click();
     await page.locator('#project-case').waitFor();
     assert((await page.locator('#project-name').innerText()) === 'שועון', 'The wrong project opened');
     const caseLink = page.locator('#project-case-open');
@@ -155,9 +160,7 @@ async preview => {
     await screens.last().click();
     assert(await screens.last().getAttribute('aria-pressed') === 'true', 'Selecting a project screen must show it as active');
     await page.keyboard.press('Escape');
-    await shuon.locator('a[data-inquiry-topic]').click();
-    assert(new URL(page.url()).hash === '#contact-room' && (await page.locator('#inquiry-topic').inputValue()).includes('שועון'),
-      'The Shuon card did not reach the quote form with its topic');
+    assert(await shuon.evaluate(e => e === document.activeElement), 'Closing Shuon must restore focus to the row');
 
     await page.goto(new URL('#showroom', base).href);
     const showroom = page.locator('details#showroom');
