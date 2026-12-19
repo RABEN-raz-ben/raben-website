@@ -141,7 +141,7 @@ async preview => {
     assert((await featured.locator('h3').allTextContents()).join('|') === 'עץ ומלואו|BookEasy',
       'BookEasy must feature after Etz Umlo');
     const bookeasy = featured.nth(1);
-    assert(await bookeasy.locator('img, figure').count() === 0, 'BookEasy must have no image on the homepage');
+    assert(await bookeasy.locator('.bookeasy-browser-pane img').count() === 2, 'BookEasy must show the product and plan screenshots');
     assert((await bookeasy.innerText()).includes('קל יותר להפוך התעניינות לתור'), 'The card should explain the business benefit');
     assert(await bookeasy.locator('a[data-project="bookeasy"]').getAttribute('href') === '/bookeasy/',
       'BookEasy must link to the product page');
