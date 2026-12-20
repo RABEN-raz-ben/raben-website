@@ -10,7 +10,7 @@ async preview => {
     const demos = ['bookeasy','myshift','gearguard'];
     const project = name => '/assets/projects/' + name;
     const entries = [...demos,'etz-umlo','sayback','shuon'].map(project);
-    const routes = [...entries,...demos.map(name => project(name)+'/demo'),'/bookeasy/join'];
+    const routes = [...entries,...demos.map(name => project(name)+'/demo'),'/bookeasy/join','/bookeasy/wash'];
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
       if (url.origin !== origin || route.request().method() !== 'GET') return route.abort();
@@ -34,6 +34,11 @@ async preview => {
           if (demos.some(name => path === project(name))) {
             assert.equal(await page.locator('a.open').evaluate(el => el.href), origin+path+'/demo/index.html');
           }
+        } else if (path === '/bookeasy/wash') {
+          await page.locator('#services .service').first().click({timeout:5000});
+          await page.locator('.brand img').evaluate(img => img.decode(), null, {timeout:5000});
+          await page.locator('#order-car').evaluate(img => img.decode(), null, {timeout:5000});
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
         } else if (path === '/bookeasy/join') {
           await page.locator('#business-name').fill('בדיקה מקומית');
           assert.equal(await page.locator('#preview-business').textContent(), 'בדיקה מקומית');
@@ -44,7 +49,7 @@ async preview => {
       }
     }
     assert.deepEqual(errors, []);
-    return '20 paths checked including high-density screenshots, demo apps and signup preview.';
+    return '22 paths checked including high-density screenshots, demo apps and signup preview.';
   } finally {
     await context.close();
   }

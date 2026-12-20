@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const scriptURL = document.currentScript.src;
 
   // The player owns the result image. Only fetch the matching original
   // here when the comparison is displayed.
@@ -12,7 +13,7 @@
       <span class="split-before" aria-hidden="true">לפני</span>
       <span class="split-after" aria-hidden="true">אחרי</span>
       <span class="divider" aria-hidden="true">
-        <svg class="icon"><use href="wash-icons.svg#split"/></svg>
+        <svg class="icon"><use href="/bookeasy/wash/wash-icons.svg#split"/></svg>
       </span>
       <input type="range" dir="ltr" min="0" max="100" value="50">
     `);
@@ -59,7 +60,7 @@
     function display(key, name, vehicle) {
       touch = null;
       const path = window.detailAsset(vehicle, key, "before");
-      const src = window.localAsset?.(path) || path;
+      const src = window.localAsset?.(path) || new URL(path, scriptURL).href;
       if (original.getAttribute("src") !== src) {
         original.style.visibility = "hidden";
         original.src = src;

@@ -59,7 +59,7 @@
         name: "Demo Wash",
         description: "בחרו טיפול וראו איך הוא עובד.",
         selectionLabel: "בחירה לפי הבעיה",
-        logo: "wash-mark.svg",
+        logo: "/bookeasy/wash/wash-mark.svg",
         colors: {accent: "#F0CC87", paper: "#090F17", text: "#FAF8F2", onAccent: "#17140F"},
         phone: "",
         address: "",

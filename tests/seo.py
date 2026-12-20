@@ -199,6 +199,8 @@ for entry in tree.iter(SITEMAP + "url"):
 excluded = [
     "/thank-you/",
     "/bookeasy/join/",
+    "/bookeasy/demo/",
+    "/bookeasy/wash/",
     "/assets/projects/bookeasy/demo/",
     "/assets/projects/gearguard/demo/",
     "/assets/projects/myshift/demo/",
