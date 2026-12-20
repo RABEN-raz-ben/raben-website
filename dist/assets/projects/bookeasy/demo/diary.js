@@ -1,8 +1,9 @@
 (() => {
   const dialog = document.querySelector('#studio-diary');
   const date = dialog.querySelector('input');
-  const list = dialog.querySelector('ol');
-  const filter = dialog.querySelector('select');
+  const list = dialog.querySelector('tbody');
+  const filters = dialog.querySelectorAll('[data-filter]');
+  let filter = '';
   const summary = dialog.querySelector('output');
   const recent = dialog.querySelector('[data-recent]');
   dialog.querySelector('header button').addEventListener('click', () => dialog.close());
@@ -20,6 +21,8 @@
     return node;
   }
   function render() {
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+    dialog.querySelector('[data-step="1"]').disabled = date.value === date.max;
     const active = booking && booking.date === date.value;
     const offset = Math.floor(date.valueAsNumber / 86400000) % 4;
     const names = examples.filter(row => row[4]).map(row => row[1]);
@@ -39,25 +42,29 @@
       item.append(element('b', value));
       summary.append(item);
     }
-    dialog.querySelector('[data-day]').textContent = new Date(date.value + 'T12:00:00').toLocaleDateString('he-IL', {weekday:'long',day:'numeric',month:'long'});
+    dialog.querySelector('[data-day]').textContent = new Date(date.value + 'T12:00:00').toLocaleDateString('he-IL', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
     dialog.querySelector('[data-step="-1"]').disabled = date.value === date.min;
-    recent.hidden = !booking || (active && !filter.value);
+    recent.hidden = !booking || (active && !filter);
     list.replaceChildren();
     for (const [time, client, service, minutes, price, mine] of slots.sort(([a],[b]) => a.localeCompare(b))) {
-      if ((filter.value === 'free' && minutes !== undefined) || (filter.value === 'booked' && !price)) continue;
-      const row = document.createElement('li');
+      if ((filter === 'free' && minutes !== undefined) || (filter === 'booked' && !price)) continue;
+      const row = list.insertRow();
       row.className = mine ? 'mine' : price ? 'reserved' : 'gap';
-      const detail = element('div', client);
-      if (service) detail.append(element('small', service + ' · ' + minutes + ' דקות'));
       const hour = element('time', time);
       hour.dir = 'ltr';
-      row.append(hour, detail, element('strong', price ? price + ' ₪' : minutes === 0 ? '30 דקות' : 'פנוי'));
-      list.append(row);
+      hour.dateTime = date.value + 'T' + time;
+      row.insertCell().append(hour);
+      const name = row.insertCell();
+      name.textContent = minutes === 0 ? 'הפסקה · 30 דק׳' : client;
+      if (service) name.append(element('small', service + ' · ' + minutes + ' דק׳'));
+      row.insertCell().textContent = service || '';
+      row.insertCell().textContent = minutes ? minutes + ' דקות' : '';
+      row.insertCell().textContent = price ? price + ' ₪' : '—';
     }
   }
   function show() {
     date.value = booking?.date || document.querySelector('#booking input[type=date]')?.value || date.min;
-    filter.value = '';
+    filter = '';
     render();
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
@@ -69,6 +76,7 @@
   recent.addEventListener('click', show);
   dialog.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
     if (!date.value || !date.validity.valid) date.value = date.min;
+    if (date.value === date.max && button.dataset.step === '1') return;
     const next = new Date(date.value + 'T00:00:00Z');
     next.setUTCDate(next.getUTCDate() + Number(button.dataset.step));
     const day = next.toISOString().slice(0, 10);
@@ -79,5 +87,11 @@
     if (!date.value || !date.validity.valid) date.value = date.min;
     render();
   });
-  filter.addEventListener('change', render);
+  filters.forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    render();
+  }));
+  date.addEventListener('click', () => {
+    if (date.showPicker && navigator.userActivation?.isActive) date.showPicker();
+  });
 })();
