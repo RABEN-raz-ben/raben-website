@@ -13,6 +13,7 @@ body,#demo>main{
   color:var(--foreground);
   background:radial-gradient(ellipse at 84% 26%,#253934aa,transparent 43rem),var(--background);
 }
+#demo:empty{min-height:100vh}
 #demo>main{padding-bottom:clamp(24px,4vw,56px)}
 #demo :is(h1,h2,p){overflow-wrap:break-word}
 #demo .text-foreground{color:var(--foreground)}
@@ -128,6 +129,14 @@ body,#demo>main{
   #booking .soft-card{border-radius:18px}
   #booking form button{min-height:50px}
   .bookeasy-request{margin-bottom:calc(84px + env(safe-area-inset-bottom))}.bookeasy-request a{width:100%}
+}
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+  /* Give the badge and service menu one entrance, without moving the booking controls. */
+  #demo #bookeasy-cover h1{animation:none}
+  #bookeasy-cover img.size-16{animation:studio-badge .8s cubic-bezier(.2,.7,.2,1) backwards}
+  #bookeasy-cover [class~="bg-white/12"]{animation:studio-menu .85s ease-out .16s backwards}
+  @keyframes studio-badge{from{opacity:.25;transform:scale(.84)}}
+  @keyframes studio-menu{from{opacity:.45;transform:translateY(14px)}}
 }
 @media(prefers-reduced-motion:no-preference){
   #booking section:has(#fixture-confirmation){animation:studio-reveal .28s ease-out}
