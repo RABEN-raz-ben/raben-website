@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070D1C">
+<meta name="theme-color" content="#f8fafc">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03c5fc4322f74a5bae738881b3baf158"}'></script><!-- End Cloudflare Web Analytics -->
 <title>מערכת לקביעת תורים לעסקים קטנים | BookEasy מבית RABEN</title>
 <meta name="description" content="BookEasy (בוק איזי) מבית ראבן מאפשר לעסקים קטנים להציע דף תורים עם שירותים ושעות פנויות. השוו בין דף תורים לאתר מותאם ונסו את הדגמות המספרה ושטיפת הרכב.">
@@ -20,9 +20,9 @@
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="צילום מסך של ברבר סטודיו, מספרה לדוגמה ב־BookEasy">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/bookeasy/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/typography.css">
-  <link rel="stylesheet" href="/bookeasy/ocean.css?v=5"><link rel="stylesheet" href="/motion.css?v=1">
+  <link rel="stylesheet" href="/bookeasy/ocean.css?v=9"><link rel="stylesheet" href="/motion.css?v=1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,6 +50,7 @@
 }
 </script>
 <script defer src="/ads.js"></script>
+<script defer src="/bookeasy/landing-motion.js?v=2"></script>
   <link rel="stylesheet" href="/guides.css">
   <script type="application/ld+json">
 {
@@ -86,7 +87,7 @@
 }
 </script>
 </head>
-<body>
+<body class="bookeasy-landing">
 <main>
 <div class="hero-stage">
 <header>
@@ -97,15 +98,15 @@
 </header>
 <section class="hero shell" aria-labelledby="heading">
   <div>
-    <p class="kicker"><bdi lang="en">BookEasy</bdi> לעסקים שעובדים לפי תורים</p>
+    <p class="kicker"><bdi lang="en">BookEasy</bdi> · מערכת תורים לעסקים</p>
     <h1 id="heading">קביעת תורים<br><span class="highlight">בקישור אחד</span></h1>
-    <p class="lede">בוק איזי הוא דף תורים שנבנה בסטודיו ראבן. הוא מציג את שם העסק, השירותים ושעות הפעילות שלכם, והלקוחות בוחרים בעצמם שירות ושעה פנויה. אפשר לקבל אותו גם כחלק מאתר שנבנה במיוחד לעסק שלכם.</p>
-    <p class="offer"><strong>29 ₪ לחודש</strong><span class="price-badge">הטבת הצטרפות למסלול Basic</span></p><p class="lock-copy">גם אם המחיר יעלה בהמשך, המחיר שלכם במסלול Basic נשמר לשנתיים ממועד תחילת המנוי בתשלום.</p>
+    <p class="lede">הלקוחות בוחרים שירות ושעה פנויה בעצמם. לכם יש פחות שיחות והודעות לתיאום.</p>
+    <p class="offer"><strong>29 ₪ לחודש</strong><span class="price-badge">מחיר הצטרפות ל־<bdi lang="en">Basic</bdi></span></p><p class="lock-copy">המחיר נשמר לשנתיים מתחילת המנוי בתשלום.</p>
     <div class="actions">
-      <a class="button" href="#plans">להשוואת המסלולים ולדמו <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
-      <a class="button button-secondary" href="/bookeasy/join/">לתצוגה עם שם העסק שלי</a>
+      <a class="button" href="#plans">למסלולים ולהדגמות <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
+      <a class="button button-secondary" href="/bookeasy/join/">לראות עם שם העסק שלי</a>
     </div>
-    <p class="quiet">אפשר לראות דוגמה עם שם העסק לפני ששולחים בקשה. אין חיוב באתר. הפרטים המלאים, המחיר הכולל ותנאי הביטול יימסרו לפני אישור מנוי.</p>
+    <p class="quiet">אין חיוב באתר.</p>
   </div>
   <figure class="glass surface-preview" aria-label="תצוגה לדוגמה של דף קביעת תורים">
     <figcaption><span>ברבר סטודיו · תצוגה לדוגמה</span><span class="dots" aria-hidden="true">● ● ●</span></figcaption>
@@ -117,11 +118,10 @@
   </figure>
 </section>
 </div>
-<p class="lede">אפשר להתנסות בשתי ההדגמות ולשלוח בקשת הצטרפות. בחירת זמן בהדגמה אינה שומרת תור.</p>
 <section id="plans" class="features plans shell" aria-labelledby="plans-title">
   <p class="kicker">מסלולי BookEasy</p>
   <h2 id="plans-title">דף תורים או אתר שלם?</h2>
-  <p class="plan-intro">בשני המסלולים הלקוחות בוחרים מועד פנוי, ואתם מנהלים את התורים באותו לוח ניהול.</p>
+  <p class="plan-intro">בשני המסלולים: תיאום אונליין ולוח ניהול לעסק.</p>
   <nav class="plan-shortcuts" aria-label="מעבר ישיר למסלול">
     <a href="#basic"><bdi lang="en">Basic</bdi>דף תורים</a>
     <a href="#premium"><bdi lang="en">Premium</bdi>אתר עם תורים</a>
@@ -131,7 +131,7 @@
       <div class="plan-top">
         <div>
           <h3 id="basic-title" lang="en" dir="ltr">BookEasy <span>Basic</span></h3>
-          <p>מערכת תורים לעסק</p>
+          <p>דף תורים לעסק</p>
         </div>
         <svg class="plan-art" viewBox="0 0 100 80" fill="none" aria-hidden="true">
           <g transform="rotate(-10 50 40)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -143,14 +143,12 @@
       </div>
       <div class="plan-cost">
         <strong>29 ₪ <small>לחודש</small></strong>
-        <p>מחיר ההצטרפות נשמר לשנתיים ממועד תחילת המנוי בתשלום.</p>
+        <p>מחיר ההצטרפות נשמר לשנתיים מתחילת המנוי בתשלום.</p>
       </div>
       <ul>
-        <li>דף הזמנות אישי עם שם העסק והמיתוג הבסיסי שלכם</li>
-        <li>קישור לקביעת תורים לשיתוף בוואטסאפ, בביו ובאתר</li>
-        <li>לוח ניהול לעסק עם כל בקשות התור</li>
-        <li>עריכת שירותים, מחירים ומשכי טיפול</li>
-        <li>הגדרת שעות פעילות וניהול התורים ביומן</li>
+        <li>דף תורים ממותג וקישור לשיתוף</li>
+        <li>שירותים, מחירים, משכי טיפול ושעות פעילות</li>
+        <li>יומן ולוח לניהול בקשות תור</li>
       </ul>
       <div class="plan-actions">
         <a class="button" href="/bookeasy/demo/?plan=basic">נסו את דמו המספרה</a>
@@ -174,14 +172,12 @@
       </div>
       <div class="plan-cost">
         <strong>הצעת מחיר אישית</strong>
-        <p>תשלום על הקמת האתר ומנוי חודשי למערכת. המחיר ייקבע לפי צורכי העסק.</p>
+        <p>הקמת אתר ומנוי חודשי, לפי צורכי העסק.</p>
       </div>
       <ul>
-        <li>כל מה שכלול במסלול <bdi lang="en">Basic</bdi></li>
-        <li>אתר מקצועי שצוות RABEN מתכנן ובונה לעסק שלכם</li>
-        <li>עיצוב ומיתוג אישי וחיבור מלא ל־BookEasy</li>
-        <li>ממשקים והמחשות אינטראקטיביות לפי הצורך</li>
-        <li>אפשרות לפיתוחים ייחודיים לפי אפיון והצעת מחיר</li>
+        <li>כל מה שכלול ב־<bdi lang="en">Basic</bdi></li>
+        <li>אתר בעיצוב אישי עם מערכת תורים מובנית</li>
+        <li>אפשרות לפיתוחים מותאמים לפי הצעת מחיר</li>
       </ul>
       <div class="plan-actions">
         <a class="button" href="/bookeasy/demo/?plan=premium">לדמו <bdi lang="en">Demo Wash</bdi></a>
@@ -189,13 +185,13 @@
       </div>
     </article>
   </div>
-  <p class="plan-foot">שתי ההדגמות משתמשות בנתוני בדיקה. אפשר להשלים הזמנה בלי ליצור תור אמיתי או לשלם.</p>
+  <p class="plan-foot">ההדגמות לא יוצרות תור אמיתי ולא מחייבות.</p>
 </section>
 <section class="features shell" aria-labelledby="how"><p class="kicker">כך זה עובד</p><h2 id="how">איך הלקוחות קובעים תור?</h2>
 <ol class="steps">
-<li><span class="digit">01</span><strong>מתאימים את הדף לעסק</strong><p>מתחילים מהשם, השירותים ושעות הפעילות שלכם.</p></li>
-<li><span class="digit">02</span><strong>משתפים קישור אחד</strong><p>שמים אותו בביו, בוואטסאפ או באתר.</p></li>
-<li><span class="digit">03</span><strong>הלקוחות בוחרים זמן</strong><p><a href="/bookeasy/demo/?plan=basic">נסו בעצמכם בדמו המספרה</a>, בלי שנוצר תור אמיתי.</p></li>
+<li><span class="digit">01</span><strong>מתאימים את הדף לעסק</strong><p>מגדירים שירותים ושעות פעילות.</p></li>
+<li><span class="digit">02</span><strong>משתפים קישור אחד</strong><p>בביו, בוואטסאפ או באתר.</p></li>
+<li><span class="digit">03</span><strong>הלקוחות בוחרים זמן</strong><p><a href="/bookeasy/demo/?plan=basic">נסו בדמו המספרה</a>.</p></li>
 </ol></section>
 <section id="faq" class="features shell common" aria-labelledby="questions">
   <h2 id="questions">שאלות לפני שמתחילים</h2>
