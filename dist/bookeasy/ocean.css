@@ -354,7 +354,7 @@
     --accent: var(--aqua);
   }
   .bookeasy-landing #premium .plan-top {
-    --tint: #e7dfff;
+    --tint: #f5dda3;
     --accent: var(--blue);
   }
   .bookeasy-landing .plan-top::before {
@@ -366,9 +366,32 @@
     background: linear-gradient(110deg, var(--tint), transparent 110%);
     border-inline-start: 4px solid var(--accent);
   }
+  .bookeasy-landing #premium,
   .bookeasy-landing .plan-shortcuts a:last-child {
-    background: #f1edff;
-    border-color: #ded8f0;
+    --blue: #80530c;
+    --aqua: #926211;
+    --muted: #66563f;
+    --ink: #362817;
+    background: linear-gradient(120deg, #fff5dc, #fffdf8 55%, #fff8e9);
+    border-color: #dbbc78;
+  }
+  .bookeasy-landing #premium {
+    color: var(--ink);
+    box-shadow: 0 10px 26px #9465191c, inset 0 1px 0 #fff;
+  }
+  .bookeasy-landing #premium .plan-art [fill="#152c56"] { fill: #fffaeb; }
+  .bookeasy-landing #premium .plan-art [fill="#7baeff"] { fill: #e4b54e; stroke: #80530c; }
+  .bookeasy-landing #premium .plan-cost { border-color: #e8d6ac; }
+  .bookeasy-landing #premium .button {
+    color: #34220a;
+    border-color: #c29744;
+    background: linear-gradient(110deg, #dcad51, #ffe8aa 45%, #e6b959);
+    box-shadow: 0 4px 12px #885b131c;
+  }
+  .bookeasy-landing #premium .button-secondary {
+    color: var(--blue);
+    background: #fffdf8;
+    box-shadow: none;
   }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
