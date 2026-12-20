@@ -1,0 +1,48 @@
+.studio-nav,.studio-nav button,#studio-diary :is(header,.diary-date,.diary-date>div,.diary-filter,li){
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem
+}
+.studio-nav{padding-block:.55rem;color:var(--primary);font-size:.92rem}
+.studio-nav button,#studio-diary button,#studio-diary select,#studio-diary input{
+  background:#263b35;color:#fff8eb;border:1px solid #51665f;border-radius:10px;
+  padding:.45rem .8rem;min-height:42px;cursor:pointer;font:inherit
+}
+.studio-nav button{color:#f6d59c;border-color:#947446;font-weight:800}
+.studio-nav button:hover,#studio-diary button:hover{background:#365047}
+body:has(#studio-diary[open]){overflow:hidden}
+#studio-diary{
+  margin:auto;width:min(670px,96vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;
+  border:1px solid #59665b;border-radius:21px;color:#fffaf1;background:#13221f;
+  padding:0;box-shadow:0 30px 100px #0008;line-height:1.4
+}
+#studio-diary::backdrop{background:#020d0cbb;backdrop-filter:blur(4px)}
+#studio-diary header,.diary-body{padding:clamp(14px,2vw,19px)}
+#studio-diary header{position:sticky;top:0;background:#1a2d28;border-bottom:1px solid #ffffff1f;z-index:1}
+#studio-diary header button{margin-inline-start:auto}
+#studio-diary button:disabled{opacity:.4;cursor:default}
+#studio-diary :is(h2,h3,b){font-weight:800}
+#studio-diary h2{font-size:1.45rem}
+#studio-diary :is(small,p){display:block;font-size:.86rem;color:#c2cfc7}
+#studio-diary :is(.diary-date,.diary-filter){flex-wrap:wrap}
+#studio-diary .diary-date>div{gap:4px}
+#studio-diary input{width:9rem}
+#studio-diary output{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+#studio-diary output span{background:#243832;border-radius:12px;text-align:center;font-size:.82rem;padding:.65rem .1rem}
+#studio-diary output b{display:block;font-size:1.45rem;color:#ffdaa0}
+#studio-diary ol{margin:10px 0}
+#studio-diary li{padding:.55rem .8rem;border-bottom:1px solid #ffffff17;font-weight:800}
+#studio-diary li div{flex:1}
+#studio-diary li small{font-weight:400}
+#studio-diary time{min-width:3.5rem;font-variant-numeric:tabular-nums}
+#studio-diary .mine{background:#ffe3af;color:#30210c;border-radius:10px}
+#studio-diary .mine small{color:#604318}
+#studio-diary .gap{color:#a4d9c2;font-size:.9rem;font-weight:400}
+#studio-diary .gap strong{font-size:.8rem}
+#studio-diary :is(button,input,select):focus-visible,.studio-nav :focus-visible{outline:3px solid #ffda9e;outline-offset:2px}
+@media(max-width:420px){
+  #studio-diary li{padding:.45rem .35rem;gap:.4rem;font-size:.91rem}
+  #studio-diary time{min-width:2.85rem}
+  #studio-diary li small{font-size:.76rem}
+  #studio-diary .diary-date>div{width:100%}
+  #studio-diary input{flex:1;min-width:0}
+  .studio-nav{font-size:.83rem}
+}
