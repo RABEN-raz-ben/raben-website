@@ -245,16 +245,17 @@
 
 /* BookEasy landing: one calm entrance per group, never a loop. */
 @keyframes bookeasy-soft-enter {
-  from { opacity: .86; transform: translateY(4px); }
+  from { opacity: .57; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes bookeasy-soft-fade {
-  from { opacity: .78; }
+  from { opacity: .68; }
   to { opacity: 1; }
 }
 @keyframes bookeasy-soft-ring {
-  0%, 100% { outline-color: transparent; }
-  40% { outline-color: #9ab9e0; }
+  0% { opacity: 0; transform: scale(.91); }
+  37% { opacity: .9; }
+  100% { opacity: 0; transform: scale(1.13); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .bookeasy-landing {
@@ -267,15 +268,20 @@
   /* The shared CSS still serves other pages; avoid overlapping movements here. */
   .bookeasy-landing :is(.hero h1,.features h2,.surface-preview) { animation: none; }
   .bookeasy-landing .hero > div:first-child {
-    animation: bookeasy-soft-fade 1000ms var(--bookeasy-motion-ease) both;
+    animation: bookeasy-soft-enter 1100ms var(--bookeasy-motion-ease) both;
   }
   .bookeasy-landing .bookeasy-arrived:is(.surface-preview,.plan,.steps li) {
-    animation: bookeasy-soft-enter 950ms var(--bookeasy-motion-ease) both;
+    animation: bookeasy-soft-enter 1080ms var(--bookeasy-motion-ease) both;
   }
-  .bookeasy-landing .bookeasy-arrived .slot.selected {
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    animation: bookeasy-soft-ring 1250ms var(--bookeasy-motion-ease) 250ms both;
+  .bookeasy-landing .bookeasy-arrived .slot.selected { position: relative; }
+  .bookeasy-landing .bookeasy-arrived .slot.selected::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 2px solid #679de1;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: bookeasy-soft-ring 1250ms var(--bookeasy-motion-ease) 650ms both;
   }
   .bookeasy-landing .common details[open] > p {
     animation: bookeasy-soft-fade 650ms var(--bookeasy-motion-ease);
