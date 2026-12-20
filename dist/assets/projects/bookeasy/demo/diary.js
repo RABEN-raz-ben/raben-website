@@ -29,9 +29,10 @@
     let index = 0;
     const slots = examples.map(([time, client, ...rest]) =>
       [time, rest[2] ? names[(index++ + offset) % names.length] : client, ...rest]);
-    for (const time of ['09:00', '10:30', '14:00']) {
-      slots.push(active && booking.startTime === time
-        ? [time, 'התור שלך', booking.name, booking.durationMinutes, booking.price, true]
+    for (const time of window.studioCalendar.times) {
+      const entry = window.studioCalendar.booked(date.value, time);
+      slots.push(entry
+        ? [time, 'התור שלך', entry.name, entry.durationMinutes, entry.price, true]
         : [time, 'שעה פנויה']);
     }
     const taken = slots.filter(row => row[4]);
@@ -63,12 +64,12 @@
     }
   }
   function show() {
-    date.value = booking?.date || document.querySelector('#booking input[type=date]')?.value || date.min;
+    date.value = booking?.date || document.querySelector('.studio-week')?.dataset.start || date.min;
     filter = '';
     render();
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
-    if (booking) list.querySelector('.mine')?.scrollIntoView({block:'nearest'});
+    if (booking) list.querySelector('time[datetime="' + booking.date + 'T' + booking.startTime + '"]')?.closest('tr')?.scrollIntoView({block:'nearest'});
   }
   document.querySelector('#open-diary').addEventListener('click', show);
   document.addEventListener('studio:confirmed', event => { booking = event.detail; });
