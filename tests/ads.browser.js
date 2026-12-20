@@ -18,11 +18,17 @@ async preview => {
     });
     const page = await context.newPage();
     const events = () => page.evaluate(() => window.dataLayer.filter(e => e.event === 'raben_quote_confirmed'));
+    await page.goto(base + '/?utm_source=instagram');
+    assert.equal(await page.getByRole('dialog').count(), 0);
+    assert.equal(loads, 0);
+    await page.goto(base + '/bookeasy/?gbraid=test-click');
+    await page.getByRole('dialog', {name:'ברוכים הבאים לראבן'}).waitFor();
+    assert.equal(loads, 0);
     await page.goto(base + '/?gclid=test-click#contact-room');
     assert.equal(loads, 0);
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({width, height: width < 400 ? 568 : 900});
-      const notice = page.getByRole('complementary', {name: 'בחירת הפרטיות שלכם'});
+      const notice = page.getByRole('dialog', {name: 'ברוכים הבאים לראבן'});
       const geometry = await notice.evaluate(box => {
         const rect = box.getBoundingClientRect();
         return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
@@ -32,15 +38,16 @@ async preview => {
       });
       assert(geometry.left >= 0 && geometry.right <= width && geometry.top >= 0);
       assert(geometry.bottom <= (width < 400 ? 568 : 900));
-      assert(geometry.bottom - geometry.top <= 124, "Consent should not cover too much of the page");
+      assert(geometry.bottom - geometry.top <= (width < 400 ? 536 : 868));
       assert.equal(geometry.buttons.length, 2);
       assert.equal(geometry.buttons[0].width, geometry.buttons[1].width);
       assert(geometry.buttons.every(b => b.height >= 44));
       assert(geometry.buttons[0].width >= 44);
-      assert.match(await notice.innerText(), /זה לא חובה/);
-      assert.equal(await notice.getByRole("link",{name:"הגדרות פרטיות"}).getAttribute("href"), "/privacy/#ads-settings");
+      assert.match(await notice.innerText(), /בלי שינוי בשימוש באתר/);
+      await page.waitForFunction(() => document.getElementById('raben-ads-dialog')?.contains(document.activeElement), null, {timeout: 2000});
+      assert.equal(await notice.getByRole("link",{name:"מה נמדד ואיך משנים את הבחירה?"}).getAttribute("href"), "/privacy/#ads-settings");
     }
-    await page.getByRole('button',{name:'לא, תודה',exact:true}).focus();
+    await page.getByRole('button',{name:'להמשיך בלי מדידה',exact:true}).focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('.raben-ads-notice').count(), 0);
     assert.equal(await page.evaluate(() => localStorage.getItem("raben-ads-consent-v1")), "denied");
@@ -121,11 +128,21 @@ async preview => {
     assert.deepEqual(await events(), [], 'Reload must not repeat the event');
     const loadsBeforeEnglish = loads;
     await page.evaluate(() => localStorage.removeItem('raben-ads-consent-v1'));
-    await page.goto(base + '/en/');
-    const englishNotice = page.getByRole('complementary', {name:'Your privacy choices'});
-    assert.match(await englishNotice.innerText(), /It’s optional/);
-    assert.equal(await englishNotice.getByRole('button', {name:'No, thanks', exact:true}).count(), 1);
+    await page.goto(base + '/en/?wbraid=test-click');
+    const englishNotice = page.getByRole('dialog', {name:'Welcome to RABEN'});
+    assert.match(await englishNotice.innerText(), /continue without measurement/i);
+    assert.equal(await englishNotice.getByRole('button', {name:'Continue without measurement', exact:true}).count(), 1);
+    await page.keyboard.press('Escape');
+    assert.equal(await englishNotice.count(), 0);
+    assert.equal(await page.evaluate(() => localStorage.getItem('raben-ads-consent-v1')), 'denied');
     assert.equal(loads, loadsBeforeEnglish);
+    await page.evaluate(() => localStorage.removeItem('raben-ads-consent-v1'));
+    await page.goto(base + '/?gclid=test-grant');
+    const beforeModalGrant = loads;
+    await page.getByRole('dialog').getByRole('button', {name:'לאפשר מדידה',exact:true}).click();
+    await page.waitForFunction(() => window.mockContainerLoaded);
+    assert.equal(loads, beforeModalGrant + 1);
+    assert.equal(await page.getByRole('dialog').count(), 0);
     return 'Consent, withdrawal, mock receipt and navigation checks passed';
   } finally { await context.close(); }
 }
