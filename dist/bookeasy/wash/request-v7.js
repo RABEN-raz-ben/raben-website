@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const scriptURL = document.currentScript.src;
   const $ = (id) => document.getElementById(id);
   const settings = window.RabenBusinessConfig;
   const { profile, serviceLabel } = settings;
@@ -11,7 +12,7 @@
   function icon(name) {
     // Only known catalog keys or local icon names are used here. Business copy
     // is always assigned with textContent.
-    return '<svg class="icon" aria-hidden="true"><use href="wash-icons.svg#' + name + '"/></svg>';
+    return '<svg class="icon" aria-hidden="true"><use href="/bookeasy/wash/wash-icons.svg#' + name + '"/></svg>';
   }
 
   settings.applyBrand(document.querySelector(".brand"));
@@ -38,7 +39,7 @@
   let comparing = false;
   const setInquiry = window.RabenInquiry.init({ root: $("inquiry"), profile });
   const serviceTerms = (key) => booking.terms ? booking.terms(key) : settings.serviceTerms(key, car.value);
-  const url = (path) => window.localAsset?.(path) || path;
+  const url = (path) => window.localAsset?.(path) || new URL(path, scriptURL).href;
 
   function describePhoto(amount) {
     const key = stage.dataset.step;

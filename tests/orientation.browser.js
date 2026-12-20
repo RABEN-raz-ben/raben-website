@@ -116,10 +116,11 @@ async preview => {
         for (const meta of document.querySelectorAll('meta[name="description"],meta[property^="og:"]')) content.push(meta.content);
         await document.fonts.ready;
         const heading = document.querySelector('h1');
+        const font = location.pathname === '/bookeasy/' ? 'Heebo' : 'Assistant';
         return {
           rtl: document.documentElement.lang === 'he' && document.documentElement.dir === 'rtl',
-          font: heading && getComputedStyle(heading).fontFamily.includes('Assistant') &&
-            [...document.fonts].some(face => face.family.includes('Assistant') && face.status === 'loaded'),
+          font: heading && getComputedStyle(heading).fontFamily.includes(font) &&
+            [...document.fonts].some(face => face.family.includes(font) && face.status === 'loaded'),
           brand: /RABEN/.test(content.join(' ')) && !/ראבאן|רייבן/.test(content.join(' ')) &&
             (location.pathname !== '/' || /ראבן/.test(document.querySelector('.about-inner').innerText)),
           photos: !document.querySelector('img[src*="/office/"],source[srcset*="/office/"],meta[content*="/assets/office/"]'),
