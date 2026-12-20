@@ -243,100 +243,56 @@
   font-family: var(--studio-font);
 }
 
-/* BookEasy landing: short, once-only motion tied to the content. */
-@keyframes bookeasy-settle {
-  from { opacity: .42; transform: translateY(10px); }
+/* BookEasy landing: one calm entrance per group, never a loop. */
+@keyframes bookeasy-soft-enter {
+  from { opacity: .86; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes bookeasy-slot-confirm {
-  0% { opacity: .55; transform: translateY(4px); outline-color: transparent; }
-  55% { opacity: 1; transform: translateY(0); outline-color: #81a9db; }
-  100% { opacity: 1; transform: translateY(0); outline-color: transparent; }
+@keyframes bookeasy-soft-fade {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}
+@keyframes bookeasy-soft-ring {
+  0%, 100% { outline-color: transparent; }
+  40% { outline-color: #9ab9e0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bookeasy-landing .surface-preview { animation: none; }
-  .bookeasy-landing .bookeasy-arrived:is(.plan,.steps li,.surface-preview) {
-    animation: bookeasy-settle 430ms var(--ease) both;
+  .bookeasy-landing {
+    --bookeasy-motion-ease: cubic-bezier(.4, 0, .2, 1);
   }
-  .bookeasy-landing .bookeasy-arrived .slot {
-    animation: bookeasy-settle 370ms var(--ease) both;
-  }
-  .bookeasy-landing .bookeasy-arrived .slot:nth-child(2) { animation-delay: 55ms; }
-  .bookeasy-landing .bookeasy-arrived .slot:nth-child(3) { animation-delay: 115ms; }
-  .bookeasy-landing .bookeasy-arrived .slot:nth-child(4) { animation-delay: 175ms; }
-  .bookeasy-landing .bookeasy-arrived .slot.selected {
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    animation: bookeasy-slot-confirm 520ms var(--ease) 340ms both;
-  }
-  .bookeasy-landing .bookeasy-arrived .preview-note {
-    animation: bookeasy-settle 260ms var(--ease) 540ms both;
-  }
-  .bookeasy-landing .common details[open] > p {
-    animation: bookeasy-settle 220ms var(--ease);
-  }
-}
-
-/* Use a distinct motion cue in each area, with no continuous loops. */
-@keyframes bookeasy-hero-wash {
-  from { opacity: .3; transform: scale(.84) translateX(-5%); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes bookeasy-illustration-in {
-  from { opacity: .4; transform: translateX(-7px) rotate(-13deg) scale(.78); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes bookeasy-step-edge {
-  from { transform: scaleY(.18); opacity: .1; }
-  to { transform: scaleY(1); opacity: .8; }
-}
-@media (prefers-reduced-motion: no-preference) {
   .bookeasy-landing .hero-stage::before {
     background: radial-gradient(ellipse at 18% 38%, #dfeafd 0, transparent 57%),
                 linear-gradient(180deg, #f0f6ff, #f8fafc);
-    animation: bookeasy-hero-wash 1100ms var(--ease) both;
   }
-  .bookeasy-landing .hero :is(.kicker,.lede,.offer,.lock-copy,.actions,.quiet) {
-    animation: bookeasy-settle 440ms var(--ease) both;
+  /* The shared CSS still serves other pages; avoid overlapping movements here. */
+  .bookeasy-landing :is(.hero h1,.features h2,.surface-preview) { animation: none; }
+  .bookeasy-landing .hero > div:first-child {
+    animation: bookeasy-soft-fade 1000ms var(--bookeasy-motion-ease) both;
   }
-  .bookeasy-landing .hero .lede { animation-delay: 95ms; }
-  .bookeasy-landing .hero :is(.offer,.lock-copy) { animation-delay: 170ms; }
-  .bookeasy-landing .hero :is(.actions,.quiet) { animation-delay: 230ms; }
-  .bookeasy-landing .bookeasy-arrived:is(.plan-intro,.plan-shortcuts,.common details,.footer) {
-    animation: bookeasy-settle 430ms var(--ease) both;
+  .bookeasy-landing .bookeasy-arrived:is(.surface-preview,.plan,.steps li) {
+    animation: bookeasy-soft-enter 950ms var(--bookeasy-motion-ease) both;
   }
-  .bookeasy-landing .plan.bookeasy-arrived .plan-art {
-    animation: bookeasy-illustration-in 660ms var(--ease) 110ms both;
+  .bookeasy-landing .bookeasy-arrived .slot.selected {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    animation: bookeasy-soft-ring 1250ms var(--bookeasy-motion-ease) 250ms both;
   }
-  .bookeasy-landing .plan.bookeasy-arrived .plan-actions {
-    animation: bookeasy-settle 370ms var(--ease) 150ms both;
-  }
-  .bookeasy-landing .steps li { position: relative; }
-  .bookeasy-landing .steps li.bookeasy-arrived::after {
-    content: "";
-    position: absolute;
-    inset-block: .7rem;
-    inset-inline-start: 0;
-    width: 3px;
-    border-radius: 9px;
-    background-color: #82a8d9;
-    transform-origin: top;
-    pointer-events: none;
-    animation: bookeasy-step-edge 550ms var(--ease) both;
-  }
-  .bookeasy-landing :is(.plan,.common summary,.plan-shortcuts a) {
-    transition: background-color 180ms var(--ease), box-shadow 180ms var(--ease), translate 180ms var(--ease);
-  }
-  .bookeasy-landing .button:active { transform: scale(.98); }
   .bookeasy-landing .common details[open] > p {
-    animation: bookeasy-settle 300ms var(--ease);
+    animation: bookeasy-soft-fade 650ms var(--bookeasy-motion-ease);
+  }
+  .bookeasy-landing .button {
+    transition: box-shadow 300ms var(--bookeasy-motion-ease), filter 300ms var(--bookeasy-motion-ease);
+  }
+  .bookeasy-landing .button:hover:not(:disabled) { transform: none; filter: none; }
+  .bookeasy-landing :is(.plan,.common summary,.plan-shortcuts a) {
+    transition: background-color 300ms var(--bookeasy-motion-ease), box-shadow 300ms var(--bookeasy-motion-ease);
   }
   @media (hover: hover) and (pointer: fine) {
-    .bookeasy-landing .plan:is(:hover,:focus-within) {
-      translate: 0 -4px;
-      box-shadow: 0 16px 32px #26354b19;
-    }
-    .bookeasy-landing .plan-shortcuts a:hover { translate: 0 -2px; background: #e1ecfb; }
+    .bookeasy-landing .plan:is(:hover,:focus-within) { box-shadow: 0 16px 32px #26354b19; }
+    .bookeasy-landing .plan-shortcuts a:hover { background: #e1ecfb; }
     .bookeasy-landing .common summary:hover { background: #edf3fb; }
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookeasy-landing .hero-stage::before { background: radial-gradient(ellipse at 18% 38%, #dfeafd 0, transparent 57%),linear-gradient(180deg,#f0f6ff,#f8fafc); }
 }

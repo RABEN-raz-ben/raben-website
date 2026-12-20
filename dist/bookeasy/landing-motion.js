@@ -11,6 +11,6 @@
     }
   }, {threshold: .18});
 
-  document.querySelectorAll('.hero .surface-preview, .plan, .plan-intro, .plan-shortcuts, .steps li, .common details, .footer')
+  document.querySelectorAll('.hero .surface-preview, .plan, .steps li')
     .forEach((element) => observer.observe(element));
 })();
