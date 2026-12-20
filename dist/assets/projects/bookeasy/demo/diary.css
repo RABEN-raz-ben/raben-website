@@ -1,0 +1,62 @@
+.studio-nav,.studio-nav button,#studio-diary header,.diary-date,.diary-date label,.diary-filter{
+  display:flex;align-items:center;gap:.6rem
+}
+.studio-nav{justify-content:space-between;padding-block:.55rem;color:#273530;font-size:.92rem}
+body:has(#studio-diary){background:#fcf8f1}
+.studio-nav button,#studio-diary button{
+  background:white;color:inherit;border:1px solid #d5dadd;border-radius:9px;
+  padding:.45rem .8rem;min-height:42px;cursor:pointer;font:inherit
+}
+.studio-nav button{font-weight:800}
+body:has(#studio-diary[open]){overflow:hidden}
+#studio-diary{
+  color-scheme:light;margin:auto;width:min(820px,96vw);max-height:94dvh;overflow:auto;
+  overscroll-behavior:contain;border:0;border-radius:18px;color:#1c252e;background:white;
+  padding:0;box-shadow:0 24px 90px #0004;line-height:1.4;font-variant-numeric:tabular-nums
+}
+#studio-diary::backdrop{background:#18222b80;backdrop-filter:blur(5px)}
+#studio-diary header,.diary-body{padding:18px clamp(16px,3vw,32px)}
+#studio-diary header{position:sticky;top:0;background:white;border-bottom:1px solid #e1e6eb;z-index:1}
+#studio-diary header img{filter:grayscale(1)}
+#studio-diary header button{margin-inline-start:auto;border:0;font-size:1.1rem}
+#studio-diary button:hover,.studio-nav button:hover{background:#eff2f4}
+#studio-diary button:disabled{opacity:.4;cursor:default}
+#studio-diary :is(h2,b){font-weight:800}
+#studio-diary h2{font-size:1.3rem}
+#studio-diary :is(small,p){display:block;font-size:.84rem;color:#566371}
+.diary-date{justify-content:center}
+.diary-date label{position:relative;justify-content:center;font-size:1.17rem;min-height:44px}
+.diary-date input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#studio-diary .diary-date button{font-size:1.15rem;padding:0;width:42px;flex:none}
+#studio-diary output{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;background:#f6f7f9;border-radius:10px;padding:12px 0}
+#studio-diary output span{text-align:center;color:#566371;font-size:.88rem}
+#studio-diary output span+span{border-inline-start:1px solid #dce1e6}
+#studio-diary output b{display:block;font-size:1.45rem;color:#1c252e}
+.diary-filter{gap:1.2rem}
+#studio-diary .diary-filter button{border:0;border-bottom:3px solid transparent;border-radius:0;color:#566371;padding-inline:.25rem}
+#studio-diary .diary-filter [aria-pressed=true]{color:#1c252e;font-weight:800;border-color:#202e3a}
+#studio-diary table{width:100%;border-collapse:collapse;text-align:start;margin-bottom:14px}
+#studio-diary :is(td,th){text-align:start;padding:.74rem .8rem;border-bottom:1px solid #e5e9ed}
+#studio-diary th{color:#566371;font-size:.86rem;font-weight:400;background:#f6f7f9}
+#studio-diary tr>:last-child{text-align:end;white-space:nowrap}
+#studio-diary td:nth-child(2),#studio-diary time{font-weight:800}
+#studio-diary td small{display:none}
+#studio-diary .mine{background:#edf2f6;box-shadow:inset -3px 0 #475c70}
+#studio-diary .gap{color:#647180}
+#studio-diary .gap td:nth-child(2){font-weight:400}
+#studio-diary button:focus-visible,.diary-date label:focus-within,.studio-nav :focus-visible{outline:2px solid #476985;outline-offset:2px}
+@media(max-width:600px){
+  #studio-diary header,.diary-body{padding:12px}
+  #studio-diary .diary-date label{font-size:.95rem;gap:.3rem;flex:1}
+  #studio-diary .diary-date{gap:3px}
+  #studio-diary output{margin:10px 0;padding:8px 0}
+  #studio-diary output b{font-size:1.2rem}
+  #studio-diary output span,.diary-filter{font-size:.83rem}
+  .diary-filter{gap:.85rem}
+  #studio-diary tr>:is(:nth-child(3),:nth-child(4)){display:none}
+  #studio-diary td small{display:block;font-size:.78rem;font-weight:400}
+  #studio-diary :is(td,th){padding:.52rem .38rem;font-size:.9rem}
+  #studio-diary td:first-child{width:3.6rem}
+  #studio-diary td:last-child{width:4rem}
+  .studio-nav{font-size:.84rem}
+}

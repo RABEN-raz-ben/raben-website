@@ -34,6 +34,49 @@
     const parts = container.querySelector(".day-parts");
     const choice = document.getElementById("time-choice");
     const days = new Map();
+    const full = new Map();
+    const waiting = new Set();
+    const released = new Set();
+    const wait = container.querySelector('#wash-wait');
+
+    function renderWait() {
+      if (!wait) return;
+      wait.replaceChildren();
+      wait.hidden = !full.has(day) && (!released.has(day) || value != null);
+      if (wait.hidden) return;
+      if (!full.has(day)) {
+        wait.textContent = 'התפנה תור! בחרו את השעה למטה';
+        return;
+      }
+      const joined = waiting.has(day);
+      const label = document.createElement('strong');
+      label.textContent = joined ? 'הצטרפת לרשימת ההמתנה' : 'הכול תפוס';
+      wait.append(label);
+      function action(title, handler) {
+        const control = document.createElement('button');
+        control.type = 'button';
+        control.textContent = title;
+        control.onclick = handler;
+        wait.append(control);
+      }
+      if (joined) action('הדמיית ביטול', () => {
+        waiting.delete(day);
+        released.add(day);
+        days.set(day, [full.get(day)]);
+        full.delete(day);
+        renderDays();
+        renderHours();
+        changed();
+        hours.querySelector('button')?.focus({preventScroll:true});
+      });
+      action(joined ? 'יציאה מהרשימה' : 'לרשימת ההמתנה', () => {
+        if (joined) waiting.delete(day);
+        else waiting.add(day);
+        renderWait();
+        showChoice();
+        wait.querySelector('button')?.focus({preventScroll:true});
+      });
+    }
     let dates = [], months = [], month = "", day = "", value;
     let expanded = false, period = 1, offset = 0;
 
@@ -42,14 +85,15 @@
     }
 
     function showChoice() {
-      choice.textContent = value == null ? "בחרו שעה להמשך" :
+      choice.textContent = full.has(day) ? (waiting.has(day) ? 'ברשימת ההמתנה' : 'אין שעות פנויות') : value == null ? "בחרו שעה להמשך" :
         dateLabel.format(value) + " · " + hours.querySelector('[aria-pressed="true"]').textContent;
       choice.classList.toggle("chosen", value != null);
     }
 
     function renderHours() {
       const starts = days.get(day) || [];
-      hourTitle.textContent = starts.length ? dateLabel.format(starts[0]) : "";
+      renderWait();
+      hourTitle.textContent = day ? dateLabel.format(new Date(day + 'T12:00Z')) : '';
       const groups = new Map();
       const labels = starts.map(start => timeLabel.format(start));
       const format = new Set(labels).size === labels.length ? timeLabel : timeWithOffset;
@@ -75,13 +119,14 @@
       const at = new Date(key + "T12:00Z");
       const count = days.get(key)?.length || 0;
       const el = button("calendar-day", key, at.getUTCDate(), key === day);
-      el.disabled = !count;
-      el.setAttribute("aria-label", dateLabel.format(at) + (count ? "" : " · אין מועדים"));
+      el.disabled = !count && !full.has(key);
+      el.classList.toggle('day-full', full.has(key));
+      el.setAttribute("aria-label", dateLabel.format(at) + (count ? "" : full.has(key) ? " · הכול תפוס" : " · אין מועדים"));
       if (compact) {
         const name = document.createElement("span");
         name.textContent = weekdays[at.getUTCDay()];
         const small = document.createElement("small");
-        small.textContent = shortMonth.format(at);
+        small.textContent = full.has(key) ? 'תפוס' : shortMonth.format(at);
         el.prepend(name);
         el.append(small);
       }
@@ -161,6 +206,7 @@
       const el = event.target.closest("button");
       if (!el) return;
       value = Number(el.dataset.value);
+      if (wait) wait.hidden = true;
       for (const time of hours.children) time.setAttribute("aria-pressed", String(time === el));
       showChoice();
       changed();
@@ -168,13 +214,16 @@
 
     return {
       get value() { return value; },
+      get fullDay() { return full.has(day); },
       focus() { hours.querySelector("button")?.focus(); },
       update(slots) {
         days.clear();
-        for (const {start} of slots) {
+        full.clear();
+        for (const {start, demoFull} of slots) {
           const key = dayKey.format(start);
           if (!days.has(key)) days.set(key, []);
-          days.get(key).push(start);
+          if (demoFull && !released.has(key)) full.set(key, start);
+          else days.get(key).push(start);
         }
         dates = [...days.keys()];
         months = [...new Set(dates.map(key => key.slice(0, 7)))];
