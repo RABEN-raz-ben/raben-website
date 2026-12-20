@@ -5,16 +5,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#0D1014">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#090F17">
+<link rel="icon" href="wash-mark.svg">
 <title>Demo Wash | בקשת תור לטיפול ברכב</title>
 <meta name="description" content="בחרו טיפולים לרכב והכינו בקשת תור.">
+<link rel="preload" as="image" href="detailing.webp">
 <link rel="preload" href="rubik-v4.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="showroom.css">
 <link rel="stylesheet" href="comparison.css">
 <link rel="stylesheet" href="request-v7.css?v=cinema">
 <link rel="stylesheet" href="booking.css?v=planner">
-<script src="business-config.js?v=demo-wash" defer></script>
+<link rel="stylesheet" href="signature.css">
+<script src="business-config.js?v=signature-1" defer></script>
 <script src="inquiry.js" defer></script>
 <script src="treatments.js?v=cinema" defer></script>
 <script src="comparison.js?v=cinema" defer></script>
@@ -25,8 +27,8 @@
 <script src="request-v7.js?v=cinema" defer></script>
 </head>
 <body>
-<div style="padding:.75rem;text-align:center" dir="rtl">
-<a href="/bookeasy/#premium">חזרה ל־BookEasy Premium</a> · הדגמה בלבד, בחירת מועד אינה יוצרת תור
+<div class="wash-notice">
+<a href="/bookeasy/#premium">חזרה ל־BookEasy Premium</a> <span>הדגמה בלבד · בחירת מועד אינה יוצרת תור</span>
 </div>
 <a class="skip" href="#services">דילוג לבחירת טיפולים</a>
 <header class="mast">
@@ -41,6 +43,14 @@
 <main id="top">
   <h1 class="sr" id="app-title">בחירת רכב, טיפולים ובקשת תור</h1>
   <p class="demo-badge" id="demo-badge" hidden>מצב דוגמה · מועדים להמחשה</p>
+  <section class="wash-cover" aria-labelledby="wash-heading">
+    <div class="wash-copy">
+      <p class="signature" lang="en" dir="ltr">PREMIUM DETAILING</p>
+      <h2 id="wash-heading">שטיפה ודיטיילינג <span>עד הפרט האחרון</span></h2>
+      <p>בחרו את הרכב שלכם, צפו בתוצאה לפני ואחרי ובחרו מועד לטיפול.</p>
+      <a href="#viewer-home">לבחירת הרכב <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
   <div class="selector">
     <div id="viewer-home">
       <section class="viewer" aria-label="בחירת רכב והמחשת טיפול">

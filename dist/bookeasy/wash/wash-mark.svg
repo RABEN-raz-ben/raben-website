@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 68" fill="none">
+  <title>Demo Wash</title>
+  <defs><linearGradient id="gold" x2=".9" y2="1"><stop stop-color="#fff0c6"/><stop offset="1" stop-color="#d1a04b"/></linearGradient></defs>
+  <g stroke="url(#gold)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M5 37 15 32 29 18Q33 14 39 14H52Q57 14 63 21L72 31 86 37 83 47 74 49M14 49 8 47M18 37 32 41M74 37 60 41M28 29H61"/>
+    <path d="M12 58Q26 50 45 57T80 56"/>
+  </g>
+  <path fill="#ffe6ae" d="m74 0 3 10 10 3-10 3-3 10-3-10-10-3 10-3zM16 7l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+</svg>
