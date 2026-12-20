@@ -62,3 +62,27 @@
   @keyframes wash-intro{from{opacity:.35;transform:translateY(10px)}}
   @keyframes wash-line{from{transform:scaleX(0)}}
 }
+
+#date-list .day-full:not([aria-pressed=true]){background:transparent;border-style:dashed;border-color:var(--edge)}
+#date-list .day-full:not([aria-pressed=true]) small{color:var(--accent)}
+#date-list.monthly .day-full{text-decoration:underline dotted;text-underline-offset:4px}
+#wash-wait{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;padding:1rem;background:var(--wash);border-radius:14px}
+#wash-wait strong{flex:1 0 100%;font-weight:500}
+#wash-wait button{min-height:44px;border:1px solid var(--accent);padding:.5rem .8rem;color:var(--accent);border-radius:2rem}
+#wash-wait button:first-of-type{background:var(--accent);color:var(--paper);font-weight:600}
+#appointment-form:has(.day-full[aria-pressed=true]) .booking-details{display:none}
+#appointment-form:has(.day-full[aria-pressed=true]) #slot-field{grid-column:1/-1;max-width:42rem;width:100%;margin-inline:auto}
+#handoff [hidden],#wash-wait[hidden],#handoff:has(#wash-summary:not([hidden])) .handoff-actions{display:none}
+#handoff:has(#wash-summary:not([hidden])){background:linear-gradient(120deg,#101923,#1b212a);border-color:#d5b77d66}
+#wash-summary:focus{outline:none}
+#wash-summary h3::before{display:none}
+#wash-summary h3{font-size:1.22rem;margin:0 0 .45rem}
+.summary-date,.summary-line{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.summary-date{padding-bottom:1rem}
+.summary-date time{font-size:clamp(1.55rem,5vw,2.25rem);font-weight:600;color:var(--accent)}
+.summary-line{padding-top:.9rem;margin-top:.2rem;border-top:1px solid var(--line);align-items:baseline}
+.summary-line+.summary-line{margin-top:.9rem}
+.summary-line span,#wash-date{color:#c6d0dc;font-size:.94rem}
+.summary-line strong,.summary-line ul{font-weight:500;text-align:end;list-style:none;padding:0}
+.summary-line li+li{margin-top:.35rem}
+#handoff #request-status:empty{margin:0}

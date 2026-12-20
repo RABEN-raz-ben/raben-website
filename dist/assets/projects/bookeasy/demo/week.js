@@ -2,6 +2,9 @@
   const firstWeek = '2030-02-03';
   const times = ['09:00', '10:30', '14:00'];
   const bookings = new Map();
+  const waiting = new Set();
+  const released = new Set();
+  const clients = ['נדב', 'רועי', 'עידן'];
   const dayNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
   const range = new Intl.DateTimeFormat('he-IL', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
@@ -12,7 +15,11 @@
     return start.toISOString().slice(0, 10);
   }
   function booked(date, time) {
-    return bookings.get(date + 'T' + time);
+    const confirmed = bookings.get(date + 'T' + time);
+    if (confirmed) return confirmed;
+    if (![1, 4].includes(new Date(date).getUTCDay())) return;
+    if (released.has(date) && time === '10:30') return;
+    return {client: clients[times.indexOf(time)], name:'תספורת גבר', durationMinutes:45, price:90};
   }
   document.addEventListener('studio:confirmed', ({ detail }) => {
     bookings.set(detail.date + 'T' + detail.startTime, detail);
@@ -20,8 +27,30 @@
 
   // The customer and manager views share the same in-memory demo calendar.
   window.studioCalendar = {
-    firstWeek, times, booked,
-    Week({ createElement: h, start, onWeek, selected, choose }) {
+    firstWeek, times, booked, waiting,
+    Week({ createElement: h, useState, start, onWeek, selected, choose }) {
+      const [, redraw] = useState(0);
+      function waitPanel(date) {
+        const joined = waiting.has(date);
+        const canCancel = booked(date, '10:30')?.client;
+        function action(text, change) {
+          return h('button', {type:'button', onClick: () => {
+            change();
+            redraw(n => n + 1);
+          }}, text);
+        }
+        return h('div', {className:'week-full', 'aria-live':'polite'},
+          h('span', null, joined ? 'הצטרפת לרשימת ההמתנה' : 'הכול תפוס'),
+          !joined ? action('לרשימת ההמתנה', () => { choose(null); waiting.add(date); }) :
+          h('div', null,
+            canCancel && action('הדמיית ביטול', () => {
+              released.add(date);
+              waiting.delete(date);
+            }),
+            action('יציאה מהרשימה', () => waiting.delete(date))
+          )
+        );
+      }
       const days = Array.from({length: 7}, (_, index) => shift(start, index));
       const label = range.formatRange(new Date(start), new Date(days[6])).replace(/\s*[–−-]\s*/, ' עד ');
       function navigation(direction, title, arrow) {
@@ -48,7 +77,9 @@
               key: time, type:'button', dir:'ltr', 'aria-label': name + ' ' + shortDate + ' בשעה ' + time,
               'aria-pressed': selected?.date === date && selected.startTime === time,
               onClick: () => choose({date, startTime: time})
-            }, time)) : h('span', {className:'week-full'}, 'אין תורים פנויים'));
+            }, time)) : waitPanel(date),
+            released.has(date) && available.length > 0 &&
+              h('span', {className:'week-released',role:'status'}, 'התפנה תור! לחצו על השעה לבחירה'));
         })
       );
     }

@@ -27,3 +27,10 @@
   #demo .soft-card:has(.studio-week){padding-inline:11px}
   .week-row{font-size:.84rem;grid-template-columns:46px repeat(3,minmax(0,1fr))}
 }
+
+.week-full{display:flex;align-items:center;justify-content:space-between;gap:.35rem;flex-wrap:wrap}
+.week-full button{padding:.4rem .6rem;background:#eff5f2;font-size:.86rem}
+.week-full div{display:flex;gap:.4rem;flex-wrap:wrap}
+.week-full div button:last-child{background:white;font-weight:400}
+.week-released{grid-column:3/-1;color:var(--primary);font-size:.86rem}
+@media(max-width:370px){.week-full button{font-size:.8rem;padding-inline:.35rem}}

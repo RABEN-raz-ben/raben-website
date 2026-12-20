@@ -44,13 +44,14 @@
       const date = new Date(base + i * 24 * hour);
       const weekday = date.getUTCDay();
       const serial = date.getTime() / (24 * hour);
-      if (demo && (weekday === 6 || serial % 11 === 0)) continue;
+      if (demo && weekday === 6) continue;
+      const demoFull = demo && i > 0 && (weekday === 1 || weekday === 3);
       const key = date.toISOString().slice(0, 10);
       const times = demo ? sample.filter((_, j) =>
         (weekday !== 5 || j < 4) && (serial + j) % 4 !== 0) : halfHours;
-      for (const time of times) {
+      for (const time of demoFull ? ["10:30"] : times) {
         const matches = preferenceTimes(key, time);
-        if (matches.length === 1 && matches[0] > now) choices.push({start: matches[0]});
+        if (matches.length === 1 && matches[0] > now) choices.push({start: matches[0], demoFull});
       }
     }
     return choices;
@@ -438,7 +439,7 @@
         calendar.update([]);
       }
       const next = selected.length && (demo || preference) ? calendarChoices(now, demo) : verified;
-      if (slots.length !== next.length || slots.some((slot, index) => slot.start !== next[index].start)) {
+      if (slots.length !== next.length || slots.some((slot, index) => slot.start !== next[index].start || slot.demoFull !== next[index].demoFull)) {
         slots = next;
         calendar.update(slots);
       }
@@ -450,8 +451,8 @@
       callback.disabled = fixed || !allowCallback;
       preferred.disabled = fixed || !canPrefer;
       preferred.parentElement.hidden = !canPrefer;
-      $("calendar-title").textContent = demo ? "יומן תורים לדוגמה" : fixed ? "בחירת מועד" : "תיאום מועד";
-      const note = demo ? "בחרו יום ושעה. המועדים להמחשה בלבד."
+      $("calendar-title").textContent = fixed ? "בחירת מועד" : "תיאום מועד";
+      const note = demo ? "בחרו יום ושעה"
         : fixed ? "בחרו יום ושעה. התור כפוף לאישור העסק."
         : !enabled ? "כרגע אין מועדים מתאימים לבקשה זו."
         : preference ? "בחרו מועד מועדף. הזמינות תיבדק מול העסק."
@@ -459,8 +460,8 @@
       if ($("timing-note").textContent !== note) $("timing-note").textContent = note;
       $("vehicle-field").hidden = !enabled || vehicle.options.length <= 1;
       $("contact-fields").hidden = name.disabled = phone.disabled = demo || !enabled;
-      prepare.disabled = !selected.length || !enabled;
-      prepare.textContent = demo ? "הצגת סיכום לדוגמה" : "הכנת בקשת תור";
+      prepare.disabled = !selected.length || !enabled || calendar.fullDay;
+      prepare.textContent = demo ? "הצגת סיכום" : "הכנת בקשת תור";
 
       // Recheck on expiry, on return from a background tab and before any handoff.
       clearTimeout(timer);
@@ -483,7 +484,8 @@
       invalidate();
       schedule = undefined;
       $("demo-badge").hidden = !demo;
-      $("draft-note").textContent = demo ? "בדוגמה הזו לא נשלחת בקשה ולא נשמר תור."
+      $("draft-note").hidden = demo;
+      $("draft-note").textContent = demo ? ""
         : "הכינו סיכום להעברה לעסק. התור ייקבע רק לאחר אישור העסק.";
       demoSwitch.setAttribute("aria-pressed", String(demo));
       demoSwitch.textContent = demo ? "לתיאום מול העסק" : "הצגת מועדי דוגמה";
@@ -494,23 +496,40 @@
         contact.href = profile.contact.href;
         contact.textContent = profile.contact.label + " (בלשונית חדשה)";
       }
-      $("summary-title").textContent = demo ? "סיכום לדוגמה" : "סיכום הבקשה להעתקה";
-      $("handoff-note").textContent = demo ? "הסיכום להמחשה בלבד."
+      $("summary-title").hidden = summary.hidden = $("handoff-note").hidden = demo;
+      $("wash-summary").hidden = !demo;
+      $("summary-title").textContent = "סיכום הבקשה להעתקה";
+      $("handoff-note").textContent = demo ? ""
         : contact.hidden ? "הבקשה מוכנה להעתקה. יש להעביר אותה לעסק כדי לתאם תור."
         : "הבקשה טרם נשלחה. העתיקו את הסיכום, הדביקו אותו בטופס ושלחו שם.";
       refresh();
+    }
+
+    function showDemoSummary(start) {
+      const {serviceLabel, serviceTerms} = window.RabenBusinessConfig;
+      $("wash-date").textContent = new Intl.DateTimeFormat("he-IL", {
+        ...zone, weekday: "long", day: "numeric", month: "long"
+      }).format(start);
+      $("wash-hour").textContent = clock.format(start);
+      $("wash-hour").dateTime = new Date(start).toISOString();
+      $("wash-car").textContent = vehicle.selectedOptions[0].text;
+      $("wash-treatments").replaceChildren(...selected.map(key => {
+        const item = document.createElement("li");
+        item.textContent = [serviceLabel(key), serviceTerms(key, vehicle.value)].filter(Boolean).join(" · ");
+        return item;
+      }));
     }
 
     function requestText(start) {
       const {serviceLabel, serviceTerms} = window.RabenBusinessConfig;
       const services = selected.map(key => "• " + [serviceLabel(key), serviceTerms(key,vehicle.value)].filter(Boolean).join(" · "));
       return [
-        (demo ? "בקשת תור לדוגמה" : "בקשת תור") + " · " + profile.name,
+        "בקשת תור" + " · " + profile.name,
         vehicle.value && "סוג רכב: " + vehicle.selectedOptions[0].text,
         "טיפולים מבוקשים:",
         ...services,
-        start ? (demo ? "מועד לדוגמה: " : schedule === "preference" ? "מועד מועדף: " : "המועד שנבחר: ") +
-                slotLabel.format(start) + (demo ? " (שעון ישראל, להמחשה בלבד)" : " (שעון ישראל, כפוף לאישור)")
+        start ? (schedule === "preference" ? "מועד מועדף: " : "המועד שנבחר: ") +
+                slotLabel.format(start) + " (שעון ישראל, כפוף לאישור)"
               : "אשמח שתחזרו אליי לתיאום מועד.",
         ...(!demo ? ["שם: " + name.value.trim(), "טלפון לחזרה: " + phone.value.trim()] : []),
       ].filter(Boolean).join("\n");
@@ -537,11 +556,16 @@
         if (!validPhone(phone.value.trim())) return fail("הזינו מספר טלפון תקין, כולל קידומת.", phone);
       }
       draft = {start, lastOpen: -Infinity};
-      summary.value = requestText(start);
       $("handoff").hidden = false;
-      summary.style.height = "auto";
-      summary.style.height = summary.scrollHeight + 2 + "px";
-      summary.focus({preventScroll: true});
+      if (demo) {
+        showDemoSummary(start);
+        $("wash-summary").focus({preventScroll: true});
+      } else {
+        summary.value = requestText(start);
+        summary.style.height = "auto";
+        summary.style.height = summary.scrollHeight + 2 + "px";
+        summary.focus({preventScroll: true});
+      }
       $("handoff").scrollIntoView({block: "nearest"});
       refresh();
     }
@@ -581,7 +605,10 @@
       schedule = undefined;
       refresh();
     });
-    $("slot-field").addEventListener("appointmentchange", invalidate);
+    $("slot-field").addEventListener("appointmentchange", () => {
+      invalidate();
+      refresh();
+    });
     demoSwitch.addEventListener("click", () => {
       if (demoOnly || !allowDemo) return;
       demo = !demo;

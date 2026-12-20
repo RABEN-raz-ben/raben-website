@@ -15,15 +15,15 @@
 <link rel="stylesheet" href="comparison.css">
 <link rel="stylesheet" href="request-v7.css?v=cinema">
 <link rel="stylesheet" href="booking.css?v=planner">
-<link rel="stylesheet" href="signature.css">
+<link rel="stylesheet" href="signature.css?v=wait1">
 <script src="business-config.js?v=signature-1" defer></script>
 <script src="inquiry.js" defer></script>
 <script src="treatments.js?v=cinema" defer></script>
 <script src="comparison.js?v=cinema" defer></script>
 <script src="wash-film.js?v=cinema" defer></script>
 <script src="request-stage-v7.js?v=cinema" defer></script>
-<script src="appointment-calendar.js?v=planner" defer></script>
-<script src="booking.js?v=planner" defer></script>
+<script src="appointment-calendar.js?v=wait1" defer></script>
+<script src="booking.js?v=wait1" defer></script>
 <script src="request-v7.js?v=cinema" defer></script>
 </head>
 <body>
@@ -175,6 +175,7 @@
             <span>שעון ישראל</span>
           </div>
           <div class="day-parts" role="group" aria-label="חלק ביום" hidden></div>
+          <div id="wash-wait" aria-live="polite" hidden></div>
           <div class="calendar-hours" role="group" aria-labelledby="hours-title"></div>
         </div>
         <button type="button" class="demo-switch" id="demo-switch" aria-pressed="false">הצגת מועדי דוגמה</button>
@@ -195,6 +196,11 @@
       </section>
     </form>
     <div id="handoff" hidden>
+      <div id="wash-summary" tabindex="-1" role="region" aria-label="סיכום הבחירה" hidden>
+        <div class="summary-date"><div><h3>סיכום הבחירה</h3><span id="wash-date"></span></div><time id="wash-hour" dir="ltr"></time></div>
+        <div class="summary-line"><span>רכב</span><strong id="wash-car"></strong></div>
+        <div class="summary-line"><span>טיפולים</span><ul id="wash-treatments"></ul></div>
+      </div>
       <label for="request-summary" id="summary-title">סיכום הבקשה</label>
       <textarea id="request-summary" rows="7" readonly aria-describedby="handoff-note"></textarea>
       <p id="handoff-note"></p>

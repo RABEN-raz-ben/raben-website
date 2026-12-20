@@ -32,12 +32,14 @@
     for (const time of window.studioCalendar.times) {
       const entry = window.studioCalendar.booked(date.value, time);
       slots.push(entry
-        ? [time, 'התור שלך', entry.name, entry.durationMinutes, entry.price, true]
+        ? [time, entry.client || 'התור שלך', entry.name, entry.durationMinutes, entry.price, !entry.client]
         : [time, 'שעה פנויה']);
     }
     const taken = slots.filter(row => row[4]);
     const amount = taken.reduce((sum, row) => sum + row[4], 0);
     summary.replaceChildren();
+    const hasWait = window.studioCalendar.waiting.has(date.value);
+    dialog.querySelector('[data-waiting]').hidden = !hasWait;
     for (const [label, value] of [['תורים', taken.length], ['שעות פנויות', slots.filter(row => row.length === 2).length], ['שווי התורים', amount + ' ₪']]) {
       const item = element('span', label);
       item.append(element('b', value));
@@ -47,6 +49,11 @@
     dialog.querySelector('[data-step="-1"]').disabled = date.value === date.min;
     recent.hidden = !booking || (active && !filter);
     list.replaceChildren();
+    if (filter === 'free' && !slots.some(row => row.length === 2)) {
+      const cell = list.insertRow().insertCell();
+      cell.colSpan = 5;
+      cell.textContent = 'אין שעות פנויות ביום זה';
+    }
     for (const [time, client, service, minutes, price, mine] of slots.sort(([a],[b]) => a.localeCompare(b))) {
       if ((filter === 'free' && minutes !== undefined) || (filter === 'booked' && !price)) continue;
       const row = list.insertRow();
