@@ -79,12 +79,53 @@ async preview => {
     const previous = loads;
     await page.goto(base + '/thank-you/');
     assert.equal(loads, previous);
+    async function fillBookEasy() {
+      await page.locator('#business-name').fill('Synthetic studio');
+      await page.locator('#contact-name').fill('Local QA');
+      await page.locator('#contact-email').fill('private@example.invalid');
+    }
+    async function submitBookEasy(state) {
+      await page.locator('#studio-contact button[type=submit]').click();
+      await page.locator('#mail-status[data-state=' + state + ']').waitFor();
+    }
+    await page.goto(base + '/bookeasy/join/?plan=premium');
+    await fillBookEasy();
+    await submitBookEasy('success');
+    assert.deepEqual(await events(), [], 'No quote event when consent is denied');
+    assert.equal(loads, previous);
+    await page.goto(base + '/privacy/');
+    await page.getByRole('button', {name:'לאפשר מדידה',exact:true}).click();
+    await page.waitForFunction(() => window.mockContainerLoaded);
+    await page.goto(base + '/bookeasy/join/?plan=basic');
+    await fillBookEasy();
+    await submitBookEasy('success');
+    assert.deepEqual(await events(), [], 'Basic signup is not a quote');
+    await page.goto(base + '/bookeasy/join/?plan=premium');
+    await fillBookEasy();
+    await page.locator('#studio-contact').evaluate(form => form.setAttribute('data-preview', ''));
+    await submitBookEasy('success');
+    assert.deepEqual(await events(), [], 'Preview is not a confirmed submission');
+    await page.locator('#studio-contact').evaluate(form => form.removeAttribute('data-preview'));
+    success = false;
+    await submitBookEasy('error');
+    assert.deepEqual(await events(), [], 'Failed Premium form is not counted');
+    success = true;
+    await submitBookEasy('success');
+    const premium = await events();
+    assert.equal(premium.length, 1);
+    assert.deepEqual(Object.keys(premium[0]).sort(), ['event','transaction_id']);
+    assert.match(premium[0].transaction_id,/^[0-9a-f-]{36}$/i);
+    assert.notEqual(premium[0].transaction_id, confirmed[0].transaction_id);
+    assert.equal(new URL(page.url()).pathname, '/bookeasy/join/');
+    await page.reload();
+    assert.deepEqual(await events(), [], 'Reload must not repeat the event');
+    const loadsBeforeEnglish = loads;
     await page.evaluate(() => localStorage.removeItem('raben-ads-consent-v1'));
     await page.goto(base + '/en/');
     const englishNotice = page.getByRole('complementary', {name:'Your privacy choices'});
     assert.match(await englishNotice.innerText(), /It’s optional/);
     assert.equal(await englishNotice.getByRole('button', {name:'No, thanks', exact:true}).count(), 1);
-    assert.equal(loads, previous);
+    assert.equal(loads, loadsBeforeEnglish);
     return 'Consent, withdrawal, mock receipt and navigation checks passed';
   } finally { await context.close(); }
 }

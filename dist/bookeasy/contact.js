@@ -137,6 +137,12 @@
       status.textContent = draftChanged
         ? "שירות הטפסים קיבל את הפנייה המקורית. השינויים שערכתם מאז נשארו בטופס."
         : "תודה! שירות הטפסים קיבל את הפנייה.";
+      if (!quote && payload.get("plan") === "premium") {
+        // Premium is a quote request. Keep the inline confirmation and the
+        // existing consent-gated event; Basic sign-up is not a quote.
+        try { window.rabenAds?.confirmed(crypto.randomUUID()); }
+        catch { /* Measurement must never affect a confirmed submission. */ }
+      }
       if (quote) {
         if (draftChanged) {
           const current = new FormData(form);
