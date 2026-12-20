@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Barber Studio</title>
+  <defs>
+    <path id="top" d="M25 80a55 55 0 0 1 110 0"/>
+    <path id="base" d="M15 80a65 65 0 0 0 130 0"/>
+  </defs>
+  <circle cx="80" cy="80" r="80" fill="#152723"/>
+  <g fill="none" stroke="#ecc58a">
+    <circle cx="80" cy="80" r="76" stroke-width="2"/>
+    <circle cx="80" cy="80" r="48"/>
+    <path d="M20 70v20m120-20v20" stroke-width="3"/>
+  </g>
+  <g fill="#ffe2af" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="middle" letter-spacing="4">
+    <text><textPath href="#top" startOffset="50%">BARBER</textPath></text>
+    <text><textPath href="#base" startOffset="50%">STUDIO</textPath></text>
+  </g>
+  <g fill="#f3cc91">
+    <path id="blade" d="M64 96 108 48Q111 60 99 69L68 100Z"/>
+    <use href="#blade" transform="translate(160 0) scale(-1 1)"/>
+    <path d="m80 43 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+  </g>
+  <g stroke="#f3cc91" stroke-width="5" fill="none">
+    <circle cx="59" cy="105" r="10"/><circle cx="101" cy="105" r="10"/>
+  </g>
+  <circle cx="80" cy="82" r="2.5" fill="#152723"/>
+</svg>
