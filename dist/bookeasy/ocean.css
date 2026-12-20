@@ -244,45 +244,16 @@
 }
 
 /* BookEasy landing: one calm entrance per group, never a loop. */
-@keyframes bookeasy-soft-enter {
-  from { opacity: .57; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 @keyframes bookeasy-soft-fade {
   from { opacity: .68; }
   to { opacity: 1; }
-}
-@keyframes bookeasy-soft-ring {
-  0% { opacity: 0; transform: scale(.91); }
-  37% { opacity: .9; }
-  100% { opacity: 0; transform: scale(1.13); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .bookeasy-landing {
     --bookeasy-motion-ease: cubic-bezier(.4, 0, .2, 1);
   }
-  .bookeasy-landing .hero-stage::before {
-    background: radial-gradient(ellipse at 18% 38%, #dfeafd 0, transparent 57%),
-                linear-gradient(180deg, #f0f6ff, #f8fafc);
-  }
   /* The shared CSS still serves other pages; avoid overlapping movements here. */
   .bookeasy-landing :is(.hero h1,.features h2,.surface-preview) { animation: none; }
-  .bookeasy-landing .hero > div:first-child {
-    animation: bookeasy-soft-enter 1100ms var(--bookeasy-motion-ease) both;
-  }
-  .bookeasy-landing .bookeasy-arrived:is(.surface-preview,.plan,.steps li) {
-    animation: bookeasy-soft-enter 1080ms var(--bookeasy-motion-ease) both;
-  }
-  .bookeasy-landing .bookeasy-arrived .slot.selected { position: relative; }
-  .bookeasy-landing .bookeasy-arrived .slot.selected::after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border: 2px solid #679de1;
-    border-radius: inherit;
-    pointer-events: none;
-    animation: bookeasy-soft-ring 1250ms var(--bookeasy-motion-ease) 650ms both;
-  }
   .bookeasy-landing .common details[open] > p {
     animation: bookeasy-soft-fade 650ms var(--bookeasy-motion-ease);
   }
@@ -299,111 +270,97 @@
     .bookeasy-landing .common summary:hover { background: #edf3fb; }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bookeasy-landing .hero-stage::before { background: radial-gradient(ellipse at 18% 38%, #dfeafd 0, transparent 57%),linear-gradient(180deg,#f0f6ff,#f8fafc); }
-}
 
-/* Phone artwork stays in place with reduced motion and without JavaScript. */
-@media (max-width: 760px) {
-  .bookeasy-landing .hero-stage::before {
-    background: radial-gradient(ellipse at 2% 20%, #d7e6ff, transparent 45%),
-                radial-gradient(ellipse at 98% 60%, #e5e1ff, transparent 48%),
-                linear-gradient(#f4f8ff, #f8fafc);
-  }
-  .bookeasy-landing .hero .highlight {
-    position: relative;
-    display: inline-block;
-  }
-  .bookeasy-landing .highlight::after {
-    content: "";
-    position: absolute;
-    inset: 96% 0 auto;
-    height: .24em;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath fill='%2376b5fc' d='M239 8Q145 -7 3 6Q-2 7 2 11Q136 2 238 11Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  }
-  .bookeasy-landing .button:not(.button-secondary) {
-    background: linear-gradient(110deg, #214a91, #306ac0);
-    box-shadow: 0 5px 14px #285da326;
-  }
-  .bookeasy-landing .hero .surface-preview,
-  .bookeasy-landing .plans .plan {
-    box-shadow: 0 12px 28px #223e7212, 0 2px 5px #223e7208;
-  }
-  .bookeasy-landing .preview-note {
-    position: relative;
-    isolation: isolate;
-    padding-inline-start: 2rem;
-    color: var(--aqua);
-    font-weight: 700;
-  }
-  .bookeasy-landing .preview-note::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: .25rem;
-    top: calc(50% - .625rem);
-    width: 1.25rem;
-    height: 1.25rem;
-    border-radius: 50%;
-    background: var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / cover;
-  }
-  .bookeasy-landing .slot.selected { box-shadow: 0 3px 10px #285da342; }
-  .bookeasy-landing .plan-top {
-    isolation: isolate;
-    position: relative;
-    --tint: #dceaff;
-    --accent: var(--aqua);
-  }
-  .bookeasy-landing #premium .plan-top {
-    --tint: #f5dda3;
-    --accent: var(--blue);
-  }
-  .bookeasy-landing .plan-top::before {
-    content: "";
-    position: absolute;
-    inset: -.6rem -.55rem;
-    z-index: -1;
-    border-radius: 13px;
-    background: linear-gradient(110deg, var(--tint), transparent 110%);
-    border-inline-start: 4px solid var(--accent);
-  }
-  .bookeasy-landing #premium,
-  .bookeasy-landing .plan-shortcuts a:last-child {
-    --blue: #80530c;
-    --aqua: #926211;
-    --muted: #66563f;
-    --ink: #362817;
-    background: linear-gradient(120deg, #fff5dc, #fffdf8 55%, #fff8e9);
-    border-color: #dbbc78;
-  }
-  .bookeasy-landing #premium {
-    color: var(--ink);
-    box-shadow: 0 10px 26px #9465191c, inset 0 1px 0 #fff;
-  }
-  .bookeasy-landing #premium .plan-art [fill="#152c56"] { fill: #fffaeb; }
-  .bookeasy-landing #premium .plan-art [fill="#7baeff"] { fill: #e4b54e; stroke: #80530c; }
-  .bookeasy-landing #premium .plan-cost { border-color: #e8d6ac; }
-  .bookeasy-landing #premium .button {
-    color: #34220a;
-    border-color: #c29744;
-    background: linear-gradient(110deg, #dcad51, #ffe8aa 45%, #e6b959);
-    box-shadow: 0 4px 12px #885b131c;
-  }
-  .bookeasy-landing #premium .button-secondary {
-    color: var(--blue);
-    background: #fffdf8;
-    box-shadow: none;
-  }
+/* Shared landing artwork. The layout remains responsive. */
+.bookeasy-landing .hero-stage::before {
+  background: radial-gradient(ellipse at 2% 20%, #d7e6ff, transparent 45%),
+              radial-gradient(ellipse at 98% 60%, #e5e1ff, transparent 48%),
+              linear-gradient(#f4f8ff, #f8fafc);
 }
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  /* Avoid the shared entrance on the parent and the desktop ring. */
-  .bookeasy-landing .hero > div:first-child,
-  .bookeasy-landing .bookeasy-arrived:is(.surface-preview,.plan,.steps li) {
-    animation: none;
-  }
-  .bookeasy-landing .hero .slot.selected::after {
-    content: none;
-    animation: none;
-  }
+.bookeasy-landing .hero .highlight {
+  position: relative;
+  display: inline-block;
+}
+.bookeasy-landing .highlight::after {
+  content: "";
+  position: absolute;
+  inset: 96% 0 auto;
+  height: .24em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath fill='%2376b5fc' d='M239 8Q145 -7 3 6Q-2 7 2 11Q136 2 238 11Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.bookeasy-landing .button:not(.button-secondary) {
+  background: linear-gradient(110deg, #214a91, #306ac0);
+  box-shadow: 0 5px 14px #285da326;
+}
+.bookeasy-landing .hero .surface-preview,
+.bookeasy-landing .plans .plan {
+  box-shadow: 0 12px 28px #223e7212, 0 2px 5px #223e7208;
+}
+.bookeasy-landing .preview-note {
+  position: relative;
+  isolation: isolate;
+  padding-inline-start: 2rem;
+  color: var(--aqua);
+  font-weight: 700;
+}
+.bookeasy-landing .preview-note::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: .25rem;
+  top: calc(50% - .625rem);
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / cover;
+}
+.bookeasy-landing .slot.selected { box-shadow: 0 3px 10px #285da342; }
+.bookeasy-landing .plan-top {
+  isolation: isolate;
+  position: relative;
+  --tint: #dceaff;
+  --accent: var(--aqua);
+}
+.bookeasy-landing #premium .plan-top {
+  --tint: #f5dda3;
+  --accent: var(--blue);
+}
+.bookeasy-landing .plan-top::before {
+  content: "";
+  position: absolute;
+  inset: -.6rem -.55rem;
+  z-index: -1;
+  border-radius: 13px;
+  background: linear-gradient(110deg, var(--tint), transparent 110%);
+  border-inline-start: 4px solid var(--accent);
+}
+.bookeasy-landing #premium,
+.bookeasy-landing .plan-shortcuts a:last-child {
+  --blue: #80530c;
+  --aqua: #926211;
+  --muted: #66563f;
+  --ink: #362817;
+  background: linear-gradient(120deg, #fff5dc, #fffdf8 55%, #fff8e9);
+  border-color: #dbbc78;
+}
+.bookeasy-landing #premium {
+  color: var(--ink);
+  box-shadow: 0 10px 26px #9465191c, inset 0 1px 0 #fff;
+}
+.bookeasy-landing #premium .plan-art [fill="#152c56"] { fill: #fffaeb; }
+.bookeasy-landing #premium .plan-art [fill="#7baeff"] { fill: #e4b54e; stroke: #80530c; }
+.bookeasy-landing #premium .plan-cost { border-color: #e8d6ac; }
+.bookeasy-landing #premium .button {
+  color: #34220a;
+  border-color: #c29744;
+  background: linear-gradient(110deg, #dcad51, #ffe8aa 45%, #e6b959);
+  box-shadow: 0 4px 12px #885b131c;
+}
+.bookeasy-landing #premium .button-secondary {
+  color: var(--blue);
+  background: #fffdf8;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
   .bookeasy-landing .hero #heading {
     animation: bookeasy-intro 750ms cubic-bezier(.2,.7,.2,1) both;
   }
