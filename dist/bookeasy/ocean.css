@@ -303,21 +303,162 @@
   .bookeasy-landing .hero-stage::before { background: radial-gradient(ellipse at 18% 38%, #dfeafd 0, transparent 57%),linear-gradient(180deg,#f0f6ff,#f8fafc); }
 }
 
-/* On phones, time the motion to the actual scroll, not the page load. */
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .bookeasy-landing .bookeasy-arrived:is(.surface-preview,.plan,.steps li) {
-    animation: bookeasy-phone-enter 1150ms var(--bookeasy-motion-ease) both;
+/* Phone artwork stays in place with reduced motion and without JavaScript. */
+@media (max-width: 760px) {
+  .bookeasy-landing .hero-stage::before {
+    background: radial-gradient(ellipse at 2% 20%, #d7e6ff, transparent 45%),
+                radial-gradient(ellipse at 98% 60%, #e5e1ff, transparent 48%),
+                linear-gradient(#f4f8ff, #f8fafc);
   }
-  .bookeasy-landing .bookeasy-arrived .slot.selected::after {
-    border-color: #5087cc;
-    animation-duration: 1400ms;
-    animation-delay: 460ms;
+  .bookeasy-landing .hero .highlight {
+    position: relative;
+    display: inline-block;
   }
-  .bookeasy-landing .bookeasy-arrived .preview-note {
-    animation: bookeasy-soft-fade 800ms var(--bookeasy-motion-ease) 400ms both;
+  .bookeasy-landing .highlight::after {
+    content: "";
+    position: absolute;
+    inset: 96% 0 auto;
+    height: .24em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath fill='%2376b5fc' d='M239 8Q145 -7 3 6Q-2 7 2 11Q136 2 238 11Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .bookeasy-landing .button:not(.button-secondary) {
+    background: linear-gradient(110deg, #214a91, #306ac0);
+    box-shadow: 0 5px 14px #285da326;
+  }
+  .bookeasy-landing .hero .surface-preview,
+  .bookeasy-landing .plans .plan {
+    box-shadow: 0 12px 28px #223e7212, 0 2px 5px #223e7208;
+  }
+  .bookeasy-landing .preview-note {
+    position: relative;
+    isolation: isolate;
+    padding-inline-start: 2rem;
+    color: var(--aqua);
+    font-weight: 700;
+  }
+  .bookeasy-landing .preview-note::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: .25rem;
+    top: calc(50% - .625rem);
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / cover;
+  }
+  .bookeasy-landing .slot.selected { box-shadow: 0 3px 10px #285da342; }
+  .bookeasy-landing .plan-top {
+    isolation: isolate;
+    position: relative;
+    --tint: #dceaff;
+    --accent: var(--aqua);
+  }
+  .bookeasy-landing #premium .plan-top {
+    --tint: #f5dda3;
+    --accent: var(--blue);
+  }
+  .bookeasy-landing .plan-top::before {
+    content: "";
+    position: absolute;
+    inset: -.6rem -.55rem;
+    z-index: -1;
+    border-radius: 13px;
+    background: linear-gradient(110deg, var(--tint), transparent 110%);
+    border-inline-start: 4px solid var(--accent);
+  }
+  .bookeasy-landing #premium,
+  .bookeasy-landing .plan-shortcuts a:last-child {
+    --blue: #80530c;
+    --aqua: #926211;
+    --muted: #66563f;
+    --ink: #362817;
+    background: linear-gradient(120deg, #fff5dc, #fffdf8 55%, #fff8e9);
+    border-color: #dbbc78;
+  }
+  .bookeasy-landing #premium {
+    color: var(--ink);
+    box-shadow: 0 10px 26px #9465191c, inset 0 1px 0 #fff;
+  }
+  .bookeasy-landing #premium .plan-art [fill="#152c56"] { fill: #fffaeb; }
+  .bookeasy-landing #premium .plan-art [fill="#7baeff"] { fill: #e4b54e; stroke: #80530c; }
+  .bookeasy-landing #premium .plan-cost { border-color: #e8d6ac; }
+  .bookeasy-landing #premium .button {
+    color: #34220a;
+    border-color: #c29744;
+    background: linear-gradient(110deg, #dcad51, #ffe8aa 45%, #e6b959);
+    box-shadow: 0 4px 12px #885b131c;
+  }
+  .bookeasy-landing #premium .button-secondary {
+    color: var(--blue);
+    background: #fffdf8;
+    box-shadow: none;
   }
 }
-@keyframes bookeasy-phone-enter {
-  from { opacity: .6; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* Avoid the shared entrance on the parent and the desktop ring. */
+  .bookeasy-landing .hero > div:first-child,
+  .bookeasy-landing .bookeasy-arrived:is(.surface-preview,.plan,.steps li) {
+    animation: none;
+  }
+  .bookeasy-landing .hero .slot.selected::after {
+    content: none;
+    animation: none;
+  }
+  .bookeasy-landing .hero #heading {
+    animation: bookeasy-intro 750ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  .bookeasy-landing .highlight::after {
+    animation: bookeasy-draw 780ms ease-in-out 380ms backwards;
+  }
+  .bookeasy-landing .slots.bookeasy-arrived .selected {
+    background-image: linear-gradient(105deg, transparent 35%, #88c5ff99 50%, transparent 65%);
+    background-size: 320% 100%;
+    animation: bookeasy-shine 950ms ease-in-out both;
+  }
+  .bookeasy-landing .slots.bookeasy-arrived + .preview-note::after {
+    content: "";
+    position: absolute;
+    inset: -.28rem 0;
+    z-index: -1;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #e9f4ff, #cde4ff);
+    animation: bookeasy-draw 850ms ease-in-out 150ms backwards;
+  }
+  .bookeasy-landing .slots.bookeasy-arrived + .preview-note::before {
+    animation: bookeasy-confirm 650ms ease-out 250ms;
+  }
+  .bookeasy-landing .plan-top.bookeasy-arrived::after {
+    content: "";
+    position: absolute;
+    inset: -.6rem -.55rem;
+    border-radius: 13px;
+    background: linear-gradient(110deg, var(--tint) 20%, transparent 145%);
+    pointer-events: none;
+    z-index: -1;
+    animation: bookeasy-draw 950ms ease-in-out both;
+    inset-inline-start: calc(4px - .55rem);
+  }
+  .bookeasy-landing .plan-top.bookeasy-arrived .plan-art g {
+    stroke-dasharray: 250;
+    animation: bookeasy-art 1200ms ease-in-out;
+  }
+}
+@keyframes bookeasy-intro {
+  from { opacity: .3; transform: translateY(15px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bookeasy-draw {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+@keyframes bookeasy-confirm {
+  45% { transform: scale(1.18); box-shadow: 0 0 0 3px #c6dfff; }
+}
+@keyframes bookeasy-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes bookeasy-art {
+  from { stroke-dashoffset: 250; }
+  to { stroke-dashoffset: 0; }
 }
