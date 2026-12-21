@@ -3,7 +3,7 @@
       !('IntersectionObserver' in window)) return;
 
   const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
-  const targets = document.querySelectorAll('.hero .slots, .plans .plan-top');
+  const targets = document.querySelectorAll('.hero .slots, .join-form .slots, .plans .plan-top');
   let observer;
 
   function observeVisibleContent() {

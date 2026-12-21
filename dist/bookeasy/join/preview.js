@@ -5,6 +5,7 @@
   const businessType = document.getElementById('business-type');
   const previewName = document.getElementById('preview-business');
   const previewService = document.getElementById('preview-service');
+  const subject = form.elements.namedItem('subject');
   const message = form.elements.namedItem('message');
   const services = { barber: 'תספורת', beauty: 'טיפול טיפוח', clinic: 'פגישה ראשונה', wash: 'שטיפת רכב', other: 'בחירת שירות' };
 
@@ -22,6 +23,7 @@
   const basic = { title: title.innerHTML, intro: intro.textContent, hint: details.placeholder };
 
   function showPlan() {
+    document.body.dataset.plan = plan.value;
     const premium = plan.value === 'premium';
     document.getElementById('plan-name').textContent = premium ? 'BookEasy Premium' : 'BookEasy Basic';
     document.getElementById('basic-terms').hidden = premium;
@@ -32,7 +34,7 @@
       : basic.intro;
     document.title = premium ? 'BookEasy Premium | הצעת מחיר אישית' : 'BookEasy Basic | בקשת הצטרפות';
     details.placeholder = premium ? 'למשל, גלריית עבודות, בחירת סוג רכב והמחשה של הטיפולים' : basic.hint;
-    form.elements.namedItem('_subject').value = premium ? 'הצעת מחיר לאתר עם BookEasy Premium' : 'בקשת הצטרפות ל־BookEasy Basic';
+    subject.value = premium ? 'הצעת מחיר לאתר עם BookEasy Premium' : 'בקשת הצטרפות ל־BookEasy Basic';
     submit.dataset.label = premium ? 'בקשו הצעת מחיר אישית' : 'שלחו בקשת הצטרפות';
     if (!submit.disabled) submit.textContent = submit.dataset.label;
     document.querySelectorAll('.top a').forEach(link => {
@@ -57,7 +59,19 @@
   businessType.addEventListener('change', updatePreview);
   form.addEventListener('reset', () => queueMicrotask(() => { updatePreview(); showPlan(); }));
   form.addEventListener('submit', () => {
-    message.value = form.elements.namedItem('_subject').value + ' עבור ' + businessName.value.trim() + ' (' + businessType.selectedOptions[0].textContent + ').';
+    const value = name => form.elements.namedItem(name).value.trim();
+    message.value = [
+      subject.value,
+      'השירות המבוקש — ' + (plan.value === 'premium' ? 'אתר מותאם אישית עם מערכת תורים' : 'דף תורים לעסק'),
+      'שם העסק — ' + businessName.value.trim(),
+      'סוג העסק — ' + businessType.selectedOptions[0].textContent,
+      'איש קשר — ' + value('name'),
+      'מייל לחזרה — ' + value('email'),
+      'טלפון — ' + (value('phone') || 'לא נמסר'),
+      '',
+      'פירוט הבקשה',
+      details.value.trim() || 'לא נמסרו פרטים נוספים'
+    ].join('\n');
   }, true);
   showPlan();
   updatePreview();

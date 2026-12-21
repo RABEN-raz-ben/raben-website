@@ -14,7 +14,7 @@ async (preview, viewport = {width: 390, height: 844}) => {
       utm_content: '<example>מודעה</example>', utm_term: 'א'.repeat(135),
       email: 'unused@example.invalid', message: 'not from the visitor', unexpected: 'ignored'
     });
-    for (const path of ['/#contact-room', '/bookeasy/join/']) {
+    for (const path of ['/#contact-room', '/bookeasy/join/', '/bookeasy/join/?plan=premium']) {
       const page = await context.newPage();
       const join = path.includes('join');
       let response = 'delay', received = 0, finish, observe;
@@ -104,7 +104,15 @@ async (preview, viewport = {width: 390, height: 844}) => {
       await page.locator('#mail-status[data-state=pending]').waitFor();
       assert(await submit.isDisabled(), 'The submit button is enabled while the request is pending');
       await form.evaluate(e => e.requestSubmit());
-      if (!join) {
+      if (join) {
+        const summary = content.split('name="message"\r\n\r\n')[1]?.split('\r\n--')[0] || '';
+        const planName = path.includes('premium') ? 'Premium' : 'Basic';
+        const subject = content.split('name="subject"\r\n\r\n')[1]?.split('\r\n')[0] || '';
+        assert(subject.includes(planName), 'Missing plan in subject');
+        for (const part of [subject, 'סטודיו לבדיקה', 'בדיקה מקומית', 'qa@example.invalid', 'Original draft']) {
+          assert(summary.includes(part), 'Missing in email summary: ' + part);
+        }
+      } else {
         for (const [key, value] of Object.entries(expectedAttribution)) {
           assert(content.includes(`name="${key}"\r\n\r\n${value}\r\n`), `Incorrect campaign value in the request: ${key}`);
         }

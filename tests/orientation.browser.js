@@ -116,7 +116,7 @@ async preview => {
         for (const meta of document.querySelectorAll('meta[name="description"],meta[property^="og:"]')) content.push(meta.content);
         await document.fonts.ready;
         const heading = document.querySelector('h1');
-        const font = location.pathname === '/bookeasy/' ? 'Heebo' : 'Assistant';
+        const font = ['/bookeasy/', '/bookeasy/join/'].includes(location.pathname) ? 'Heebo' : 'Assistant';
         return {
           rtl: document.documentElement.lang === 'he' && document.documentElement.dir === 'rtl',
           font: heading && getComputedStyle(heading).fontFamily.includes(font) &&
