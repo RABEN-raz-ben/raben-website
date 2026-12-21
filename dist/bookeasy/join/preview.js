@@ -22,6 +22,7 @@
   const basic = { title: title.innerHTML, intro: intro.textContent, hint: details.placeholder };
 
   function showPlan() {
+    document.body.dataset.plan = plan.value;
     const premium = plan.value === 'premium';
     document.getElementById('plan-name').textContent = premium ? 'BookEasy Premium' : 'BookEasy Basic';
     document.getElementById('basic-terms').hidden = premium;
