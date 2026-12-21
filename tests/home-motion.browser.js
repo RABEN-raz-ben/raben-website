@@ -60,8 +60,39 @@ async preview => {
           assert.equal(await page.locator('.hero-screen').evaluate(e=>getComputedStyle(e).animationName),'none');
         }
       }
-      await book.getByRole('link',{name:'נסו את דמו המספרה'}).click();
-      assert(new URL(page.url()).pathname.startsWith('/bookeasy/demo/') || new URL(page.url()).pathname.startsWith('/assets/projects/bookeasy/demo/'));
+      const barberDemo = '/assets/projects/bookeasy/demo/';
+      for (const [entry, linkName, count] of [
+        ['/', /נסו את דמו המספרה/, 1],
+        ['/bookeasy/', /נסו (את דמו המספרה|בדמו המספרה)/, 2],
+        ['/bookeasy/join/', /לדמו המספרה/, 1],
+      ]) {
+        await page.goto(new URL(entry, url));
+        const links = page.getByRole('link', {name: linkName});
+        assert.deepEqual(await links.evaluateAll(links => links.map(link => link.getAttribute('href'))),
+          Array(count).fill(barberDemo));
+        const navigations = [];
+        const capture = request => {
+          if (request.isNavigationRequest()) navigations.push(new URL(request.url()).pathname);
+        };
+        page.on('request', capture);
+        await links.first().click();
+        page.off('request', capture);
+        assert.deepEqual(navigations, [barberDemo], 'The chooser must not load on the way to the barber demo');
+        assert.equal(new URL(page.url()).pathname, barberDemo);
+      }
+      await page.goto(new URL('/bookeasy/', url));
+      assert.equal(await page.getByRole('link', {name: 'לדמו Demo Wash'}).getAttribute('href'), '/bookeasy/wash/');
+      if (javaScriptEnabled) {
+        await page.goto(new URL('/bookeasy/join/?plan=premium', url));
+        const wash = page.getByRole('link', {name: 'לדמו Demo Wash'});
+        assert.equal(await wash.getAttribute('href'), '/bookeasy/wash/');
+        const navigations = [];
+        page.on('request', request => {
+          if (request.isNavigationRequest()) navigations.push(new URL(request.url()).pathname);
+        });
+        await wash.click();
+        assert.deepEqual(navigations, ['/bookeasy/wash/'], 'The chooser must not load on the way to Demo Wash');
+      }
       assert.deepEqual(errors,[]);
     } finally { await context.close(); }
   }
