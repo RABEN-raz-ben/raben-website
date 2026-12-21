@@ -43,7 +43,7 @@
     document.getElementById('plan-hint').textContent = premium
       ? 'הצעת מחיר אישית להקמה ולמנוי חודשי'
       : '29 ₪ לחודש לשנתיים מתחילת המנוי בתשלום';
-    demo.href = '/bookeasy/demo/?plan=' + plan.value;
+    demo.href = premium ? '/bookeasy/wash/' : '/assets/projects/bookeasy/demo/';
     demo.textContent = premium ? 'לדמו Demo Wash' : 'לדמו המספרה';
     for (const option of plan.options) option.defaultSelected = option.value === plan.value;
   }
