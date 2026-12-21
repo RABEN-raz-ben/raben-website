@@ -66,7 +66,7 @@ async preview => {
         ['/bookeasy/', /נסו (את דמו המספרה|בדמו המספרה)/, 2],
         ['/bookeasy/join/', /לדמו המספרה/, 1],
       ]) {
-        await page.goto(new URL(entry, url));
+        await page.goto(new URL(entry, url).href);
         const links = page.getByRole('link', {name: linkName});
         assert.deepEqual(await links.evaluateAll(links => links.map(link => link.getAttribute('href'))),
           Array(count).fill(barberDemo));
@@ -80,10 +80,10 @@ async preview => {
         assert.deepEqual(navigations, [barberDemo], 'The chooser must not load on the way to the barber demo');
         assert.equal(new URL(page.url()).pathname, barberDemo);
       }
-      await page.goto(new URL('/bookeasy/', url));
+      await page.goto(new URL('/bookeasy/', url).href);
       assert.equal(await page.getByRole('link', {name: 'לדמו Demo Wash'}).getAttribute('href'), '/bookeasy/wash/');
       if (javaScriptEnabled) {
-        await page.goto(new URL('/bookeasy/join/?plan=premium', url));
+        await page.goto(new URL('/bookeasy/join/?plan=premium', url).href);
         const wash = page.getByRole('link', {name: 'לדמו Demo Wash'});
         assert.equal(await wash.getAttribute('href'), '/bookeasy/wash/');
         const navigations = [];
