@@ -69,3 +69,13 @@
   .bookeasy-join .join-business:focus-within + .surface-preview { border-color: var(--aqua); }
   .bookeasy-join .surface-preview { transition: border-color .3s; }
 }
+
+.premium-site { display: none; }
+.bookeasy-join[data-plan=premium] .premium-site {
+  display: block;
+  color: var(--aqua);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  margin-bottom: .35rem;
+  text-wrap: balance;
+}
