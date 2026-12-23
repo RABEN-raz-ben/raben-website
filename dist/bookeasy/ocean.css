@@ -419,3 +419,63 @@
   from { stroke-dashoffset: 250; }
   to { stroke-dashoffset: 0; }
 }
+
+/* Consistent BookEasy public-page component scale (landing and join only). */
+.bookeasy-landing {
+  --be-card-radius: 20px;
+  --be-inner-radius: 14px;
+  --be-control-radius: 12px;
+  --be-small-radius: 10px;
+  --be-gap: 16px;
+  --be-shadow: 0 8px 24px #223e7210, 0 1px 3px #223e7208;
+}
+.bookeasy-landing :is(.glass,.steps li) { border-radius: var(--be-card-radius); box-shadow: var(--be-shadow); }
+.bookeasy-landing :is(.preview-box,.join-grid .surface-preview) { border-radius: var(--be-inner-radius); }
+.bookeasy-landing :is(.button,.plan-shortcuts a) { border-radius: var(--be-control-radius); }
+.bookeasy-landing :is(.slot,.preview-icon,.preview-warning) { border-radius: var(--be-small-radius); }
+.bookeasy-landing .hero .surface-preview,
+.bookeasy-landing .plans .plan { box-shadow: var(--be-shadow); }
+.bookeasy-landing .button {
+  min-height: 50px;
+  font-weight: 750;
+  line-height: 1.35;
+  padding-block: .7rem;
+}
+.bookeasy-landing :is(.hero .actions,.plan-actions) { gap: .75rem; }
+.bookeasy-landing .plan-grid { gap: clamp(1rem, 2vw, 1.5rem); }
+.bookeasy-landing .plan-top {
+  min-height: 5rem;
+  padding: .7rem .8rem;
+  border-radius: var(--be-inner-radius);
+  background: color-mix(in srgb, var(--tint) 55%, white);
+  border-inline-start: 3px solid var(--accent);
+}
+.bookeasy-landing .plan-top::before { display: none; }
+.bookeasy-landing .plan-top.bookeasy-arrived::after {
+  inset: 0;
+  border-radius: var(--be-inner-radius);
+  opacity: .32;
+}
+.bookeasy-landing .plan-cost { margin-top: 1rem; padding-block: 1rem; }
+.bookeasy-landing .plan-cost p { min-height: 2.75em; font-size: .92rem; line-height: 1.45; }
+.bookeasy-landing .plan ul { gap: .8rem; line-height: 1.5; }
+.bookeasy-landing .plan li::before { top: .42em; }
+.bookeasy-landing .steps { gap: var(--be-gap); }
+.bookeasy-landing .steps li { padding: 1.15rem 1.25rem; }
+.bookeasy-landing .common summary { border-radius: var(--be-small-radius); padding-inline: .25rem; line-height: 1.45; }
+.bookeasy-landing .join-form .join-group :is(input,select,textarea) { border-radius: var(--be-control-radius); }
+.bookeasy-landing .join-form.join-grid { gap: var(--be-gap); }
+@media (max-width: 840px) {
+  .bookeasy-landing .plan-cost p { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .bookeasy-landing .shell { width: calc(100% - 2 * clamp(1rem, 4.5vw, 1.25rem)); }
+  .bookeasy-landing .hero { gap: 1.25rem; }
+  .bookeasy-landing .hero .actions { gap: .65rem; }
+  .bookeasy-landing .plan { padding: 1rem; }
+  .bookeasy-landing .plan-top { padding: .65rem .7rem; min-height: 4.5rem; }
+  .bookeasy-landing .plan-actions .button { min-height: 50px; }
+  .bookeasy-landing .steps { gap: .8rem; }
+  .bookeasy-landing .steps li { padding: 1rem; }
+  .bookeasy-landing .join-form.join-grid { row-gap: 1rem; }
+}
