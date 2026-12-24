@@ -34,9 +34,14 @@
         const joined = waiting.has(date);
         const canCancel = booked(date, '10:30')?.client;
         function action(text, change) {
-          return h('button', {type:'button', onClick: () => {
+          return h('button', {type:'button', onClick: event => {
+            const row = event.currentTarget.closest('.week-row');
             change();
             redraw(n => n + 1);
+            // Joining, leaving and releasing a slot replace the focused button.
+            requestAnimationFrame(() => {
+              if (document.activeElement === document.body) row.querySelector('button')?.focus();
+            });
           }}, text);
         }
         return h('div', {className:'week-full', 'aria-live':'polite'},
@@ -57,7 +62,15 @@
         return h('button', {
           type: 'button', 'aria-label': title, title,
           disabled: direction < 0 ? start === firstWeek : start >= '9999-12-19',
-          onClick: () => onWeek(shift(start, direction * 7))
+          onClick: event => {
+            const trigger = event.currentTarget;
+            onWeek(shift(start, direction * 7));
+            requestAnimationFrame(() => {
+              if (trigger.disabled && document.activeElement === document.body) {
+                trigger.parentElement?.querySelector('button:enabled')?.focus();
+              }
+            });
+          }
         }, h('span', {'aria-hidden': true}, arrow));
       }
       return h('div', {className: 'studio-week', 'data-start': start},

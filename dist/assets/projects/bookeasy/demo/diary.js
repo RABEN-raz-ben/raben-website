@@ -81,7 +81,10 @@
   document.querySelector('#open-diary').addEventListener('click', show);
   document.addEventListener('studio:confirmed', event => { booking = event.detail; });
   document.addEventListener('studio:diary', show);
-  recent.addEventListener('click', show);
+  recent.addEventListener('click', () => {
+    show();
+    date.focus();
+  });
   dialog.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
     if (!date.value || !date.validity.valid) date.value = date.min;
     if (date.value === date.max && button.dataset.step === '1') return;
@@ -90,6 +93,7 @@
     const day = next.toISOString().slice(0, 10);
     date.value = day >= date.min ? day : date.min;
     render();
+    if (button.disabled) date.focus();
   }));
   date.addEventListener('change', () => {
     if (!date.value || !date.validity.valid) date.value = date.min;

@@ -151,7 +151,8 @@
         box.remove();
         if (focusBefore && focusBefore !== document.body && focusBefore.isConnected) focusBefore.focus({preventScroll: true});
         else {
-          const target = document.querySelector("main h1, main");
+          // Resume at a deep link (for example the contact form), if present.
+          const target = document.querySelector("main :target, main:target") || document.querySelector("main h1, main");
           if (target) {
             if (!target.hasAttribute("tabindex")) {
               target.setAttribute("tabindex", "-1");
@@ -204,7 +205,12 @@
       detail.append(copy.detail + " " + copy.optional + " ", google);
       const actions = document.createElement("div");
       actions.className = "raben-ads-notice__actions";
-      box.append(header, detail, actions);
+      const feedback = document.createElement("p");
+      feedback.className = "raben-ads-notice__copy";
+      feedback.setAttribute("role", "status");
+      feedback.tabIndex = -1;
+      feedback.hidden = true;
+      box.append(header, detail, actions, feedback);
       for (const [value, label] of [["granted", copy.allow], ["denied", copy.decline]]) {
         const button = document.createElement("button");
         button.type = "button";
@@ -214,6 +220,11 @@
           if (value === "granted") activate();
           else if (loaded) { command("consent", "update", denied); location.reload(); }
           renderChoice();
+          // The chosen button is now disabled. Keep focus on the confirmation.
+          feedback.textContent = en ? "Saved your choice — " + label : "הבחירה נשמרה — " + label;
+          feedback.hidden = false;
+          feedback.focus({preventScroll: true});
+          feedback.scrollIntoView?.({block: 'nearest', behavior: 'instant'});
         };
         actions.append(button);
       }
