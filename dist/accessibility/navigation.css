@@ -119,3 +119,43 @@ html[lang="en"] .hero-copy h1 { overflow-wrap: anywhere; hyphens: auto; }
 @media (max-height: 540px) {
   .appShell .tabBar { position: static; }
 }
+
+/* Match the existing navigation and let long labels wrap at increased text sizes. */
+header .statement-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-align: center;
+  text-underline-offset: .22em;
+}
+header .statement-link:hover { text-decoration: underline; }
+.top:has(.statement-link), .portfolio-mast-inner:has(.statement-link) { flex-wrap: wrap; }
+@media (max-width: 680px) {
+  .top .statement-link, .portfolio-mast-inner .statement-link { font-size: .92rem; }
+  .top:has(.statement-link), .portfolio-mast-inner:has(.statement-link) { row-gap: 0; }
+  .studio-bar .studio-nav { column-gap: .5rem; }
+}
+@media (max-width: 460px) {
+  .portfolio-mast-inner [aria-current] { flex: 1 1 5rem; line-height: 1.2; }
+  .portfolio-mast-inner .portfolio-home, .portfolio-mast-inner .statement-link {
+    flex-basis: min-content;
+    line-height: 1.2;
+  }
+  .bookeasy-landing:not(.bookeasy-join) .top .statement-link { flex-basis: min-content; line-height: 1.2; }
+  .bookeasy-landing .top > span {
+    display: flex;
+    gap: .25rem;
+    align-items: center;
+    flex: 0 1 clamp(9rem, 100% - 9rem, 11rem);
+    line-height: 1.2;
+  }
+}
+@media (max-width: 374px) {
+  .top .statement-link { flex-basis: min-content; line-height: 1.2; }
+}
+@media (max-width: 389px) {
+  .studio-bar .studio-nav a { flex: 1 1 min-content; line-height: 1.2; }
+  html[lang="en"] .studio-bar .statement-link { flex-grow: 3; }
+}

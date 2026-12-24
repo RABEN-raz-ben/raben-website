@@ -37,7 +37,7 @@
     subject.value = premium ? 'הצעת מחיר לאתר עם BookEasy Premium' : 'בקשת הצטרפות ל־BookEasy Basic';
     submit.dataset.label = premium ? 'בקשו הצעת מחיר אישית' : 'שלחו בקשת הצטרפות';
     if (!submit.disabled) submit.textContent = submit.dataset.label;
-    document.querySelectorAll('.top a').forEach(link => {
+    document.querySelectorAll('.top a.brand, .top a.back').forEach(link => {
       link.href = '/bookeasy/#' + plan.value;
     });
     document.getElementById('plan-hint').textContent = premium
