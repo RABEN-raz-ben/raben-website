@@ -84,8 +84,10 @@ html:has(.request-bar) { scroll-padding-bottom: 7rem; }
 /* Keep long words and controls readable with enlarged text. */
 html[lang="en"] .hero-copy h1 { overflow-wrap: anywhere; hyphens: auto; }
 #root .avatar { color: #5945a7; }
-.appShell .appHero { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
-.appHero .topBar { flex-wrap: wrap; }
+.appShell .appHero { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; container-type: inline-size; }
+@container (width < 17rem) {
+  .appHero .topBar, .appHero .missionPulseHeader { flex-wrap: wrap; }
+}
 .appHero .simpleWorkflowStep span { white-space: normal; }
 .appHero .heroPanel > *, .appHero .heroVisual > * { min-width: 0; }
 .radarSweep, .radarSignal {
@@ -112,7 +114,6 @@ html[lang="en"] .hero-copy h1 { overflow-wrap: anywhere; hyphens: auto; }
   .catalog #request-open { min-width: 0; max-width: 100%; white-space: normal; }
 }
 .appHero .missionPulsePanel { grid-template-columns: minmax(0, 1fr); }
-.appHero .missionPulseHeader { flex-wrap: wrap; }
 .appShell .tabLabel { white-space: normal; overflow-wrap: anywhere; }
 .appShell .tabBar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.75rem), 1fr)); }
 @media (max-height: 540px) {
