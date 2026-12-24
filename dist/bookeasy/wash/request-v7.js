@@ -324,7 +324,7 @@
     }
     for (const [id, { play }] of controls) {
       play.classList.toggle("current", key === id);
-      const label = (key === id ? "הדגמה חוזרת של " : "צפייה בהדגמה של ") + services[id].name;
+      const label = (key === id ? "הדגמה חוזרת של " : "הדגמה של ") + services[id].name;
       play.setAttribute("aria-label", label);
       play.title = label;
     }

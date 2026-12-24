@@ -12,6 +12,14 @@
   }, true);
 
   function sync() {
+    // The compiled demo renders labeled groups and replaces the filters
+    // when opening the full-screen view. Preserve their names and selection.
+    for (const group of root.querySelectorAll(".simpleWorkflow, .heroVisual, .radarFilters, .pulseStats")) {
+      if (group.matches("div[aria-label]:not([role])")) group.setAttribute("role", "group");
+    }
+    for (const filter of root.querySelectorAll(".radarFilters button")) {
+      filter.setAttribute("aria-pressed", String(filter.classList.contains("active")));
+    }
     const dialogs = root.querySelectorAll(selector);
     const next = dialogs[dialogs.length - 1];
     if (next === active) return;
@@ -19,6 +27,7 @@
     const closing = active && !active.isConnected;
     const returnTo = closing && launchers.get(active);
     active = next;
+    document.querySelector('.raben-access').inert = Boolean(active);
     if (!active) {
       if (returnTo?.isConnected) returnTo.focus({preventScroll:true});
       return;
@@ -38,7 +47,7 @@
     target?.focus({preventScroll:true});
   }
 
-  new MutationObserver(sync).observe(root, {childList:true, subtree:true});
+  new MutationObserver(sync).observe(root, {childList:true, subtree:true, attributeFilter:["class"]});
   document.addEventListener("keydown", event => {
     if (!active) return;
     if (event.key === "Escape") {

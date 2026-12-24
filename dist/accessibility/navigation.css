@@ -1,0 +1,161 @@
+/* Two edges keep the keyboard indicator visible on light and dark artwork. */
+:root body :is(a[href]:not(.projects-more [data-project]),button,input,textarea,select,summary,[tabindex="0"]):focus-visible {
+  outline: 3px solid #124897 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px white, 0 0 0 6px white !important;
+}
+@media (forced-colors: active) {
+  :root body :focus-visible { outline-color: Highlight !important; }
+}
+
+.raben-skip, .raben-access {
+  font: 600 1rem/1.5 system-ui, sans-serif;
+  padding: .65rem 1rem;
+  background: white;
+  color: #153869;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.raben-skip {
+  position: fixed;
+  z-index: 10000;
+  inset-block-start: .65rem;
+  inset-inline-start: .65rem;
+  transform: translateY(-180%);
+}
+.raben-skip:focus { transform: none; }
+#ads-settings [role="status"] { scroll-margin-block: 1rem; }
+.raben-access {
+  display: block;
+  width: fit-content;
+  max-width: 90%;
+  margin: 1rem auto;
+  border-radius: .6rem;
+}
+@media print { .raben-skip, .raben-access { display: none; } }
+
+#access-statement { line-height: 1.7; }
+#access-statement h2 { font-size: 1.4rem; margin-top: 1.35em; }
+#access-statement :is(p,ul) { margin-block: 1em; }
+#access-statement li + li { margin-top: .55rem; }
+#access-statement a, .colophon a[href="/accessibility/"] {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#studio-contact .field-error {
+  display: block;
+  grid-column: 1 / -1;
+  font: 600 1rem/1.45 system-ui,sans-serif;
+  color: #9d1839;
+  background: #fff3f6;
+  padding: .35rem .55rem;
+  border-inline-start: .22rem solid currentColor;
+}
+#studio-contact [aria-invalid="true"] { border-color: #9d1839; }
+#studio-contact :is(input,select,textarea) { scroll-margin-block: 6rem; }
+
+/* Keep controls above the sticky request bar, even after tabbing down a card. */
+html:has(.request-bar) { scroll-padding-bottom: 7rem; }
+@media (max-height: 540px) {
+  .catalog .request-bar { position: static; }
+}
+.colophon a[href="/accessibility/"] { display: inline-block; padding-block: .6rem; }
+#root .nav-item.active, #root .nav-item.active:hover { background: #6b59c7; }
+@media (prefers-reduced-motion: reduce) {
+  html, body, body * { scroll-behavior: auto !important; }
+  body *, body *::before, body *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}
+
+.raben-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.colophon .film-text { text-align: start; line-height: 1.65; }
+.colophon .film-text li { padding-block: .25rem; }
+
+/* Keep long words and controls readable with enlarged text. */
+html[lang="en"] .hero-copy h1 { overflow-wrap: anywhere; hyphens: auto; }
+#root .avatar { color: #5945a7; }
+.appShell .appHero { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; container-type: inline-size; }
+@container (width < 17rem) {
+  .appHero .topBar, .appHero .missionPulseHeader { flex-wrap: wrap; }
+}
+.appHero .simpleWorkflowStep span { white-space: normal; }
+.appHero .heroPanel > *, .appHero .heroVisual > * { min-width: 0; }
+.radarSweep, .radarSignal {
+  animation-iteration-count: 1;
+  animation-duration: 4s;
+}
+
+/* Wash can be narrower than its controls when only text size changes. */
+.wash-notice ~ .mast, #top .catalog { container-type: inline-size; }
+@container (width < 17rem) {
+  .mast .mast-inner, .catalog .request-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .65rem;
+    padding-block: .6rem;
+  }
+  .mast .mast-inner nav { flex-wrap: wrap; justify-content: center; }
+  .mast .brand { max-width: 100%; flex-wrap: wrap; }
+  .catalog .service-row { grid-template-columns: 1fr 1fr; }
+  .catalog .service-info { grid-column: 1 / -1; }
+  .catalog .service { grid-column: 1 / -1; justify-self: center; }
+  .catalog .service-row button { min-width: 0; white-space: normal; }
+  .catalog .request-bar { position: static; }
+  .catalog #request-open { min-width: 0; max-width: 100%; white-space: normal; }
+}
+.appHero .missionPulsePanel { grid-template-columns: minmax(0, 1fr); }
+.appShell .tabLabel { white-space: normal; overflow-wrap: anywhere; }
+.appShell .tabBar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.75rem), 1fr)); }
+@media (max-height: 540px) {
+  .appShell .tabBar { position: static; }
+}
+
+/* Match the existing navigation and let long labels wrap at increased text sizes. */
+header .statement-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-align: center;
+  text-underline-offset: .22em;
+}
+header .statement-link:hover { text-decoration: underline; }
+.top:has(.statement-link), .portfolio-mast-inner:has(.statement-link) { flex-wrap: wrap; }
+@media (max-width: 680px) {
+  .top .statement-link, .portfolio-mast-inner .statement-link { font-size: .92rem; }
+  .top:has(.statement-link), .portfolio-mast-inner:has(.statement-link) { row-gap: 0; }
+  .studio-bar .studio-nav { column-gap: .5rem; }
+}
+@media (max-width: 460px) {
+  .portfolio-mast-inner [aria-current] { flex: 1 1 5rem; line-height: 1.2; }
+  .portfolio-mast-inner .portfolio-home, .portfolio-mast-inner .statement-link {
+    flex-basis: min-content;
+    line-height: 1.2;
+  }
+  .bookeasy-landing:not(.bookeasy-join) .top .statement-link { flex-basis: min-content; line-height: 1.2; }
+  .bookeasy-landing .top > span {
+    display: flex;
+    gap: .25rem;
+    align-items: center;
+    flex: 0 1 clamp(9rem, 100% - 9rem, 11rem);
+    line-height: 1.2;
+  }
+}
+@media (max-width: 374px) {
+  .top .statement-link { flex-basis: min-content; line-height: 1.2; }
+}
+@media (max-width: 389px) {
+  .studio-bar .studio-nav a { flex: 1 1 min-content; line-height: 1.2; }
+  html[lang="en"] .studio-bar .statement-link { flex-grow: 3; }
+}

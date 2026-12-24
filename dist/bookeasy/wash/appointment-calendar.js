@@ -127,8 +127,11 @@
         name.textContent = weekdays[at.getUTCDay()];
         const small = document.createElement("small");
         small.textContent = full.has(key) ? 'תפוס' : shortMonth.format(at);
-        el.prepend(name);
-        el.append(small);
+        el.prepend(name, " ");
+        el.append(" ", small);
+        // Preserve the displayed short date as the name and the full date as a hint.
+        el.title = el.getAttribute("aria-label");
+        el.removeAttribute("aria-label");
       }
       return el;
     }

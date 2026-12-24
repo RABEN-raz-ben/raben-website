@@ -85,6 +85,7 @@
         const video = document.createElement("video");
         video.playsInline = video.muted = video.defaultMuted = true;
         video.setAttribute("aria-label", "המחשה ממוחשבת · " + profile.services[key].name + " · " + profile.vehicleTypes[vehicle]);
+        video.setAttribute("aria-describedby", "film-" + key);
         video.disablePictureInPicture = true;
         video.preload = "auto";
         video.src = source(key);
