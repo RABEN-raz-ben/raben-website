@@ -1,0 +1,122 @@
+/* Shared sizing for the BookEasy pages, with each demo's own palette. */
+:root {
+  --be-space-1: .5rem;
+  --be-space-2: .75rem;
+  --be-space-3: 1rem;
+  --be-space-4: clamp(1rem, 2.2vw, 1.75rem);
+  --be-section: clamp(1.75rem, 4vw, 3.75rem);
+  --be-card-radius: 20px;
+  --be-inner-radius: 14px;
+  --be-control-radius: 12px;
+}
+
+.bookeasy-landing { --be-gap: var(--be-space-4); }
+.bookeasy-landing .hero {
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  padding-block: var(--be-section);
+}
+.bookeasy-landing .features { padding-block: var(--be-section); }
+.bookeasy-landing .features.common { padding-block-start: 0; }
+.bookeasy-landing :is(.plan-intro, .plan ul) { margin-block-end: var(--be-space-4); }
+.bookeasy-landing .plan { padding: var(--be-space-4); }
+.bookeasy-landing .plan-top { min-height: 0; gap: var(--be-space-2); }
+.bookeasy-landing .plan-cost { margin-block-start: var(--be-space-3); }
+.bookeasy-landing .plan ul { margin-block-start: var(--be-space-3); }
+.bookeasy-landing .plan-foot { margin-block-start: var(--be-space-3); }
+.bookeasy-landing .steps li { padding: var(--be-space-3); }
+.bookeasy-landing .join-head { padding-block: var(--be-section) var(--be-space-3); }
+.bookeasy-landing .join-form { padding: var(--be-space-4); }
+.bookeasy-landing .join-form .input-grid { column-gap: var(--be-space-3); }
+.bookeasy-landing .preview-box { container-type: inline-size; }
+.bookeasy-landing .slots {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.25rem), 1fr));
+}
+.bookeasy-landing .slot {
+  min-width: 0;
+  padding-inline: .15em;
+  overflow-wrap: anywhere;
+}
+.bookeasy-landing .footer { padding-block-start: var(--be-space-2); }
+
+.bookeasy-demo-hub .demo-shell {
+  display: grid;
+  justify-items: start;
+  gap: var(--be-space-2);
+  padding-block: var(--be-section) var(--be-space-3);
+  max-width: 45rem;
+}
+.bookeasy-demo-hub .demo-shell > :is(h1, p) { margin: 0; }
+.bookeasy-demo-hub .demo-shell > p:not(.kicker) { color: var(--muted); }
+.bookeasy-demo-hub .demo-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--be-space-2);
+  width: 100%;
+  padding: var(--be-space-4);
+  margin-block-start: var(--be-space-2);
+}
+.bookeasy-demo-hub .demo-actions > :last-child { grid-column: 1 / -1; }
+.bookeasy-demo-hub .button {
+  min-width: 0;
+  min-height: 48px;
+  border-radius: var(--be-control-radius);
+  white-space: normal;
+  text-align: center;
+}
+
+.bookeasy-project main {
+  padding-block: var(--be-space-4);
+  overflow-wrap: anywhere;
+}
+.bookeasy-project main figure { margin-block: var(--be-space-4) 0; }
+.bookeasy-project main figure img { border-radius: var(--be-card-radius); }
+.bookeasy-project main figcaption { margin-block-start: var(--be-space-1); }
+.bookeasy-project main .open { border-radius: var(--be-control-radius); }
+
+#bookeasy-cover .container-shell > div:nth-child(2) { gap: var(--be-space-4); }
+#booking, #booking > div.grid { row-gap: var(--be-space-4); }
+#booking .soft-card, .bookeasy-request { border-radius: var(--be-card-radius); }
+.bookeasy-request {
+  gap: var(--be-space-3);
+  padding: var(--be-space-4);
+}
+.bookeasy-request a { border-radius: var(--be-control-radius); }
+.studio-nav.container-shell { gap: var(--be-space-2); flex-wrap: wrap; }
+
+.wash-cover {
+  min-height: clamp(20rem, 28vw, 32rem);
+  padding-block: var(--be-section);
+}
+.wash-cover .wash-copy h2 { margin-block: var(--be-space-2); }
+.wash-copy a {
+  margin-block-start: var(--be-space-3);
+  border-radius: var(--be-control-radius);
+}
+#top :is(.viewer, .service-detail, .appointment-calendar, .booking-details) {
+  border-radius: var(--be-card-radius);
+}
+#top :is(#request-open, .service-row button, #wash-wait button),
+.mast .nav-request { border-radius: var(--be-control-radius); }
+
+@media (max-width: 760px) {
+  .bookeasy-landing .hero { padding-block: 1.5rem var(--be-section); }
+  .bookeasy-landing .plan-actions { gap: var(--be-space-2); }
+  .bookeasy-landing .join-form.join-grid { row-gap: var(--be-space-3); }
+  .bookeasy-landing .join-head { padding-block: 1.25rem var(--be-space-2); }
+}
+@media (max-width: 44rem) {
+  .wash-cover {
+    min-height: 0;
+    padding-block: clamp(9rem, 47vw, 15rem) var(--be-space-4);
+  }
+}
+@media (max-width: 767px) {
+  #bookeasy-cover .container-shell > div:nth-child(2) { padding-block: var(--be-space-3); }
+  #bookeasy-cover .container-shell > div:nth-child(2) > div:first-child {
+    padding-top: clamp(6rem, 30vw, 10rem);
+  }
+  .bookeasy-request:has(a) + .raben-access {
+    margin-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+  .bookeasy-request:has(a) { margin-block-end: var(--be-space-3); }
+}
