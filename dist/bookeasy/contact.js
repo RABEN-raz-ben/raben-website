@@ -103,7 +103,7 @@
     // The isolated review server removes the provider URL and marks the form.
     // Validate the normal payload locally, without sending or retaining it.
     if (form.hasAttribute("data-preview")) {
-      const plan = payload.get("plan") === "premium" ? "הצעת מחיר ל־Premium" :
+      const plan = payload.get("plan") === "plus" ? "הצטרפות ל־Plus" : payload.get("plan") === "premium" ? "הצעת מחיר ל־Premium" :
         payload.get("plan") === "basic" ? "הצטרפות ל־Basic" : "הצעת מחיר";
       status.dataset.state = "success";
       status.textContent = "בדיקת טופס " + plan + " הושלמה. זו הדגמה בלבד, הפרטים לא נשלחו ולא נשמרו.";

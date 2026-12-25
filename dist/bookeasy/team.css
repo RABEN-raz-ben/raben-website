@@ -1,0 +1,34 @@
+.team-counter{display:inline-grid;direction:ltr;grid-template-columns:44px minmax(50px,1fr) 44px;align-items:center;border-radius:12px;background:white;border:1px solid #b7c8e9;overflow:hidden;width:158px}
+.team-counter button{appearance:none;display:grid;place-items:center;cursor:pointer;font:500 25px/1 Arial,sans-serif;border:0;color:#1c4ac3;background:#edf3ff;min-height:46px;padding:0}
+.team-counter button:disabled{color:#8493ad;cursor:default}
+.team-counter button:hover:not(:disabled){background:#d9e6ff}
+.team-counter input#staff-count{width:100%;min-width:0;min-height:46px;border:0;text-align:center;font:700 19px/1.2 Arial,sans-serif;background:white;color:#0f2140;padding:3px 1px;-moz-appearance:textfield;appearance:textfield;box-shadow:none;border-radius:0}
+.team-counter input::-webkit-inner-spin-button,.team-counter input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.team-counter :focus-visible{outline:2px solid #204dd5!important;outline-offset:-3px!important}
+.bookeasy-join .brand{display:inline-flex;align-items:center;gap:9px}
+.bookeasy-join .brand img{order:-1}
+.bookeasy-join #plan-team{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;margin-top:23px}
+#plan-team small{grid-column:1/-1;color:#45546a;font-size:15px}
+.bookeasy-join #plan-hint{padding:15px;font-weight:750;font-size:18px}
+.bookeasy-join .join-head .offer strong{line-height:1.36}
+.bookeasy-join .join-head{max-width:830px}
+.bookeasy-join .join-form{box-shadow:0 16px 50px #1238780c}
+.bookeasy-join .join-group label{font-weight:700}
+@media(max-width:620px){.bookeasy-join #plan-team{grid-template-columns:1fr}.bookeasy-join .team-counter{width:100%}.bookeasy-join #plan-hint{font-size:16px}.bookeasy-join .brand{font-size:20px}}
+
+.bookeasy-join .top .brand{font:800 26px Arial,sans-serif;letter-spacing:-1.2px;color:#101f3d}
+.bookeasy-join .top .brand b{color:#194cda}
+.bookeasy-join .hero-stage{background:linear-gradient(#f3f7ff,white 700px)}
+.bookeasy-join .hero-stage:before{display:none}
+.bookeasy-join .join-head .highlight:after{display:none}
+.bookeasy-join .join-head .lede{margin-bottom:14px}
+.bookeasy-join .join-head .offer{margin:20px 0}
+.bookeasy-join #plan-hint{line-height:1.55}
+.bookeasy-join .join-form .surface-preview{background:white;border:1px solid #dbe4f2}
+.bookeasy-join .join-form .join-business,.bookeasy-join .join-form .surface-preview{min-width:0}
+@media(max-width:520px){
+.bookeasy-join .join-head h1{font-size:34px}
+.bookeasy-join .join-head .offer strong{font-size:22px}
+.bookeasy-join .top .brand{font-size:20px}
+.bookeasy-join .join-form{padding:14px}
+}

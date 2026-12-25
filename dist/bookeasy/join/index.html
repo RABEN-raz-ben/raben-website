@@ -20,14 +20,14 @@
 <link rel="preload" href="/assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/typography.css">
   <link rel="stylesheet" href="/contact.css">
-  <link rel="stylesheet" href="/bookeasy/ocean.css?v=17"><link rel="stylesheet" href="/motion.css?v=1"><link rel="stylesheet" href="/bookeasy/join/join.css?v=2">
-<script defer src="/bookeasy/landing-motion.js?v=7"></script><script defer src="/bookeasy/contact.js?v=2"></script><script defer src="/bookeasy/join/preview.js?v=11"></script><script defer src="/ads.js"></script></head>
-<body class="bookeasy-landing bookeasy-join"><div class="hero-stage"><header class="top shell"><a class="brand" href="/bookeasy/#plans" aria-label="חזרה לבוק איזי" lang="en" dir="ltr">BookEasy</a><a class="back" href="/bookeasy/#plans">חזרה לבוק איזי</a></header>
+  <link rel="stylesheet" href="/bookeasy/ocean.css?v=17"><link rel="stylesheet" href="/motion.css?v=1"><link rel="stylesheet" href="/bookeasy/join/join.css?v=3">
+<script defer src="/bookeasy/landing-motion.js?v=7"></script><script defer src="/bookeasy/contact.js?v=3"></script><script defer src="/bookeasy/team.js"></script><script defer src="/bookeasy/join/preview.js?v=15"></script><script defer src="/ads.js"></script><link rel="stylesheet" href="/bookeasy/team.css"></head>
+<body class="bookeasy-landing bookeasy-join"><div class="hero-stage"><header class="top shell"><a class="brand" href="/bookeasy/#plans" aria-label="חזרה לבוק איזי" lang="en" dir="ltr"><img src="/bookeasy/mark.svg" width="33" height="33" alt=""><span>Book<b>Easy</b></span></a><a class="back" href="/bookeasy/#plans">חזרה לבוק איזי</a></header>
 <main class="shell">
-<section class="join-head" aria-labelledby="join-title"><p class="kicker"><bdi id="plan-name" lang="en">BookEasy Basic</bdi></p><h1 id="join-title">רוצים דף תורים <span class="highlight">משלכם?</span></h1><p class="lede">כתבו את שם העסק וראו דוגמה מיד. אם זה הכיוון, מלאו פרטי קשר ושלחו בקשה. נחזור אליכם במייל או בטלפון כדי להבין אילו שירותים ושעות צריך להגדיר.</p><div id="basic-terms"><p class="offer"><strong>49 ₪ לחודש</strong></p><p>כולל עובד אחד. כל עובד נוסף: 20 ₪ לחודש, בכפוף להתאמת המערכת.</p><p class="lock-copy">שליחת הטופס אינה מתחילה מנוי. לפני אישור מנוי תקבלו בכתב מה כלול, את המחיר הכולל ואת תנאי הביטול.</p></div>
-<div id="premium-terms" hidden>
-  <p class="offer"><strong>הצעת מחיר אישית</strong></p>
-  <p class="lock-copy">ההצעה תכלול הקמת אתר מותאם ומנוי חודשי למערכת. שליחת הטופס אינה מתחילה מנוי ואין חיוב באתר. לפני אישור תקבלו בכתב את היקף הפיתוח, המחיר הכולל ותנאי הביטול.</p>
+<section class="join-head" aria-labelledby="join-title"><p class="kicker"><bdi id="plan-name" lang="en">BookEasy Basic</bdi></p><h1 id="join-title">רוצים דף תורים <span class="highlight">משלכם?</span></h1><p class="lede">כתבו את שם העסק כדי לראות דוגמה. השאירו פרטים ונחזור אליכם להגדרת השירותים והשעות.</p><div id="basic-terms"><p>דף תורים עם הלוגו, תמונת הרקע וצבעי העסק שלכם.</p><p class="offer"><strong>49 ₪ לחודש · הקמה 570 ₪</strong></p><p class="lock-copy">שליחת הטופס אינה מתחילה מנוי. לפני אישור מנוי תקבלו בכתב מה כלול, את המחיר הכולל ואת תנאי הביטול.</p></div>
+<div id="plus-terms" hidden><p class="offer"><strong>89 ₪ לחודש · הקמה 1,690 ₪</strong></p><p>עמוד אחד ממותג עם הצגת העסק, שירותים, מחירים, עד 6 תמונות בגלריה, פרטי קשר, תורים, אחסון ותחזוקה טכנית. שליחת הבקשה אינה מתחילה מנוי ואין חיוב באתר.</p></div><div id="premium-terms" hidden>
+  <p class="offer"><strong>99 ₪ לחודש · הקמה החל מ־1,990 ₪</strong></p>
+  <p class="lock-copy">המחיר ההתחלתי כולל עד 4 עמודי תוכן בעיצוב אישי, גלריה מורחבת עם הזמנה מתוך תמונה, המלצות, שאלות נפוצות, מפת הגעה ותשתית SEO לכל עמוד. כלולים גם תורים, אחסון ותחזוקה טכנית. התאמות נוספות בהצעה נפרדת. שליחת הטופס אינה מתחילה מנוי ואין חיוב באתר. לפני אישור תקבלו בכתב את היקף הפיתוח, המחיר הכולל ותנאי הביטול.</p>
 </div></section>
 <form class="glass join-form join-grid" id="studio-contact" action="https://formspree.io/f/mvkalrnq" method="post" aria-labelledby="form-title" aria-describedby="bookeasy-privacy-note">
   <div class="join-business">
@@ -35,11 +35,15 @@
     <div class="join-group"><label for="plan">המסלול המבוקש</label>
       <select id="plan" name="plan" required aria-describedby="plan-hint">
         <option value="basic">Basic · דף תורים</option>
-        <option value="premium">Premium · אתר עם תורים</option>
+        <option value="plus">Plus · דף נחיתה עם תורים</option><option value="premium">Premium · אתר עם תורים</option>
       </select>
     </div>
+    <div id="plan-team" class="join-group">
+      <label for="staff-count">מספר העובדים בעסק</label>
+      <div class="team-counter"><button type="button" aria-label="הפחתת עובד" data-delta="-1">−</button><input id="staff-count" name="staff_count" type="number" value="1" required min="1" step="1" inputmode="numeric" aria-describedby="plan-hint"><button type="button" aria-label="הוספת עובד" data-delta="1">+</button></div><small>כולל עובד אחד. כל עובד נוסף: 20 ₪ לחודש, בכפוף להתאמת המערכת.</small>
+    </div>
     <p id="plan-hint" role="status" class="quiet"></p>
-    <p class="quiet">התצוגה נוצרת בדפדפן. הפרטים יישלחו רק כשתבחרו לשלוח בקשה.</p>
+    <p class="quiet">התצוגה המקדימה מתעדכנת בזמן ההקלדה.</p>
     <div class="input-grid">
       <div class="join-group">
         <label for="business-name">שם העסק (חובה)</label>
@@ -92,4 +96,4 @@
 <a id="contact-alternative" href="https://www.instagram.com/raben10studio/" target="_blank" rel="noopener noreferrer" hidden>כתבו ל־RABEN באינסטגרם</a>
   </div>
 </form>
-</main><footer class="shell footer"><a id="plan-demo" href="/assets/projects/bookeasy/demo/">לדמו המספרה</a> · <a href="/privacy/">פרטיות</a> · <a href="/accessibility/">נגישות</a></footer></div></body></html>
+</main><footer class="shell footer"><a id="plan-demo" href="/b/basic">לדמו המספרה</a> · <a href="/privacy/">פרטיות</a> · <a href="/accessibility/">נגישות</a></footer></div></body></html>
