@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="290" viewBox="0 0 560 290">
+<rect width="560" height="290" fill="#eae7db"/>
+<path fill="#c5d7be" d="M10 10h130v72H10zM395 184h148v100H395z"/>
+<path fill="#a4cbd2" d="M0 0h48L25 290H0z"/>
+<g fill="none" stroke="#fff" stroke-width="14"><path d="M85 0L70 290M174 0v290M375 0l20 290M468 0l14 290M0 78L570 49M0 225L570 205M280 0v300"/><path stroke-width="24" d="M20 172L560 133"/></g>
+<path d="M74 268L78 168L280 153" stroke="#257678" stroke-width="6" fill="none" stroke-dasharray="8 6"/><circle cx="74" cy="268" r="7" fill="#257678"/>
+<path d="M280 150q-30-34-30-51a30 30 0 0160 0q0 17-30 51" fill="#163234"/><circle cx="280" cy="99" r="11" fill="#e6bf86"/>
+<text x="278" y="35" font-size="18" font-weight="bold" font-family="Arial" text-anchor="middle" fill="#163234">KAV</text>
+<text x="280" y="265" text-anchor="middle" font-size="18" font-family="Arial" fill="#163234">מפה להמחשה בלבד</text></svg>

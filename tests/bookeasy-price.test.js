@@ -2,18 +2,23 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const copy = 'כולל עובד אחד. כל עובד נוסף: 20 ₪ לחודש, בכפוף להתאמת המערכת.';
 const read = path => readFileSync(join(__dirname, '..', 'dist', path), 'utf8');
-test('Basic worker pricing is consistent across landing, joining and demo', () => {
-  const landing = read('bookeasy/index.html');
-  assert.equal(landing.split(copy).length - 1, 2);
-  assert.match(landing, /49 ₪ לחודש/);
-  const joinPage = read('bookeasy/join/index.html');
-  const basic = joinPage.split('id="basic-terms"')[1].split('id="premium-terms"')[0];
-  assert.ok(basic.includes('49 ₪ לחודש') && basic.includes(copy));
-  const premium = joinPage.split('id="premium-terms"')[1].split('</section>')[0];
-  assert.ok(premium.includes('הצעת מחיר אישית') && !premium.includes(copy));
-  const demo = read('assets/projects/bookeasy/demo/index.html');
-  assert.ok(demo.includes('49 ₪ לחודש') && demo.includes(copy));
-  assert.ok(read('bookeasy/join/preview.js').includes('49 ₪ לחודש לעובד אחד'));
+const landing = read('bookeasy/index.html');
+const joinPage = read('bookeasy/join/index.html');
+const calculator = read('bookeasy/team.js');
+for (const [id, monthly, setup] of [['basic',49,'570 ₪'],['plus',89,'1,690 ₪'],['premium',99,'החל מ־1,990 ₪']]) {
+  test(id+' pricing, demo and join links', () => {
+    const card = landing.split('id="'+id+'"')[1].split('</article>')[0];
+    assert.ok(card.includes('data-monthly>'+monthly+'</span> ₪') && card.includes('הקמה '+setup));
+    assert.ok(card.includes('href="/b/'+id+'"') && card.includes('/bookeasy/join/?plan='+id));
+    assert.ok(joinPage.split('id="'+id+'-terms"')[1].split('</div>')[0].includes(monthly+' ₪ לחודש · הקמה '+setup));
+    assert.ok(calculator.includes(id+": ["+monthly+", '"+setup+"']"));
+    assert.ok(read('b/'+id+'/index.html').includes("connect-src 'none'"));
+  });
+}
+test('worker rate applies to all plans', () => {
+  for (const html of [landing, joinPage, read('assets/projects/bookeasy/demo/index.html')]) {
+    assert.ok(html.includes('כולל עובד אחד. כל עובד נוסף: 20 ₪ לחודש, בכפוף להתאמת המערכת.'));
+  }
+  assert.ok(calculator.includes('base + (n - 1) * 20'));
 });
