@@ -453,7 +453,7 @@
       preferred.parentElement.hidden = !canPrefer;
       $("calendar-title").textContent = fixed ? "בחירת מועד" : "תיאום מועד";
       const note = demo ? "בחרו יום ושעה"
-        : fixed ? "בחרו יום ושעה. התור כפוף לאישור העסק."
+        : fixed ? "בחרו יום ושעה פנויים."
         : !enabled ? "כרגע אין מועדים מתאימים לבקשה זו."
         : preference ? "בחרו מועד מועדף. הזמינות תיבדק מול העסק."
         : "אפשר להשאיר פרטים לתיאום עם העסק.";
@@ -486,7 +486,7 @@
       $("demo-badge").hidden = !demo;
       $("draft-note").hidden = demo;
       $("draft-note").textContent = demo ? ""
-        : "הכינו סיכום להעברה לעסק. התור ייקבע רק לאחר אישור העסק.";
+        : "הכינו סיכום להעברה לעסק.";
       demoSwitch.setAttribute("aria-pressed", String(demo));
       demoSwitch.textContent = demo ? "לתיאום מול העסק" : "הצגת מועדי דוגמה";
       copy.hidden = demo;
@@ -529,7 +529,7 @@
         "טיפולים מבוקשים:",
         ...services,
         start ? (schedule === "preference" ? "מועד מועדף: " : "המועד שנבחר: ") +
-                slotLabel.format(start) + " (שעון ישראל, כפוף לאישור)"
+                slotLabel.format(start) + " (שעון ישראל)"
               : "אשמח שתחזרו אליי לתיאום מועד.",
         ...(!demo ? ["שם: " + name.value.trim(), "טלפון לחזרה: " + phone.value.trim()] : []),
       ].filter(Boolean).join("\n");
