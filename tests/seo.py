@@ -84,6 +84,7 @@ for bot in ("OAI-SearchBot", "PerplexityBot", "Googlebot", "bingbot", "Google-In
         assert robots.can_fetch(bot, resource), (bot, resource)
 guides = {"/websites/", "/business-apps/", "/website-cost/"}
 assert {ORIGIN + path for path in guides}.issubset(locations)
+assert ORIGIN + "/bookeasy/accessibility/" in locations
 titles, descriptions = Counter(), Counter()
 pages = {}
 for url in locations:
