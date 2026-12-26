@@ -11,8 +11,8 @@ body.catalog{--blue:#194cda;--ink:#101f3d;--muted:#475973;--line:#dce3ef;margin:
 .catalog a:focus-visible,.catalog button:focus-visible{outline:3px solid #3981e8;outline-offset:4px}
 .wrap{width:min(1180px,89%);margin-inline:auto}
 .bar{position:sticky;top:0;z-index:8;background:#fffffffa;border-bottom:1px solid #e7ebf3}
-.bar .wrap,.bar nav,.identity,.primary,.plain,.actions,.maker,.row,.calculator,.sample-head,.times,.selection,.plan-top,.agenda-head,.agenda p,.invitation .wrap,.catalog footer{display:flex;align-items:center}
-.bar .wrap,.row,.sample-head,.selection,.agenda-head,.invitation .wrap{justify-content:space-between}
+.bar .wrap,.bar nav,.identity,.primary,.plain,.actions,.maker,.row,.calculator,.sample-head,.times,.selection,.plan-top,.invitation .wrap,.catalog footer{display:flex;align-items:center}
+.bar .wrap,.row,.sample-head,.selection,.invitation .wrap{justify-content:space-between}
 .bar .wrap{min-height:78px;gap:20px}
 .bar nav{gap:clamp(24px,3vw,50px);font-weight:550}
 .bar nav a:hover,.catalog footer a:hover{color:var(--blue)}
@@ -83,19 +83,21 @@ body.catalog{--blue:#194cda;--ink:#101f3d;--muted:#475973;--line:#dce3ef;margin:
 .process,.answers{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:86px 0}
 .process{align-items:center}
 .catalog .process ol{padding:0;list-style:none;margin:34px 0;counter-reset:steps}
-.process li{padding-right:62px;position:relative;counter-increment:steps}
-.process li+li{margin-top:28px}
-.process li:before{content:counter(steps,decimal-leading-zero);position:absolute;right:0;top:0;font-weight:750;background:#e7eeff;border-radius:50%;color:var(--blue);width:43px;height:43px;display:grid;place-items:center}
-.process li p,.answers details p{margin-top:6px;color:var(--muted)}
-.agenda{background:#1b48bf;position:relative;isolation:isolate;padding:12% 9%;border-radius:24px;overflow:hidden}
-.agenda:before{content:"";position:absolute;inset:-10%;background:repeating-radial-gradient(ellipse at 5% 100%,#ffffff25 0 1px,transparent 2px 29px);z-index:-1}
-.agenda>div{padding:28px;border-radius:18px;background:white;box-shadow:0 18px 30px #0b296b38}
-.agenda-head strong{font-size:24px;letter-spacing:-.5px}
-.agenda-head{padding-bottom:18px}
-.agenda p{gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.agenda p:last-child{padding-bottom:0;color:#5a6f8f}
-.agenda time{font-variant-numeric:tabular-nums}
-.agenda span{margin-inline-start:auto;color:#006957;background:#e3f6ed;font-size:14px;border-radius:6px;padding:3px 9px}
+.process ol li{padding-right:62px;position:relative;counter-increment:steps}
+.process ol li+li{margin-top:28px}
+.process ol li:before{content:counter(steps,decimal-leading-zero);position:absolute;right:0;top:0;font-weight:750;background:#e7eeff;border-radius:50%;color:var(--blue);width:43px;height:43px;display:grid;place-items:center}
+.process ol li p,.answers details p{margin-top:6px;color:var(--muted)}
+/* Static example of the manager dashboard’s “הזמנות להיום” panel. */
+.agenda{padding:10% 9.5%;border-radius:24px;background:#f4f7f5}
+.agenda-panel{padding:20px;border:1px solid #dfe8e3;border-radius:8px;background:#fffffff0;color:#0e2b30;box-shadow:0 16px 44px #0e2b3014;font-size:1rem;line-height:1.5}
+.agenda h3{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:1.25rem;line-height:1.4;letter-spacing:normal;font-weight:800}
+.agenda svg{flex:none;color:#0b6f64}
+.agenda ul{list-style:none;padding:0;display:grid;gap:12px}
+.agenda li{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;padding:16px;background:#f4f7f5;border:1px solid #dfe8e3;border-radius:8px}
+.agenda strong{font-weight:800}
+.agenda li p{margin-top:4px;color:#5a6e70;font-size:.875rem;line-height:1.25rem}
+.agenda time{display:inline-block}
+.agenda span{padding:4px 12px;background:#e8f3ef;color:#0b6f64;border-radius:999px;font-size:.75rem;line-height:1rem;font-weight:800}
 .answers{border-top:1px solid var(--line);grid-template-columns:1fr 1.8fr}
 .answers details{border-bottom:1px solid var(--line);padding:20px 0}
 .answers details:first-child{padding-top:4px}
@@ -113,7 +115,7 @@ footer a:first-child{margin-inline-end:auto;font:900 21px Arial;letter-spacing:-
 .plan{padding:20px 16px 10px}.plan-grid{gap:12px}
 .actions{gap:10px}.actions a.primary,.actions a.plain{padding:12px 16px;gap:10px;font-size:16px}
 .sample{width:92%;right:-4%;padding:15px}
-.agenda{padding:8% 6%}
+.agenda{padding:6%}
 }
 @media(max-width:850px){
 .bar nav{display:none}.opening,.process,.answers{grid-template-columns:1fr;gap:36px}
@@ -130,6 +132,7 @@ footer a:first-child{margin-inline-end:auto;font:900 21px Arial;letter-spacing:-
 footer a:first-child{margin-inline-end:0}
 #cost-note{text-align:right}
 }
+@media(max-width:639px){.agenda{padding:0}.agenda li{flex-direction:column}}
 @media(max-width:530px){
 .bar .primary{font-size:15px;gap:6px;min-height:40px;padding:8px 13px}
 .identity{font-size:24px;gap:6px}.identity img{width:32px;height:32px}
@@ -144,10 +147,9 @@ footer a:first-child{margin-inline-end:0}
 .catalog h2{font-size:32px}
 .plan h3{font-size:26px}
 .plan-top>div{display:block}.plan-top p{margin-top:2px}
-.agenda>div{padding:16px}.agenda p{font-size:15px;gap:8px}.agenda span{font-size:12px}
 .answers summary{font-size:18px}
 }
-@media(max-width:365px){.actions .plain{width:100%}.plan{padding-inline:16px}.sample-head img{width:24px;height:24px}.sample-head{gap:6px;font-size:15px}.sample{padding:10px}.selection{font-size:12px}.agenda p{flex-wrap:wrap}.agenda-head strong{font-size:20px}.catalog .starting{font-size:13px}}
+@media(max-width:365px){.actions .plain{width:100%}.plan{padding-inline:16px}.sample-head img{width:24px;height:24px}.sample-head{gap:6px;font-size:15px}.sample{padding:10px}.selection{font-size:12px}.catalog .starting{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.catalog *{transition:none!important}}
 
 /* BookEasy landing motion from ocean.css, scoped to the three-plan catalog. */
