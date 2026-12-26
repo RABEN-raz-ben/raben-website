@@ -36,14 +36,25 @@ async preview => {
       const b = await shots.last().boundingBox();
       assert(Math.abs(b.y-a.y)<1 && b.x<a.x && Math.abs(a.width-b.width)<1,
         'The two raw screenshots must be equal-width and side by side on every viewport');
+      assert.match(await shots.last().getAttribute('aria-label'), /Basic.*Plus.*Premium/);
       assert.match(await book.locator('.bookeasy-site-heading strong').innerText(),/מקליק לתור/);
       assert.equal(await book.locator('.bookeasy-site-heading svg').count(),1);
       for (const img of await book.locator('.bookeasy-actual-shots img').all()) {
         await img.scrollIntoViewIfNeeded();
-        assert(await img.evaluate(i=>i.decode().then(()=>i.naturalWidth>=780)));
+        const [naturalWidth, naturalHeight] = await img.evaluate(async i => {
+          await i.decode();
+          return [i.naturalWidth, i.naturalHeight];
+        });
+        assert(naturalWidth >= 780 && naturalWidth * 3 === naturalHeight * 4, 'Use sharp 4:3 captures without cropping');
       }
+      const [first, second] = await shots.evaluateAll(links => links.map(link => link.getBoundingClientRect().height));
+      assert(first > 0 && Math.abs(first - second) < 1, 'Loaded screenshots must end at the same height');
       assert.match(await page.locator('#website-services').innerText(),/להביא יותר לקוחות/);
       const plant = cards.first();
+      if (width > 680) {
+        const previews = await cards.locator('figure').evaluateAll(figures => figures.map(f => f.getBoundingClientRect().bottom));
+        assert(Math.abs(previews[0] - previews[1]) < 1, 'The adjacent project previews must share a baseline');
+      }
       await plant.locator('figure').scrollIntoViewIfNeeded();
       for (const img of await plant.locator('figure img').all()) assert(await img.evaluate(i=>i.decode().then(()=>i.naturalWidth>0)));
       await book.locator('[data-portfolio-motion]').scrollIntoViewIfNeeded();
