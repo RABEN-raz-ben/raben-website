@@ -163,17 +163,19 @@ footer a:first-child{margin-inline-end:0}
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath fill='%2376b5fc' d='M239 8Q145 -7 3 6Q-2 7 2 11Q136 2 238 11Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .catalog :where(#heading, .promise > p, .actions, .scene > img),
+  .catalog :where(#heading, .promise > p, .actions),
   .catalog .bookeasy-arrived:not(.plan-top, .slots) {
-    animation: be-rise var(--be-enter) var(--be-ease) backwards;
+    animation: be-rise var(--be-enter) var(--be-ease) var(--plan-delay, 0ms) backwards;
   }
-  .catalog .promise > p { animation-delay: 55ms; }
-  .catalog .promise :is(.actions, .starting) { animation-delay: 105ms; }
-  #heading em::after { animation: bookeasy-draw 740ms var(--be-ease) 280ms backwards; }
-  .catalog .agenda.bookeasy-arrived img { animation: be-preview var(--be-enter) var(--be-ease); }
+  .catalog .promise > p { animation-delay: 110ms; }
+  .catalog .promise :is(.actions, .starting) { animation-delay: 210ms; }
+  #heading em::after { animation: bookeasy-draw 980ms var(--be-ease) 350ms backwards; }
+  .scene > img { animation: bookeasy-photo 1100ms var(--be-ease); }
+  .catalog .agenda.bookeasy-arrived img { animation: be-preview 1100ms var(--be-ease); }
   @media (min-width: 851px) {
-    .catalog .plan:nth-child(2) { animation-delay: 55ms; }
-    .catalog .plan:nth-child(3) { animation-delay: 110ms; }
+    .catalog .sample.bookeasy-arrived { animation-delay: 230ms; }
+    .catalog .plan:nth-child(2) { --plan-delay: 120ms; }
+    .catalog .plan:nth-child(3) { --plan-delay: 240ms; }
   }
 
   .catalog :is(.primary,.plain,.apply,.plan,.answers summary) {
@@ -188,13 +190,27 @@ footer a:first-child{margin-inline-end:0}
   .screen img { transition: scale var(--be-enter) var(--be-ease); }
   /* Reverse foreground and background together so a new choice stays legible. */
   .times button { transition: box-shadow var(--be-change) var(--be-ease), scale var(--be-press) var(--be-ease); }
-  .times [aria-pressed=true] { box-shadow: 0 3px 9px #194cda30; }
+  .times [aria-pressed=true] {
+    box-shadow: 0 3px 9px #194cda30;
+    animation: bookeasy-selection var(--be-enter) var(--be-ease);
+  }
   @media (hover: hover) and (pointer: fine) {
-    .plan:is(:hover,:focus-within) { transform: translateY(-3px); box-shadow: 0 16px 32px #26354b19; }
-    .screen:is(:hover,:focus-visible) img { scale: 1.035; }
-    .catalog :is(.primary,.plain,.apply):hover { transform: translateY(-2px); }
-    .catalog :is(.primary,.plain):hover svg { translate: -3px; }
+    .plan:is(:hover,:focus-within) { transform: translateY(-5px); box-shadow: 0 18px 36px #26354b1e; }
+    .screen:is(:hover,:focus-visible) img { scale: 1.045; }
+    .catalog :is(.primary,.plain,.apply):hover { transform: translateY(-3px); }
+    .catalog :is(.primary,.plain):hover svg { translate: -5px; }
     .answers summary:hover { background: #edf3fb; }
+  }
+
+  /* Let the plans settle into place as the staff-count message appears. */
+  @supports (interpolate-size: allow-keywords) {
+    #cost-note {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition: block-size var(--be-change) var(--be-ease), margin-top var(--be-change) var(--be-ease);
+    }
+    #cost-note:not(:empty) { block-size: auto; }
   }
 
   /* Native disclosure and keyboard behavior, with a fade on older browsers. */
@@ -211,7 +227,7 @@ footer a:first-child{margin-inline-end:0}
   }
   /* Run once on entry, even if the visitor switches times. */
   .times.bookeasy-arrived {
-    animation: bookeasy-shine 950ms ease-in-out both;
+    animation: bookeasy-shine 1150ms var(--be-ease) 240ms both;
   }
   .times.bookeasy-arrived [aria-pressed=true] {
     background-image: linear-gradient(105deg, transparent 35%, #88c5ff99 50%, transparent 65%);
@@ -226,12 +242,12 @@ footer a:first-child{margin-inline-end:0}
     z-index: -1;
     border-radius: 10px;
     background: linear-gradient(100deg, #e9f4ff, #cde4ff);
-    animation: bookeasy-draw 850ms ease-in-out 150ms backwards;
+    animation: bookeasy-draw 1050ms var(--be-ease) 300ms backwards;
   }
   .bookeasy-arrived + .selection #chosen::before {
     display: inline-block;
     border-radius: 50%;
-    animation: bookeasy-confirm 650ms ease-out 250ms;
+    animation: bookeasy-confirm var(--be-enter) var(--be-ease) 400ms;
   }
   #premium .plan-top { --tint: #f5dda3; }
   .plan-top.bookeasy-arrived::after {
@@ -243,19 +259,27 @@ footer a:first-child{margin-inline-end:0}
     background: linear-gradient(110deg, var(--tint, #dceaff) 20%, transparent 145%);
     pointer-events: none;
     z-index: -1;
-    animation: bookeasy-draw 950ms ease-in-out both;
+    animation: bookeasy-draw 1100ms var(--be-ease) var(--plan-delay, 0ms) both;
   }
   .plan-top.bookeasy-arrived .plan-art g {
     stroke-dasharray: 250;
-    animation: bookeasy-art 1200ms ease-in-out;
+    animation: bookeasy-art 1300ms var(--be-ease) var(--plan-delay, 0ms) backwards;
   }
+}
+@keyframes bookeasy-photo {
+  from { opacity: .45; translate: 0 var(--be-rise); scale: .97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes bookeasy-selection {
+  from { box-shadow: 0 0 0 2px #194cda52, 0 3px 9px #194cda30; }
+  to { box-shadow: 0 0 0 7px transparent, 0 3px 9px #194cda30; }
 }
 @keyframes bookeasy-soft-fade {
   from { opacity: .68; }
   to { opacity: 1; }
 }
 @keyframes be-preview {
-  from { scale: .97; }
+  from { scale: .94; }
   to { scale: 1; }
 }
 @keyframes bookeasy-draw {

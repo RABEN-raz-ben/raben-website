@@ -138,26 +138,28 @@ body,#demo>main{
   #demo #bookeasy-cover h1 { animation:none }
   #bookeasy-cover .container-shell>div:nth-child(2)>div:first-child,
   #booking section:has(#fixture-confirmation) { animation:be-rise var(--be-enter) var(--be-ease) }
-  #bookeasy-cover [class~="bg-white/12"] { animation:be-rise var(--be-enter) var(--be-ease) 80ms backwards }
+  #bookeasy-cover [class~="bg-white/12"] { animation:be-rise var(--be-enter) var(--be-ease) 180ms backwards }
 
   /* A week change replaces the rows. Keep the navigation and the active slot still. */
   .week-row, .week-released, #booking form>.mt-4, #studio-diary[open] {
-    --be-rise:6px;
+    --be-rise:10px;
     animation:be-rise var(--be-change) var(--be-ease);
   }
   #booking aside .h-2>div { transition:width var(--be-change) var(--be-ease) }
   #booking aside .grid>div, #demo :is(a,button), .studio-nav button, #studio-diary button, .bookeasy-request a {
-    transition-property:background-color,border-color,box-shadow,color,filter,transform,scale;
-    transition-duration:var(--be-press);
+    transition:background-color var(--be-press), border-color var(--be-press),
+      color var(--be-press), scale var(--be-press), box-shadow var(--be-change),
+      filter var(--be-change), transform var(--be-change);
     transition-timing-function:var(--be-ease);
   }
   :is(button:enabled,a):active { scale:.985 }
   @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%) {
     #booking h2:not(#fixture-confirmation), .bookeasy-request {
-      animation:be-rise linear both;
+      animation:be-rise var(--be-ease) both;
       animation-timeline:view();
       animation-range:entry 0% entry 100%;
     }
+    #booking h2:not(#fixture-confirmation) { animation-range:entry 0% entry calc(100% + 90px) }
   }
 }
 @media(prefers-reduced-motion:reduce){

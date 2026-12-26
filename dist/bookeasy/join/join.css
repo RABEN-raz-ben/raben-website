@@ -68,11 +68,16 @@
   .bookeasy-join .bookeasy-arrived:not(.slots) {
     animation: be-rise var(--be-enter) var(--be-ease) backwards;
   }
-  .bookeasy-join .join-head .lede { animation-delay: 55ms; }
+  .bookeasy-join .join-head .lede { animation-delay: 110ms; }
+  @media (min-width: 761px) {
+    .bookeasy-join .surface-preview.bookeasy-arrived { animation-delay: 190ms; }
+  }
   .bookeasy-join .join-head > div:not([hidden]),
   .bookeasy-join .join-form [data-state]:not(:empty) {
-    animation: bookeasy-soft-fade var(--be-change) var(--be-ease);
+    --be-rise: 10px;
+    animation: be-rise var(--be-change) var(--be-ease);
   }
+  .bookeasy-join .join-head > div:not([hidden]) { animation: be-rise var(--be-enter) var(--be-ease) 170ms backwards; }
   .bookeasy-join .join-group :is(input,textarea,select), .bookeasy-join .surface-preview {
     transition: border-color var(--be-change) var(--be-ease), box-shadow var(--be-change) var(--be-ease);
   }
@@ -83,7 +88,7 @@
       box-shadow var(--be-change) var(--be-ease);
   }
   @media (hover: hover) and (pointer: fine) {
-    .bookeasy-join .button:enabled:hover { translate: 0 -2px; }
+    .bookeasy-join .button:enabled:hover { translate: 0 -3px; }
   }
   .bookeasy-join .button:enabled:active { scale: .98; }
 }
