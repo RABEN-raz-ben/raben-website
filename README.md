@@ -31,7 +31,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | חלונות תצוגה והדגמה ולוח פרויקטים | `dist/projects.js` להתנהגות, `dist/projects.css` לעיצוב לפי צבעי המותג, `dist/assets/projects/catalog.json` לתוכן |
 | בקשות הצעת מחיר והצטרפות ל־BookEasy | `dist/contact.js`, `dist/contact.css`, `dist/bookeasy/join/` |
 | עמוד המוצר וההרשמה של BookEasy | `dist/bookeasy/index.html`, `plans.css`, `landing-motion.js`, `team.css`, `join/` ו־`ocean.css` |
-| תנועה משותפת וקישורי ההדגמות | `dist/bookeasy/motion.css`, `dist/bookeasy/demo/` |
+| תנועה משותפת וקישורי ההדגמות | `dist/bookeasy/entrances.js`, `dist/bookeasy/motion.css`, `dist/bookeasy/demo/` |
 | הדגמות Basic, Plus ו־Premium | `dist/b/` לדפי הכניסה, `dist/bookeasy/sandbox/` לממשק ולמדריך |
 | זמינות שבועית ורשימת המתנה בהדגמות | `dist/bookeasy/sandbox/week.js` ו־`week.css` |
 | הדגמות נפרדות בתיק העבודות ובאתר השטיפה | `dist/assets/projects/bookeasy/demo/`, `dist/bookeasy/wash/` |
@@ -49,7 +49,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 
 בימי שני וחמישי אפשר לנסות את ״רשימת המתנה״. לחיצה על ״הדמיית ביטול״ חושפת שעה פנויה שאפשר לבחור כדי להמשיך בהזמנה. ההדמיה נשמרת בלשונית לפי עסק, שירות ותאריך. היא אינה שולחת הודעות או משנה הזמנות קיימות. שבת מסומנת כיום סגור.
 
-זמני התנועה והמרחקים מוגדרים ב־`dist/bookeasy/motion.css`. בתוך `dist/bookeasy/sandbox/`, הקובץ `showcase-motion.js` מטפל בכניסת רכיבים ובגלריה, ו־`motion.css` במשוב ובמעברים. הפונקציות `useDemoGuide` ו־`scrollToDemoStep` ב־`demo.js` מסנכרנות את המדריך, המיקוד והגלילה. מגע, גלגלת או מקש עוצרים את הגלילה האוטומטית. בהעדפת תנועה מופחתת המיקוד עובר מיד.
+הקובץ `dist/bookeasy/entrances.js` מכין להנפשה רק רכיבים שנמצאים מתחת למסך. כל רכיב נכנס פעם אחת ונשאר גלוי גם בגלילה חזרה ובמעבר בין שלבי ההזמנה. זמני התנועה והמרחקים מוגדרים ב־`dist/bookeasy/motion.css`. בתוך `dist/bookeasy/sandbox/`, הקובץ `showcase-motion.js` מטפל בכניסת רכיבים ובגלריה, ו־`motion.css` במשוב ובמעברים. הפונקציות `useDemoGuide` ו־`scrollToDemoStep` ב־`demo.js` מסנכרנות את המדריך, המיקוד והגלילה. מגע, גלגלת או מקש עוצרים את הגלילה האוטומטית. בהעדפת תנועה מופחתת המיקוד עובר מיד.
 
 ## שיוך פניות ומדידה
 
@@ -84,6 +84,7 @@ playwright-cli run-code --filename=tests/home-performance.browser.js
 playwright-cli run-code --filename=tests/home-motion.browser.js
 playwright-cli run-code --filename=tests/bookeasy-demo-guide.browser.js
 playwright-cli run-code --filename=tests/bookeasy-motion.browser.js
+playwright-cli run-code --filename=tests/bookeasy-scroll.browser.js
 ```
 
 [תוצאות הבדיקות והשוואת הביצועים](docs/DESIGN-VERIFICATION.md). הקובץ `tests/gallery.browser.js` מתעד את הגלריה מהגרסה הקודמת.
