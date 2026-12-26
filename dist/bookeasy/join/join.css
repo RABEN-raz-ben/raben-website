@@ -55,22 +55,21 @@
 .bookeasy-join[data-plan=premium] .slots.bookeasy-arrived + .preview-note::after {
   background: linear-gradient(100deg,#fff8e8,#ffedbc);
 }
-.bookeasy-join[data-plan=premium] .slots.bookeasy-arrived .selected {
-  background-image: linear-gradient(105deg,transparent 35%,#ffe5a280 50%,transparent 65%);
-}
 .bookeasy-join[data-plan=premium] :is(.glass,.top,.footer,.preview-head) { border-color: var(--edge); }
 .bookeasy-join[data-plan=premium] .button[type=submit] {
   background: linear-gradient(110deg,#764907,#956417);
   box-shadow: 0 5px 14px #80530c22;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bookeasy-join #join-title, .bookeasy-join .join-head .lede,
-  .bookeasy-join .bookeasy-arrived:not(.slots) {
+  .bookeasy-join .surface-preview[data-be-enter] {
+    animation: be-rise var(--be-enter) var(--be-ease) var(--be-delay, 0ms) backwards;
+  }
+  .bookeasy-join #join-title, .bookeasy-join .join-head .lede {
     animation: be-rise var(--be-enter) var(--be-ease) backwards;
   }
   .bookeasy-join .join-head .lede { animation-delay: 110ms; }
   @media (min-width: 761px) {
-    .bookeasy-join .surface-preview.bookeasy-arrived { animation-delay: 190ms; }
+    .bookeasy-join .surface-preview { --be-delay: 160ms; }
   }
   .bookeasy-join .join-head > div:not([hidden]),
   .bookeasy-join .join-form [data-state]:not(:empty) {

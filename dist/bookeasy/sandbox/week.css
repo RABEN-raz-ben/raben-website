@@ -153,10 +153,7 @@
   #booking .week-joined button { font-size: .8rem; padding: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #booking[data-step=date] [data-day] {
-    animation: week-arrive var(--be-enter) var(--be-ease) backwards;
-    animation-delay: calc(180ms + 55ms * var(--row));
-  }
+  #booking [data-day] { --be-rise: 10px; --be-delay: calc(35ms * var(--row)); }
   .week-extra { transition: grid-template-rows var(--be-change) var(--be-ease), padding var(--be-change) var(--be-ease); }
   .week-extra > div {
     transition: display var(--be-change) allow-discrete, padding var(--be-change) var(--be-ease);

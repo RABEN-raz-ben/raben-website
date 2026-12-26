@@ -45,19 +45,11 @@
     transition: border-color var(--be-change) var(--be-ease),
       box-shadow var(--be-change) var(--be-ease);
   }
-  #booking[data-step=date] .week-nav {
-    animation: be-hint var(--be-enter) var(--be-ease);
-  }
-  #booking[data-step=details] form > div:first-child,
-  #booking[data-step=review] [data-review],
+  #booking form label:has(input[type=tel]) { --be-delay: 70ms; }
+  #booking form label:has(textarea) { --be-delay: 140ms; }
   #booking[data-step=complete] .soft-card {
     animation: be-hint var(--be-enter) var(--be-ease) backwards;
   }
-  #booking[data-step=details] form label {
-    animation: be-rise var(--be-enter) var(--be-ease) 200ms backwards;
-  }
-  #booking[data-step=details] form label:has(input[type=tel]) { animation-delay: 270ms; }
-  #booking[data-step=details] form label:has(textarea) { animation-delay: 340ms; }
   #booking[data-step=complete] .soft-card > div:first-child {
     animation: be-check var(--be-enter) var(--be-ease) 100ms backwards;
   }
@@ -93,7 +85,7 @@
   /* One-shot entrances. Sticky headers and dialogs never get transformed ancestors. */
   [class*="shop_cover__"] > div, [class*="landing_pitch__"] > *,
   [class*="premium_identity__"] > *, [class*="premium_story__"] > div,
-  [class*="premium_block__"] > h1, main .be-arrived {
+  [class*="premium_block__"] > h1 {
     animation: be-rise var(--be-enter) var(--be-ease) backwards;
   }
   :is([class*="landing_pitch__"], [class*="premium_identity__"]) > :nth-child(2) { animation-delay: 50ms; }

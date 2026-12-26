@@ -17,6 +17,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Both states share the same first frame, including any stagger delay. */
+  [data-be-pending]:not(:focus-within) { opacity: .35; translate: 0 var(--be-rise); }
+  [data-be-enter] {
+    animation: be-rise var(--be-enter) var(--be-ease) var(--be-delay, 0ms) backwards;
+  }
+
   .demo-chooser > * { animation: be-rise var(--be-enter) var(--be-ease) backwards; }
   .demo-chooser h1 { animation-delay: 70ms; }
   .demo-chooser h1 + p { animation-delay: 140ms; }

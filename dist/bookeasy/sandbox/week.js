@@ -112,6 +112,11 @@
     }, [current, dates, now, schedule, scope]);
 
     React.useLayoutEffect(() => {
+      if (!current) return;
+      return window.bookEasyEntrances?.(shell.current.querySelectorAll('[data-day]'));
+    }, [current, schedule]);
+
+    React.useLayoutEffect(() => {
       if (!focusAfter.current) return;
       shell.current.querySelector(focusAfter.current)?.focus({preventScroll: true});
       focusAfter.current = null;

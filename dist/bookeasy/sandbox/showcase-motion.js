@@ -14,16 +14,7 @@
   function observePage() {
     if (!app.querySelector('main')) return;
     mount.disconnect();
-    if (!allowed.matches || !('IntersectionObserver' in window)) return;
-    const arrivals = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        arrivals.unobserve(target);
-        if (!target.matches(':focus-within')) target.classList.add('be-arrived');
-      }
-    }, {rootMargin: '0px 0px -24px'});
-    app.querySelectorAll(highlights).forEach(el => arrivals.observe(el));
-    allowed.addEventListener?.('change', () => arrivals.disconnect(), {once: true});
+    window.bookEasyEntrances?.(app.querySelectorAll(highlights));
   }
 
   const mount = new MutationObserver(observePage);
@@ -40,7 +31,9 @@
     if (seen.has(target) && allowed.matches && target.animate) {
       photoTransition?.cancel();
       const style = getComputedStyle(target);
-      photoTransition = target.animate({opacity: [.55, 1]}, {
+      // Let the browser keep the old pixels until the replacement has loaded.
+      // Keep the image fully opaque even during rapid previous/next taps.
+      photoTransition = target.animate({scale: [1, 1.012, 1]}, {
         duration: parseFloat(style.getPropertyValue('--be-change')),
         easing: style.getPropertyValue('--be-ease')
       });

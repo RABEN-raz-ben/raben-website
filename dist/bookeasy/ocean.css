@@ -367,11 +367,6 @@
   .bookeasy-landing .highlight::after {
     animation: bookeasy-draw 780ms ease-in-out 380ms backwards;
   }
-  .bookeasy-landing .slots.bookeasy-arrived .selected {
-    background-image: linear-gradient(105deg, transparent 35%, #88c5ff99 50%, transparent 65%);
-    background-size: 320% 100%;
-    animation: bookeasy-shine 950ms ease-in-out both;
-  }
   .bookeasy-landing .slots.bookeasy-arrived + .preview-note::after {
     content: "";
     position: absolute;
@@ -395,10 +390,6 @@
     animation: bookeasy-draw 950ms ease-in-out both;
     inset-inline-start: calc(4px - .55rem);
   }
-  .bookeasy-landing .plan-top.bookeasy-arrived .plan-art g {
-    stroke-dasharray: 250;
-    animation: bookeasy-art 1200ms ease-in-out;
-  }
 }
 @keyframes bookeasy-intro {
   from { opacity: .3; transform: translateY(15px); }
@@ -410,14 +401,6 @@
 }
 @keyframes bookeasy-confirm {
   45% { transform: scale(1.18); box-shadow: 0 0 0 3px #c6dfff; }
-}
-@keyframes bookeasy-shine {
-  from { background-position: 100% 0; }
-  to { background-position: 0 0; }
-}
-@keyframes bookeasy-art {
-  from { stroke-dashoffset: 250; }
-  to { stroke-dashoffset: 0; }
 }
 
 /* Consistent BookEasy public-page component scale (landing and join only). */

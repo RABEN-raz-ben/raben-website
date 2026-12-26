@@ -81,13 +81,6 @@ html:has(body:not(.booking)) { scroll-padding-block-end:calc(6rem + env(safe-are
     animation:be-rise var(--be-change) var(--be-ease);
   }
   #calendar-options { animation:none }
-  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%) {
-    .section-title, .service-info {
-      animation:be-rise var(--be-ease) both;
-      animation-timeline:view(block 0px);
-      animation-range:entry 0% entry calc(100% + 90px);
-    }
-  }
 }
 @media(prefers-reduced-motion:reduce){
   #fleet button:hover img { transform:none }
