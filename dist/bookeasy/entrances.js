@@ -1,7 +1,7 @@
 // Prepare only elements still below the viewport. A late observer callback
 // must never dim or move something that has already been painted in view.
 window.bookEasyEntrances = function bookEasyEntrances(elements) {
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const motion = (window.bookEasyFullMotion || matchMedia('(prefers-reduced-motion: no-preference)'));
   if (!motion.matches || !('IntersectionObserver' in window)) return;
 
   const bottom = document.documentElement.clientHeight;

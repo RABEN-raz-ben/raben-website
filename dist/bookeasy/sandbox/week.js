@@ -146,17 +146,19 @@
     function button(props, ...children) {
       return h('button', {type:'button', ...props}, ...children);
     }
-    function fullDay(day) {
+    function fullDay(day, label) {
       if (!day.waiting) return h('div', {className:'week-wait'},
         h('span', null, 'הכול תפוס'),
-        button({'data-wait':'', onClick:() => change(day, 'waiting', 'הצטרפתם לרשימת ההמתנה', '[data-leave]')},
+        button({'data-wait':'', 'aria-label':'רשימת המתנה ליום ' + label,
+          onClick:() => change(day, 'waiting', 'הצטרפתם לרשימת ההמתנה', '[data-leave]')},
           icon('bell'), 'רשימת המתנה'));
       return h('div', {className:'week-joined'},
         h('strong', null, icon('check'), 'הצטרפתם לרשימת ההמתנה'),
         h('div', null,
-          day.candidate && button({'data-release':'', onClick:() =>
+          day.candidate && button({'data-release':'', 'aria-label':'הדמיית ביטול ביום ' + label, onClick:() =>
             change(day, day.candidate.startTime, 'התפנה תור בשעה ' + day.candidate.startTime, '[data-slot]')}, 'הדמיית ביטול'),
-          button({'data-leave':'', onClick:() => change(day, null, 'יצאתם מרשימת ההמתנה', '[data-wait]')}, 'יציאה מהרשימה')));
+          button({'data-leave':'', 'aria-label':'יציאה מהרשימה ליום ' + label,
+            onClick:() => change(day, null, 'יצאתם מרשימת ההמתנה', '[data-wait]')}, 'יציאה מהרשימה')));
     }
     function row(date, index) {
       const day = dayModel(date, schedule.rows[index], scope, now);
@@ -177,13 +179,13 @@
         h('div', {className:'week-day'},
           h('strong', null, day.today ? 'היום' : day.name), h('time', {dateTime:date, dir:'ltr'}, day.short)),
         day.state === 'closed' ? h('div', {className:'week-closed'}, day.ended ? 'שעות הפעילות הסתיימו' : 'סגור') :
-        day.state === 'full' ? fullDay(day) :
+        day.state === 'full' ? fullDay(day, label) :
         h('div', {className:'week-hours'},
           ...day.featured.map(slot => slotButton(slot)),
           day.released && h('strong', {className:'week-released'}, 'התפנה תור'),
           day.more.length > 0 && button({
             'data-more':'', 'aria-expanded':open, 'aria-controls':id,
-            'aria-label':open ? 'סגירת שעות נוספות ליום ' + label : 'עוד ' + day.more.length + ' שעות ליום ' + label,
+            'aria-label':open ? 'פחות שעות ליום ' + label : '+' + day.more.length + ' שעות נוספות ליום ' + label,
             onClick:() => expand(open ? null : date)
           }, h('bdi', {dir:'ltr'}, open ? 'פחות' : '+' + day.more.length), icon('more'))),
         day.more.length > 0 && h('div', {id, className:'week-extra', inert:!open, 'aria-hidden':!open},

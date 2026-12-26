@@ -1,0 +1,17 @@
+.statement { max-width: 46rem; margin: 56px auto; width: 86%; line-height: 1.75; font-size: 19px; }
+.statement h1 { font-size: clamp(38px,5vw,58px); line-height: 1.15; }
+.statement h2 { margin-top: 32px; font-size: 26px; line-height: 1.3; }
+.statement p, .statement ul { margin-top: 14px; }
+.statement ul { padding-inline-start: 1.3em; }
+.statement li + li { margin-top: .5em; }
+.statement a, .catalog footer a { color: #1646b6; text-decoration: underline; text-underline-offset: .2em; }
+.statement #help { padding: 24px; margin-top: 32px; border-radius: 16px; background: #eff5ff; }
+.statement #help h2 { margin: 0; }
+.statement .updated { color: #465975; font-size: 16px; }
+.catalog .identity { gap: 0; }
+.catalog .identity img { margin-right: 6px; }
+.catalog .bar .wrap { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+@media (max-width: 480px) {
+  .catalog .bar .primary { font-size: 14px; padding-inline: 10px; }
+  .statement { margin: 30px auto; }
+}

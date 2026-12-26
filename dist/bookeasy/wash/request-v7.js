@@ -8,7 +8,7 @@
   const keys = Object.keys(services);
   const viewer = document.querySelector(".viewer");
   const zoom = $("focus-view");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = (window.bookEasyMotion || matchMedia("(prefers-reduced-motion: reduce)"));
   function icon(name) {
     // Only known catalog keys or local icon names are used here. Business copy
     // is always assigned with textContent.
@@ -324,7 +324,7 @@
     }
     for (const [id, { play }] of controls) {
       play.classList.toggle("current", key === id);
-      const label = (key === id ? "הדגמה חוזרת של " : "צפייה בהדגמה של ") + services[id].name;
+      const label = (key === id ? "הדגמה חוזרת של " : "הדגמה של ") + services[id].name;
       play.setAttribute("aria-label", label);
       play.title = label;
     }

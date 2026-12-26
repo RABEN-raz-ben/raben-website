@@ -59,7 +59,8 @@
 @media (prefers-reduced-motion: reduce) {
   #booking.demo-booking * { animation: none; transition: none; }
 }
-#booking .demo-guide .sr-only {
+#booking .demo-guide .sr-only,
+.booking-description {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -67,6 +68,11 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+#booking .booking-error {
+  color: #9f2020;
+  line-height: 1.45;
+}
+#booking input[aria-invalid=true] { border-color: #9f2020; }
 @media (max-width: 919px) {
   #booking [data-review] { margin-block-start: 54px; }
 }
