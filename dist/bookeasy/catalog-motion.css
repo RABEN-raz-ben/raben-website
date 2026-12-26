@@ -1,0 +1,78 @@
+/* Entrances below the fold are prepared once by entrances.js. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .scene img { animation: salon-settle 2.1s cubic-bezier(.23,.44,.22,1); transform-origin: 31% 40%; }
+  .scene img[data-loading] { opacity: 0; }
+  .scene img[data-loaded] { transition: opacity 1s var(--be-ease); }
+  .promise > * { animation: be-rise 1050ms var(--be-ease) backwards; }
+  #heading { animation-delay: 85ms; }
+  .promise p { animation-delay: 170ms; }
+  .promise .actions { animation-delay: 260ms; }
+  .promise .starting { animation-delay: 330ms; }
+  .menu-toggle span { transition: transform var(--be-press) var(--be-ease); }
+  .menu-toggle[aria-expanded=true] + nav { --be-rise: -8px; animation: be-rise var(--be-change) var(--be-ease); }
+
+  .catalog :is(.primary,.plain,.apply,.bar nav a,footer a,summary) {
+    transition: background-color 360ms var(--be-ease), color 360ms var(--be-ease),
+      border-color var(--be-change) var(--be-ease), scale var(--be-press) var(--be-ease);
+  }
+  .catalog :is(.primary,.plain,.apply,.times button,.screen):active { scale: .98; }
+  .catalog :is(.primary,.plain) svg { transition: translate var(--be-change) var(--be-ease); }
+  .times button { transition: box-shadow var(--be-change) var(--be-ease), scale var(--be-press) var(--be-ease); }
+  .times [aria-pressed=true] { animation: confirm-slot 680ms var(--be-ease); }
+  .screen { transition: scale var(--be-press) var(--be-ease); }
+  .screen img { transition: scale var(--be-enter) var(--be-ease); }
+  .answers summary::after { transition: rotate var(--be-change) var(--be-ease); }
+  @media (min-width: 801px) {
+    .plan:nth-child(2) { --be-delay: 95ms; }
+    .plan:nth-child(3) { --be-delay: 190ms; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .screen:is(:hover,:focus-visible) img { scale: 1.045; }
+    .catalog .primary:hover svg, .process .plain:hover svg { translate: -4px; }
+    .actions .plain:hover svg { translate: -2px -2px; }
+  }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    #cost-note {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--be-change) var(--be-ease), margin-top var(--be-change) var(--be-ease);
+    }
+    #cost-note:not(:empty) { block-size: auto; }
+    .answers details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition: block-size var(--be-change) var(--be-ease),
+        content-visibility var(--be-change) allow-discrete;
+    }
+    .answers details[open]::details-content { block-size: auto; }
+  }
+}
+@keyframes salon-settle {
+  from { transform: scale(1.022); }
+  to { transform: scale(1); }
+}
+@keyframes confirm-slot {
+  from { box-shadow: 0 0 0 1px #194cda55; }
+  to { box-shadow: 0 0 0 7px transparent; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .bar nav a:hover,.catalog footer a:hover,.answers summary:hover { color: var(--blue); }
+  .bar .primary:hover,.plan-actions .primary:hover { background: var(--blue); }
+  .actions .primary:hover { background: #1744c0; }
+  .actions .plain:hover { color: var(--ice); }
+  .catalog .times button[aria-pressed=false]:hover,.plan-actions .apply:hover,.process .plain:hover {
+    background: #eff5ff;
+    border-color: #9cb8ff;
+    color: var(--blue);
+  }
+  .invitation .primary:hover { background: white; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog *, .catalog *::before, .catalog *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
