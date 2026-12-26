@@ -10,7 +10,7 @@
 
 [פתיח בנייד](docs/screenshots/mobile.png) · [דוגמאות לאתרים](docs/screenshots/examples.png) · [טופס במחשב](docs/screenshots/contact.png) · [טופס בנייד](docs/screenshots/contact-mobile.png) · [הצטרפות ל־BookEasy בנייד](docs/screenshots/bookeasy-join.png)
 
-[תיק הפרויקטים במחשב](docs/screenshots/portfolio-desktop.jpg) · [תיק הפרויקטים בנייד](docs/screenshots/portfolio-mobile.jpg)
+[כרטיסיית BookEasy בנייד](docs/screenshots/bookeasy-card-mobile.png) · [תיק הפרויקטים במחשב](docs/screenshots/portfolio-desktop.jpg) · [תיק הפרויקטים בנייד](docs/screenshots/portfolio-mobile.jpg)
 
 ## הרצה מקומית
 
@@ -120,6 +120,14 @@ playwright-cli run-code --filename=tests/bookeasy-plus-hero.browser.js
 ```
 
 [תוצאות הבדיקות והשוואת הביצועים](docs/DESIGN-VERIFICATION.md). הקובץ `tests/gallery.browser.js` מתעד את הגלריה מהגרסה הקודמת.
+
+### צילומי BookEasy בתיק העבודות
+
+[כרטיסיית הבית](docs/screenshots/examples.png) מציגה את [דף הבית של BookEasy](https://www.raben.co.il/bookeasy/) ואת [השוואת שלושת המסלולים](https://www.raben.co.il/bookeasy/#plans). גם הכרטיס ב־`/projects/` משתמש בצילום דף הבית. שני הצילומים בפורמט WebP ובגודל 1440×1080, בתיקייה `dist/assets/projects/bookeasy/`.
+
+לעדכון הצילומים פותחים את האתר עם הפחתת תנועה וממתינים לטעינת התמונות והגופנים. מצלמים את דף הבית בחלון 960×720 בצפיפות 1.5 ואת המסלולים בחלון 1440×1080 בצפיפות 1 עם כותרת ההשוואה מתחת לסרגל הניווט. שומרים בשמות גרסה חדשים, מעדכנים את שני עמודי התיק ובודקים את היישור ואת הקישורים עם `tests/home-motion.browser.js`.
+
+### כרטיס השיתוף
 
 לעדכון כרטיס השיתוף מרנדרים את `docs/share-card.html` ב־1200×630, שומרים כ־JPEG בשם חדש ומעדכנים את `og:image` בדף הבית כדי שסורקים יוכלו למשוך את הגרסה החדשה.
 
