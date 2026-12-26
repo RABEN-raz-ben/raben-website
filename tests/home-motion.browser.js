@@ -60,38 +60,29 @@ async preview => {
           assert.equal(await page.locator('.hero-screen').evaluate(e=>getComputedStyle(e).animationName),'none');
         }
       }
-      const barberDemo = '/assets/projects/bookeasy/demo/';
-      for (const [entry, linkName, count] of [
-        ['/', /נסו את דמו המספרה/, 1],
-        ['/bookeasy/', /נסו (את דמו המספרה|בדמו המספרה)/, 2],
-        ['/bookeasy/join/', /לדמו המספרה/, 1],
-      ]) {
-        await page.goto(new URL(entry, url).href);
-        const links = page.getByRole('link', {name: linkName});
-        assert.deepEqual(await links.evaluateAll(links => links.map(link => link.getAttribute('href'))),
-          Array(count).fill(barberDemo));
-        const navigations = [];
+      // The portfolio points at the original barber. BookEasy links directly
+      // to the current plan, including the demo link in the signup footer.
+      const directDemo = async (link, path) => {
+        assert.equal(await link.getAttribute('href'), path);
+        const navigations = new Set();
         const capture = request => {
-          if (request.isNavigationRequest()) navigations.push(new URL(request.url()).pathname);
+          // The static server appends a slash before returning index.html.
+          if (request.isNavigationRequest()) navigations.add(new URL(request.url()).pathname.replace(/\/$/, ''));
         };
         page.on('request', capture);
-        await links.first().click();
+        await link.click();
         page.off('request', capture);
-        assert.deepEqual(navigations, [barberDemo], 'The chooser must not load on the way to the barber demo');
-        assert.equal(new URL(page.url()).pathname, barberDemo);
-      }
-      await page.goto(new URL('/bookeasy/', url).href);
-      assert.equal(await page.getByRole('link', {name: 'לדמו Demo Wash'}).getAttribute('href'), '/bookeasy/wash/');
-      if (javaScriptEnabled) {
-        await page.goto(new URL('/bookeasy/join/?plan=premium', url).href);
-        const wash = page.getByRole('link', {name: 'לדמו Demo Wash'});
-        assert.equal(await wash.getAttribute('href'), '/bookeasy/wash/');
-        const navigations = [];
-        page.on('request', request => {
-          if (request.isNavigationRequest()) navigations.push(new URL(request.url()).pathname);
-        });
-        await wash.click();
-        assert.deepEqual(navigations, ['/bookeasy/wash/'], 'The chooser must not load on the way to Demo Wash');
+        assert.deepEqual([...navigations], [path.replace(/\/$/, '')]);
+        assert.equal(new URL(page.url()).pathname.replace(/\/$/, ''), path.replace(/\/$/, ''));
+      };
+      await directDemo(book.getByRole('link', {name: 'נסו את דמו המספרה'}), '/assets/projects/bookeasy/demo/');
+      for (const plan of ['basic', 'plus', 'premium']) {
+        await page.goto(new URL('/bookeasy/', url).href);
+        const card = page.locator('#' + plan);
+        assert.equal(await card.locator('.screen').getAttribute('href'), '/b/' + plan);
+        await directDemo(card.locator('.plan-actions .primary'), '/b/' + plan);
+        await page.goto(new URL('/bookeasy/join/?plan=' + plan, url).href);
+        await directDemo(page.locator('#plan-demo'), '/b/' + (javaScriptEnabled ? plan : 'basic'));
       }
       assert.deepEqual(errors,[]);
     } finally { await context.close(); }

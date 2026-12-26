@@ -4,7 +4,7 @@
 
 ![פתיח דף הבית במחשב](docs/screenshots/desktop.png)
 
-[פתיח בנייד](docs/screenshots/mobile.png) · [דוגמאות לאתרים](docs/screenshots/examples.png) · [טופס במחשב](docs/screenshots/contact.png) · [טופס בנייד](docs/screenshots/contact-mobile.png) · [BookEasy בנייד](docs/screenshots/bookeasy-join.png)
+[פתיח בנייד](docs/screenshots/mobile.png) · [דוגמאות לאתרים](docs/screenshots/examples.png) · [טופס במחשב](docs/screenshots/contact.png) · [טופס בנייד](docs/screenshots/contact-mobile.png) · [הצטרפות ל־BookEasy בנייד](docs/screenshots/bookeasy-join.png)
 
 [תיק הפרויקטים במחשב](docs/screenshots/portfolio-desktop.jpg) · [תיק הפרויקטים בנייד](docs/screenshots/portfolio-mobile.jpg)
 
@@ -30,10 +30,21 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | הגופן העברי Assistant והרישיון | `dist/typography.css`, `dist/assets/fonts/` |
 | חלונות תצוגה והדגמה ולוח פרויקטים | `dist/projects.js` להתנהגות, `dist/projects.css` לעיצוב לפי צבעי המותג, `dist/assets/projects/catalog.json` לתוכן |
 | בקשות הצעת מחיר והצטרפות ל־BookEasy | `dist/contact.js`, `dist/contact.css`, `dist/bookeasy/join/` |
-| עמוד המוצר של BookEasy | `dist/bookeasy/index.html`, `dist/bookeasy/ocean.css` |
+| עמוד המוצר וההרשמה של BookEasy | `dist/bookeasy/index.html`, `plans.css`, `landing-motion.js`, `team.css`, `join/` ו־`ocean.css` |
+| תנועה משותפת וקישורי ההדגמות | `dist/bookeasy/motion.css`, `dist/bookeasy/demo/` |
+| הדגמות Basic, Plus ו־Premium | `dist/b/` לדפי הכניסה, `dist/bookeasy/sandbox/` לממשק ולמדריך |
+| הדגמות נפרדות בתיק העבודות ובאתר השטיפה | `dist/assets/projects/bookeasy/demo/`, `dist/bookeasy/wash/` |
 | פרטיות ונגישות | `dist/privacy/`, `dist/accessibility/` |
 
 פנייה מתוך דוגמה יכולה להוסיף נושא לעריכה. קישורי BookEasy ישנים עם `?product=bookeasy` עדיין פותחים את דף הבית עם נוסח פנייה מותאם, ודף ההצטרפות נגיש ב־`/bookeasy/join/`. שני הטפסים משתמשים ב־Formspree. אחרי כשל אפשר לנסות שוב או לפנות באינסטגרם. שינויים שנכתבו בזמן השליחה נשמרים כשהתשובה מגיעה.
+
+## הדגמות BookEasy
+
+[כרטיסי המסלולים במחשב](docs/screenshots/bookeasy-plans.jpg) · [מדריך ההזמנה בנייד](docs/screenshots/bookeasy-guide.png)
+
+מעמוד [BookEasy המקומי](http://127.0.0.1:4388/bookeasy/#plans) אפשר לפתוח את שלוש ההדגמות. ב־Basic הטופס נמצא בעמוד עצמו. ב־Plus ובארבעת עמודי Premium הוא נפתח בחלון. השתמשו בפרטים פיקטיביים בלבד. ההזמנה בהדגמה נשארת בלשונית ומופיעה בתצוגת הניהול שלה.
+
+זמני התנועה והמרחקים מוגדרים ב־`dist/bookeasy/motion.css`. בתוך `dist/bookeasy/sandbox/`, הקובץ `showcase-motion.js` מטפל בכניסת רכיבים ובגלריה, ו־`motion.css` במשוב ובמעברים. הפונקציות `useDemoGuide` ו־`scrollToDemoStep` ב־`demo.js` מסנכרנות את המדריך, המיקוד והגלילה. מגע, גלגלת או מקש עוצרים את הגלילה האוטומטית. בהעדפת תנועה מופחתת המיקוד עובר מיד.
 
 ## שיוך פניות ומדידה
 
@@ -65,6 +76,9 @@ playwright-cli run-code --filename=tests/ads.browser.js
 playwright-cli run-code --filename=tests/forms.browser.js
 playwright-cli run-code --filename=tests/image-clarity.browser.js
 playwright-cli run-code --filename=tests/home-performance.browser.js
+playwright-cli run-code --filename=tests/home-motion.browser.js
+playwright-cli run-code --filename=tests/bookeasy-demo-guide.browser.js
+playwright-cli run-code --filename=tests/bookeasy-motion.browser.js
 ```
 
 [תוצאות הבדיקות והשוואת הביצועים](docs/DESIGN-VERIFICATION.md). הקובץ `tests/gallery.browser.js` מתעד את הגלריה מהגרסה הקודמת.
