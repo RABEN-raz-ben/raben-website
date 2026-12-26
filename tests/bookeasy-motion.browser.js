@@ -28,13 +28,25 @@ async preview => {
       // if its background temporarily covers the text of a control.
       await page.addInitScript(() => {
         window.overlaps = [];
+        window.overflow = 0;
         window.effects = new Set();
         document.addEventListener('animationstart', e => window.effects.add(e.animationName));
+        let lastPosition, steadyFrames = 0;
         function check() {
-          const guide = document.querySelector('.demo-guide');
+          const root = document.documentElement;
+          if (root) window.overflow = Math.max(window.overflow, root.scrollWidth - root.clientWidth);
+          const box = document.querySelector('#booking');
+          if (box) {
+            const scroller = box.closest('dialog') || document.scrollingElement;
+            const position = box.dataset.step + ':' + scroller.scrollTop;
+            steadyFrames = position === lastPosition ? steadyFrames + 1 : 0;
+            lastPosition = position;
+            window.stableStep = steadyFrames >= 4 ? box.dataset.step : null;
+          }
+          const guide = box?.querySelector('.demo-guide');
           if (guide && getComputedStyle(guide).opacity > 0 && !window.overlaps.length) {
             const a = guide.getBoundingClientRect();
-            for (const control of guide.closest('#booking').querySelectorAll('button, input, textarea, h2, [data-review]')) {
+            for (const control of box.querySelectorAll('button, input, textarea, h2, [data-review]')) {
               const b = control.getBoundingClientRect();
               if (a.left < b.right && b.left < a.right && a.bottom > b.top && a.top < b.bottom) {
                 window.overlaps.push([guide.textContent, control.outerHTML.slice(0, 90), a.top, b.top]);
@@ -52,9 +64,12 @@ async preview => {
         await booking.waitFor();
         await page.evaluate(() => document.fonts.ready);
         const step = async (id, selector) => {
-          await page.locator('#booking[data-step="' + id + '"]').waitFor();
-          // Include the longest allowed animation plus one paint.
-          await page.waitForTimeout(730);
+          // The automatic scroll depends on the distance to the next section.
+          await page.waitForFunction(id => {
+            const box = document.querySelector('#booking');
+            return window.stableStep === id && box &&
+              !(box.closest('dialog') || box).getAnimations({subtree:true}).some(a => a.playState === 'running');
+          }, id);
           assert(await booking.evaluate((box, selector) => {
             const guide = box.querySelector('.demo-guide');
             const dialog = box.closest('dialog');
@@ -70,13 +85,18 @@ async preview => {
         };
         await step('service', '[data-service] h2');
         await activate(booking.locator('[data-service] button').first());
-        await step('date', 'input[type=date]');
-        const date = booking.locator('input[type=date]');
-        const sunday = new Date(await date.getAttribute('min') + 'T12:00Z');
-        sunday.setUTCDate(sunday.getUTCDate() + 14 - sunday.getUTCDay());
-        await date.fill(sunday.toISOString().slice(0, 10));
-        await step('time', '[data-slot]:enabled');
-        await activate(booking.locator('[data-slot]:enabled').first());
+        await step('date', '[data-date] h2');
+        const days = booking.locator('[data-week] [data-day]');
+        assert.equal(await days.count(), 7);
+        await activate(booking.locator('[data-next-week]'));
+        const day = days.filter({has:page.locator('[data-more]')}).first();
+        const slots = day.locator('[data-slot]:enabled');
+        await day.waitFor();
+        const visible = await slots.count();
+        assert.equal(visible, 3);
+        await activate(day.locator('[data-more]'));
+        assert.ok(await slots.count() > visible, path + ' missing expanded hours');
+        await activate(slots.last());
         await step('details', 'form input');
         await booking.locator('form input').first().fill('שם לדוגמה');
         const phone = booking.locator('input[type=tel]');
@@ -88,6 +108,7 @@ async preview => {
         await step('complete', 'h2');
         assert.equal(await booking.locator('.demo-guide').count(), 0);
         assert.deepEqual(await page.evaluate(() => window.overlaps), [], path);
+        assert.equal(await page.evaluate(() => window.overflow), 0, path + ' overflow during entrance');
         assert(await page.evaluate(() => window.effects.has('be-check') && window.effects.has('be-hint')));
         await page.emulateMedia({reducedMotion:'reduce'});
         assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');

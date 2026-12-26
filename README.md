@@ -33,6 +33,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | עמוד המוצר וההרשמה של BookEasy | `dist/bookeasy/index.html`, `plans.css`, `landing-motion.js`, `team.css`, `join/` ו־`ocean.css` |
 | תנועה משותפת וקישורי ההדגמות | `dist/bookeasy/motion.css`, `dist/bookeasy/demo/` |
 | הדגמות Basic, Plus ו־Premium | `dist/b/` לדפי הכניסה, `dist/bookeasy/sandbox/` לממשק ולמדריך |
+| זמינות שבועית ורשימת המתנה בהדגמות | `dist/bookeasy/sandbox/week.js` ו־`week.css` |
 | הדגמות נפרדות בתיק העבודות ובאתר השטיפה | `dist/assets/projects/bookeasy/demo/`, `dist/bookeasy/wash/` |
 | פרטיות ונגישות | `dist/privacy/`, `dist/accessibility/` |
 
@@ -40,9 +41,13 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 
 ## הדגמות BookEasy
 
-[כרטיסי המסלולים במחשב](docs/screenshots/bookeasy-plans.jpg) · [מדריך ההזמנה בנייד](docs/screenshots/bookeasy-guide.png)
+[כרטיסי המסלולים במחשב](docs/screenshots/bookeasy-plans.jpg) · [מדריך ההזמנה בנייד](docs/screenshots/bookeasy-guide.png) · [השבוע בנייד](docs/screenshots/bookeasy-week.png) · [רשימת המתנה](docs/screenshots/bookeasy-waitlist.png)
 
 מעמוד [BookEasy המקומי](http://127.0.0.1:4388/bookeasy/#plans) אפשר לפתוח את שלוש ההדגמות. ב־Basic הטופס נמצא בעמוד עצמו. ב־Plus ובארבעת עמודי Premium הוא נפתח בחלון. השתמשו בפרטים פיקטיביים בלבד. ההזמנה בהדגמה נשארת בלשונית ומופיעה בתצוגת הניהול שלה.
+
+אחרי בחירת שירות מוצגים שבעה ימים לפי שעון ישראל. השבוע מתחיל היום ועובר למחר אחרי שעת התור האחרונה של היום. החצים מדפדפים בשבועות, ולחיצה על סימן הפלוס מציגה את יתר השעות הפנויות באותו יום. `readDemoWeek` ב־`demo.js` קוראת את נתוני ההדגמה פעם אחת לכל השבוע ומחשבת את הזמינות לפי השירות. שעות שחלפו או שכבר הוזמנו מוסתרות.
+
+בימי שני וחמישי אפשר לנסות את ״רשימת המתנה״. לחיצה על ״הדמיית ביטול״ חושפת שעה פנויה שאפשר לבחור כדי להמשיך בהזמנה. ההדמיה נשמרת בלשונית לפי עסק, שירות ותאריך. היא אינה שולחת הודעות או משנה הזמנות קיימות. שבת מסומנת כיום סגור.
 
 זמני התנועה והמרחקים מוגדרים ב־`dist/bookeasy/motion.css`. בתוך `dist/bookeasy/sandbox/`, הקובץ `showcase-motion.js` מטפל בכניסת רכיבים ובגלריה, ו־`motion.css` במשוב ובמעברים. הפונקציות `useDemoGuide` ו־`scrollToDemoStep` ב־`demo.js` מסנכרנות את המדריך, המיקוד והגלילה. מגע, גלגלת או מקש עוצרים את הגלילה האוטומטית. בהעדפת תנועה מופחתת המיקוד עובר מיד.
 
