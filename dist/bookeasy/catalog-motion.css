@@ -60,7 +60,8 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .bar nav a:hover,.catalog footer a:hover,.answers summary:hover { color: var(--blue); }
-  .bar .primary:hover,.plan-actions .primary:hover { background: var(--blue); }
+  .bar .primary:hover { background: var(--blue); }
+  .plan-actions .primary:hover { background-color: var(--demo-hover); }
   .actions .primary:hover { background: #1744c0; }
   .actions .plain:hover { color: var(--ice); }
   .catalog .times button[aria-pressed=false]:hover,.plan-actions .apply:hover,.process .plain:hover {
