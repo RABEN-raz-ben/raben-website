@@ -183,8 +183,8 @@ body.catalog {
   inset-inline-start: calc(-1 * var(--half-gap));
   border-inline-start: 1px solid var(--line);
 }
-#basic { --plan-color: var(--blue); --demo-hover: #123db8; }
-#plus { --plan-color: #00796e; --demo-hover: #006157; }
+#basic { --plan-color: #202123; --demo-hover: #343638; }
+#plus { --plan-color: #234e82; --demo-hover: #193b65; }
 #premium { --plan-color: #996600; --demo-hover: #edba51; }
 .plan-top > div { gap: 14px; }
 .plan-top h3 { color: var(--plan-color); font: 700 clamp(27px,2.3vw,36px)/1.2 Heebo,Arial,sans-serif; letter-spacing: -.05em; }
