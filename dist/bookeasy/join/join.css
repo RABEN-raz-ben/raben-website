@@ -64,10 +64,32 @@
   box-shadow: 0 5px 14px #80530c22;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bookeasy-join #join-title { animation: bookeasy-intro 750ms cubic-bezier(.2,.7,.2,1) both; }
-  .bookeasy-join .join-group :is(input,textarea,select) { transition: border-color .2s, box-shadow .2s; }
+  .bookeasy-join #join-title, .bookeasy-join .join-head .lede,
+  .bookeasy-join .bookeasy-arrived:not(.slots) {
+    animation: be-rise var(--be-enter) var(--be-ease) backwards;
+  }
+  .bookeasy-join .join-head .lede { animation-delay: 55ms; }
+  .bookeasy-join .join-head > div:not([hidden]),
+  .bookeasy-join .join-form [data-state]:not(:empty) {
+    animation: bookeasy-soft-fade var(--be-change) var(--be-ease);
+  }
+  .bookeasy-join .join-group :is(input,textarea,select), .bookeasy-join .surface-preview {
+    transition: border-color var(--be-change) var(--be-ease), box-shadow var(--be-change) var(--be-ease);
+  }
+  .bookeasy-join :is(.back,.footer a) { transition: color var(--be-press) var(--be-ease); }
   .bookeasy-join .join-business:focus-within + .surface-preview { border-color: var(--aqua); }
-  .bookeasy-join .surface-preview { transition: border-color .3s; }
+  .bookeasy-join .button {
+    transition: translate var(--be-change) var(--be-ease), scale var(--be-press) var(--be-ease),
+      box-shadow var(--be-change) var(--be-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bookeasy-join .button:enabled:hover { translate: 0 -2px; }
+  }
+  .bookeasy-join .button:enabled:active { scale: .98; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Also stop any in-flight transitions if the setting changes during input. */
+  .bookeasy-join :is(input,textarea,select,a,button,.surface-preview) { transition: none; }
 }
 
 .premium-site { display: none; }

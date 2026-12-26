@@ -1,4 +1,3 @@
-@import url('/bookeasy/team.css');
 @font-face{font-family:BE;src:url(fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:BE;src:url(fonts/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF}
 *{box-sizing:border-box}
@@ -8,7 +7,7 @@ body.catalog{--blue:#194cda;--ink:#101f3d;--muted:#475973;--line:#dce3ef;margin:
 .catalog a{color:inherit;text-decoration:none}
 .catalog button,.catalog input{font:inherit}
 .catalog button{cursor:pointer}
-.catalog a:focus-visible,.catalog button:focus-visible{outline:3px solid #3981e8;outline-offset:4px}
+.catalog :is(a,button,summary):focus-visible{outline:3px solid #3981e8;outline-offset:4px}
 .wrap{width:min(1180px,89%);margin-inline:auto}
 .bar{position:sticky;top:0;z-index:8;background:#fffffffa;border-bottom:1px solid #e7ebf3}
 .bar .wrap,.bar nav,.identity,.primary,.plain,.actions,.maker,.row,.calculator,.sample-head,.times,.selection,.plan-top,.invitation .wrap,.catalog footer{display:flex;align-items:center}
@@ -18,7 +17,7 @@ body.catalog{--blue:#194cda;--ink:#101f3d;--muted:#475973;--line:#dce3ef;margin:
 .bar nav a:hover,.catalog footer a:hover{color:var(--blue)}
 .identity{direction:ltr;gap:9px;letter-spacing:-1.4px;font:800 29px/1 Arial,sans-serif}
 .identity strong{color:var(--blue)}
-.catalog .primary,.catalog .plain,.catalog .apply{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;font-weight:700;border-radius:12px;padding:13px 24px;font-size:18px;transition:background .2s,box-shadow .2s}
+.catalog .primary,.catalog .plain,.catalog .apply{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;font-weight:700;border-radius:12px;padding:13px 24px;font-size:18px}
 .catalog .primary{background:var(--blue);color:white;box-shadow:0 5px 13px #1a45b918}
 .catalog .primary:hover{background:#0c38af;box-shadow:0 6px 18px #173e9c24}
 .catalog .plain{border:1px solid #b7c6e2;background:white}
@@ -41,7 +40,9 @@ body.catalog{--blue:#194cda;--ink:#101f3d;--muted:#475973;--line:#dce3ef;margin:
 .sample-head span{margin-inline-start:auto;font-size:13px;color:var(--muted)}
 .times{gap:7px;margin:15px 0 12px}
 .times button{flex:1;min-width:0;border:1px solid #c9d6ed;background:white;color:var(--ink);font-size:16px;line-height:1;font-weight:650;border-radius:8px;min-height:44px;padding:5px}
-.times button:hover{background:#eff5ff}
+@media (hover: hover) and (pointer: fine) {
+  .times button[aria-pressed=false]:hover { background: #eff5ff; }
+}
 .times [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
 .selection{font-size:13px;color:var(--muted)}
 .selection [role=status]{color:#116655;font-weight:650}
@@ -63,7 +64,7 @@ body.catalog{--blue:#194cda;--ink:#101f3d;--muted:#475973;--line:#dce3ef;margin:
 .plan h3{font:750 clamp(24px,2vw,29px)/1.1 Arial;letter-spacing:-1px}
 .plan-top p{color:var(--muted);font-size:16px}
 .screen{margin:20px 0 24px;display:block;overflow:hidden;border-radius:10px;outline:1px solid #17284612}
-.screen img{display:block;width:100%;height:auto;transition:transform .35s}
+.screen img{display:block;width:100%;height:auto}
 .plan-cost strong{font-size:clamp(32px,3vw,43px);line-height:1.12;letter-spacing:-.035em}
 .plan-cost p{font-size:17px;font-weight:570;margin-top:6px}
 .catalog .plan ul{list-style:none;padding:20px 0 25px;margin-top:20px;border-top:1px solid var(--line);font-size:16px}
@@ -144,35 +145,69 @@ footer a:first-child{margin-inline-end:0}
 .answers summary{font-size:18px}
 }
 @media(max-width:365px){.actions .plain{width:100%}.plan{padding-inline:16px}.sample-head img{width:24px;height:24px}.sample-head{gap:6px;font-size:15px}.sample{padding:10px}.selection{font-size:12px}.agenda{height:294px}.catalog .starting{font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.catalog *{transition:none!important}}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .catalog * { transition: none !important; }
+  .answers details::details-content { transition: none; }
+}
 
-/* BookEasy landing motion from ocean.css, scoped to the three-plan catalog. */
+/* Catalog artwork and motion. */
 .plan-art{flex:none;width:2.4em;margin-inline-start:auto;color:#285da3}
 #premium .plan-art{color:#ffda91}
+#heading em { position: relative; display: inline-block; }
+#heading em::after {
+  content: "";
+  position: absolute;
+  inset: 96% 0 auto;
+  height: .24em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath fill='%2376b5fc' d='M239 8Q145 -7 3 6Q-2 7 2 11Q136 2 238 11Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .screen:hover img{transform:scale(1.035)}
-  .catalog { --bookeasy-motion-ease: cubic-bezier(.4, 0, .2, 1); }
-  .catalog :is(.primary,.plain,.apply,.plan,.answers summary) {
-    transition: background-color 300ms var(--bookeasy-motion-ease), box-shadow 300ms var(--bookeasy-motion-ease);
+  .catalog :where(#heading, .promise > p, .actions, .scene > img),
+  .catalog .bookeasy-arrived:not(.plan-top, .slots) {
+    animation: be-rise var(--be-enter) var(--be-ease) backwards;
   }
+  .catalog .promise > p { animation-delay: 55ms; }
+  .catalog .promise :is(.actions, .starting) { animation-delay: 105ms; }
+  #heading em::after { animation: bookeasy-draw 740ms var(--be-ease) 280ms backwards; }
+  .catalog .agenda.bookeasy-arrived img { animation: be-preview var(--be-enter) var(--be-ease); }
+  @media (min-width: 851px) {
+    .catalog .plan:nth-child(2) { animation-delay: 55ms; }
+    .catalog .plan:nth-child(3) { animation-delay: 110ms; }
+  }
+
+  .catalog :is(.primary,.plain,.apply,.plan,.answers summary) {
+    transition: background-color var(--be-change) var(--be-ease),
+      box-shadow var(--be-change) var(--be-ease), transform var(--be-change) var(--be-ease),
+      scale var(--be-press) var(--be-ease);
+  }
+  .catalog :is(.primary,.plain,.apply,.times button,.screen):active { scale: .98; }
+  .catalog :is(.primary, .plain) svg { transition: translate var(--be-change) var(--be-ease); }
+  .catalog :is(nav,footer) a { transition: color var(--be-press) var(--be-ease); }
+  .screen { transition: scale var(--be-press) var(--be-ease); }
+  .screen img { transition: scale var(--be-enter) var(--be-ease); }
+  /* Reverse foreground and background together so a new choice stays legible. */
+  .times button { transition: box-shadow var(--be-change) var(--be-ease), scale var(--be-press) var(--be-ease); }
+  .times [aria-pressed=true] { box-shadow: 0 3px 9px #194cda30; }
   @media (hover: hover) and (pointer: fine) {
-    .plan:is(:hover,:focus-within) { box-shadow: 0 16px 32px #26354b19; }
+    .plan:is(:hover,:focus-within) { transform: translateY(-3px); box-shadow: 0 16px 32px #26354b19; }
+    .screen:is(:hover,:focus-visible) img { scale: 1.035; }
+    .catalog :is(.primary,.plain,.apply):hover { transform: translateY(-2px); }
+    .catalog :is(.primary,.plain):hover svg { translate: -3px; }
     .answers summary:hover { background: #edf3fb; }
   }
-  .answers details[open] > p {
-    animation: bookeasy-soft-fade 650ms var(--bookeasy-motion-ease);
-  }
-  #heading {
-    animation: bookeasy-intro 750ms cubic-bezier(.2,.7,.2,1) both;
-  }
-  #heading em { position: relative; display: inline-block; }
-  #heading em::after {
-    content: "";
-    position: absolute;
-    inset: 96% 0 auto;
-    height: .24em;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath fill='%2376b5fc' d='M239 8Q145 -7 3 6Q-2 7 2 11Q136 2 238 11Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    animation: bookeasy-draw 780ms ease-in-out 380ms backwards;
+
+  /* Native disclosure and keyboard behavior, with a fade on older browsers. */
+  .answers details[open] > p { animation: bookeasy-soft-fade var(--be-change) var(--be-ease); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .answers details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--be-change) var(--be-ease),
+        content-visibility var(--be-change) allow-discrete;
+    }
+    .answers details[open]::details-content { block-size: auto; }
   }
   /* Run once on entry, even if the visitor switches times. */
   .times.bookeasy-arrived {
@@ -219,16 +254,16 @@ footer a:first-child{margin-inline-end:0}
   from { opacity: .68; }
   to { opacity: 1; }
 }
-@keyframes bookeasy-intro {
-  from { opacity: .3; transform: translateY(15px); }
-  to { opacity: 1; transform: none; }
+@keyframes be-preview {
+  from { scale: .97; }
+  to { scale: 1; }
 }
 @keyframes bookeasy-draw {
   from { clip-path: inset(0 0 0 100%); }
   to { clip-path: inset(0); }
 }
 @keyframes bookeasy-confirm {
-  45% { transform: scale(1.18); box-shadow: 0 0 0 3px #c6dfff; }
+  45% { transform: scale(1.06); box-shadow: 0 0 0 3px #c6dfff; }
 }
 @keyframes bookeasy-shine {
   from { background-position: 100% 0; }

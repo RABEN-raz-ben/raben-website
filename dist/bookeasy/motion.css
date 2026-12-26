@@ -1,0 +1,26 @@
+/* Shared timing for BookEasy, including the standalone demos. */
+:root {
+  --be-ease: cubic-bezier(.22, .75, .24, 1);
+  --be-press: 160ms;
+  --be-change: 320ms;
+  --be-enter: 520ms;
+  --be-rise: 14px;
+}
+
+@media (max-width: 720px) {
+  :root { --be-rise: 9px; }
+}
+
+@keyframes be-rise {
+  from { opacity: .35; translate: 0 var(--be-rise); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-chooser > * { animation: be-rise var(--be-enter) var(--be-ease); }
+  .demo-chooser .button {
+    transition: transform var(--be-change) var(--be-ease),
+      box-shadow var(--be-change) var(--be-ease), scale var(--be-press) var(--be-ease);
+  }
+  .demo-chooser .button:active { scale: .98; }
+}
