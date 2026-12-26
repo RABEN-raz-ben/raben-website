@@ -68,5 +68,5 @@
   white-space: nowrap;
 }
 @media (max-width: 919px) {
-  #booking [data-times]:has([data-slot]), #booking [data-review] { margin-block-start: 54px; }
+  #booking [data-review] { margin-block-start: 54px; }
 }

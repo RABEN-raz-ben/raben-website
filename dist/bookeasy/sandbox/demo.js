@@ -21,7 +21,7 @@ function scrollToDemoStep(dialog, distance, updateGuide) {
   const scroll = top => {
     scroller.scrollTo({top, behavior:"instant"});
     // The scroll event arrives next frame. Keep the badge on its anchor
-    // during this paint too, especially on tall two-column phone schedules.
+    // during this paint too, including while a week is expanded.
     updateGuide.current?.();
   };
   if (preference.matches || Math.abs(to - from) < 2) {
@@ -41,8 +41,10 @@ function scrollToDemoStep(dialog, distance, updateGuide) {
   }
   preference.addEventListener?.("change", () => { stop(); scroll(to); }, options);
 
-  const start = performance.now();
-  const duration = Math.min(640, 300 + Math.abs(to - from) * .5);
+  const start = performance.now() + 90;
+  // Allow a beat to read the choice before following it. Ease in and
+  // settle gradually, even when the next card is only a short distance away.
+  const duration = Math.min(1020, 630 + Math.abs(to - from) * .55);
   function advance(now) {
     const t = Math.max(0, Math.min(1, (now - start) / duration));
     scroll(from + (to - from) * t * t * (3 - 2 * t));
@@ -54,7 +56,7 @@ function scrollToDemoStep(dialog, distance, updateGuide) {
 }
 
 // Only the marketing sandbox renders this guide. Keep all steps editable.
-function useDemoGuide(preselected, loading, slots, booked) {
+function useDemoGuide(preselected, booked) {
   const root = Oe.useRef(null);
   const badge = Oe.useRef(null);
   const stopScroll = Oe.useRef(null);
@@ -69,9 +71,7 @@ function useDemoGuide(preselected, loading, slots, booked) {
   }
   const hints = {
     service: [1, "בחרו שירות", "[data-service] h2"],
-    date: [2, "בחרו תאריך", "[data-date] h2"],
-    closed: [2, "בחרו תאריך אחר", "[data-date] h2"],
-    time: [2, "בחרו שעה פנויה", "[data-times]"],
+    date: [2, "בחרו יום ושעה", "[data-date] h2"],
     details: [3, "מלאו פרטים לדוגמה", "form h2"],
     review: [4, "בדקו ואשרו הזמנה", "[data-review]"]
   };
@@ -87,7 +87,7 @@ function useDemoGuide(preselected, loading, slots, booked) {
     const scroller = dialog || window;
     // Measure the actual hit areas, not the text nodes inside each button.
     const content = pill.nextElementSibling;
-    const controls = content.querySelectorAll("button,label,h2,[data-times] > p,[data-review]");
+    const controls = content.querySelectorAll("[data-service] button, [data-week-shell], form button, label, h2, [data-review]");
     const heading = box.querySelector(anchor);
     let shift = 0;
     let lastScroll;
@@ -140,17 +140,13 @@ function useDemoGuide(preselected, loading, slots, booked) {
       window.removeEventListener("resize", measure);
       window.visualViewport?.removeEventListener("resize", position);
     };
-  }, [anchor, booked, loading, slots]);
+  }, [anchor, booked]);
 
   Oe.useLayoutEffect(() => {
     const box = root.current;
-    if (!box || !(target || booked) || (target === "time" && loading)) return;
-    const next = target === "time" && !slots.some(slot => slot.available) ? "closed" : target;
-    const focus = {
-      date: "input[type=date]", closed: "input[type=date]",
-      time: "[data-slot]:enabled", details: "form h2", review: "[data-review]"
-    };
-    const el = box.querySelector(booked ? "h2" : focus[next]);
+    if (!box || !(target || booked)) return;
+    const next = target;
+    const el = box.querySelector(booked ? "h2" : hints[next][2]);
     if (!el) return;
     stopScroll.current?.();
     if (booked) el.tabIndex = -1;
@@ -167,7 +163,7 @@ function useDemoGuide(preselected, loading, slots, booked) {
     const heading = booked ? box : box.querySelector(hints[next][2]);
     const distance = Math.max(heading.getBoundingClientRect().top - start, el.getBoundingClientRect().bottom - end + 12);
     stopScroll.current = scrollToDemoStep(dialog, distance, updateGuide);
-  }, [target, booked, loading, slots]);
+  }, [target, booked]);
 
   const element = !booked && I.jsxs("div", {
     className:"demo-guide", ref:badge, role:"status", "aria-live":"polite", "aria-atomic":"true",
@@ -179,28 +175,40 @@ function useDemoGuide(preselected, loading, slots, booked) {
   });
   return {root, element, go, setStep, step:booked ? "complete" : step};
 }
-function gf({business:e,services:a,initialServiceId:t,initialNotes:l,embeddedDialog:u}){let o=(0,Oe.useMemo)(()=>a.filter(B=>B.isActive),[a]),[d,f]=(0,Oe.useState)(t??o[0]?.id??""),[s,i]=(0,Oe.useState)(wh()),[p,L]=(0,Oe.useState)([]),[r,h]=(0,Oe.useState)(null),[y,T]=(0,Oe.useState)({...kS,notes:l||""}),[U,m]=(0,Oe.useState)(!!d),[n,g]=(0,Oe.useState)(!1),[x,k]=(0,Oe.useState)(""),[w,A]=(0,Oe.useState)(null);(0,Oe.useEffect)(()=>{if(u||window.location.hash!=="#booking")return;let B=requestAnimationFrame(()=>{document.getElementById("booking")?.scrollIntoView({behavior:"instant"})});return()=>cancelAnimationFrame(B)},[u]);let b=o.find(B=>B.id===d)??o[0];
-const guide = useDemoGuide(t, U, p, w);
+// Read the same snapshot for every day and keep the existing business rules,
+// service lengths and booking validation in charge of availability.
+async function readDemoWeek(businessId, service, dates) {
+  const state = await Do();
+  return dates.map(date => Ih(state, businessId, service, date));
+}
+function gf({business:e, services:a, initialServiceId:t, initialNotes:l, embeddedDialog:u}) {
+  const o = Oe.useMemo(() => a.filter(service => service.isActive), [a]);
+  const [d, f] = Oe.useState(t ?? o[0]?.id ?? "");
+  const [r, h] = Oe.useState(null);
+  const [y, T] = Oe.useState({...kS, notes:l || ""});
+  const [n, g] = Oe.useState(false);
+  const [x, k] = Oe.useState("");
+  const [w, A] = Oe.useState(null);
+  Oe.useEffect(() => {
+    if (u || window.location.hash !== "#booking") return;
+    const frame = requestAnimationFrame(() => document.getElementById("booking")?.scrollIntoView({behavior:"instant"}));
+    return () => cancelAnimationFrame(frame);
+  }, [u]);
+  const b = o.find(service => service.id === d) ?? o[0];
+  const guide = useDemoGuide(t, w);
+
+function clearTime() {
+  h(null);
+  k("");
+  guide.setStep("date");
+}
 function selectService(service) {
   if (service.id !== d) {
-    h(null);
-    k("");
-    m(true);
+    clearTime();
     if (l) T(previous => ({...previous, notes:previous.notes === l ? "" : previous.notes}));
     f(service.id);
   }
   guide.go("date");
-}
-function selectDate(event) {
-  const input = event.currentTarget;
-  const valid = !!input.value && input.validity.valid;
-  h(null);
-  k("");
-  L([]);
-  m(valid);
-  i(input.value);
-  guide.setStep("date");
-  guide.go(valid ? "time" : null);
 }
 function enterDetails(event) {
   if (event.key !== "Enter" || event.target.tagName !== "INPUT" || event.nativeEvent.isComposing) return;
@@ -216,18 +224,21 @@ function leaveDetails(event) {
   if (event.relatedTarget === null && document.hasFocus()) guide.go("review");
   else if (form.contains(event.relatedTarget)) guide.setStep("review");
 }
-(0,Oe.useEffect)(()=>{if(!d||!s||s<wh()){m(false);return}let B=!1;return Sa(`/api/businesses/${e.id}/slots?serviceId=${d}&date=${s}`).then(K=>K.json()).then(K=>{if(!B){if(K.error){k(K.error),L([]);return}L(K.slots??[])}}).catch(()=>{B||k("לא הצלחנו לטעון שעות פנויות כרגע")}).finally(()=>{B||m(!1)}),()=>{B=!0}},[e.id,d,s]);
 async function _(B){if(B.preventDefault(),!b||!r){k("צריך לבחור שירות ושעה כדי להמשיך");return}g(!0),k("");let K=await Sa("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({businessId:e.id,serviceId:b.id,date:r.date,startTime:r.startTime,customerName:y.customerName,customerPhone:y.customerPhone,notes:y.notes})}),ma=await K.json();if(g(!1),!K.ok||!ma.booking){k(ma.error??"לא הצלחנו לשמור את ההזמנה. נסה שוב בעוד רגע");return}A(ma.booking)}
 return b?I.jsxs("section",{ref:guide.root,"data-step":guide.step,className:"demo-booking",id:"booking",children:[guide.element,
 (0,I.jsx)("div",{className:"grid gap-5",children:w?(0,I.jsx)(TS,{business:e,service:b,booking:w}):(0,I.jsxs)(I.Fragment,{children:[(0,I.jsxs)("section",{"data-service":"",className:"soft-card rounded-[8px] p-5",children:[(0,I.jsxs)("div",{className:"flex items-center gap-2",children:[(0,I.jsx)(Io,{size:20,className:"text-primary","aria-hidden":"true"}),(0,I.jsx)("h2",{className:"text-xl font-extrabold",children:"1. בוחרים שירות"})]}),(0,I.jsx)("div",{className:"mt-4 grid gap-3",children:o.map(B=>(0,I.jsx)("button",{"aria-pressed":d===B.id,type:"button",onClick:()=>selectService(B),onFocus:()=>guide.setStep("service"),className:`focus-ring rounded-[8px] border p-4 text-right transition ${d===B.id?"border-primary bg-[#e8f3ef] shadow-sm":"border-line bg-white hover:border-primary hover:bg-[#f8fbf9]"}`,children:(0,I.jsxs)("div",{className:"flex items-start justify-between gap-4",children:[(0,I.jsxs)("div",{children:[(0,I.jsx)("p",{className:"text-lg font-extrabold",children:B.name}),(0,I.jsx)("p",{className:"mt-1 leading-7 text-muted",children:B.description})]}),(0,I.jsxs)("div",{className:"text-left",children:[(0,I.jsx)("p",{className:"font-extrabold text-primary",children:ga(B.price)}),(0,I.jsx)("p",{className:"mt-1 text-sm font-bold text-muted",children:xa(B.durationMinutes)})]})]})},B.id))})]}),
-(0,I.jsxs)("section",{"data-date":"",className:"soft-card rounded-[8px] p-5",children:[(0,I.jsxs)("div",{className:"flex items-center gap-2",children:[(0,I.jsx)(ca,{size:20,className:"text-primary","aria-hidden":"true"}),(0,I.jsx)("h2",{className:"text-xl font-extrabold",children:"2. בוחרים תאריך ושעה"})]}),
-(0,I.jsxs)("label",{className:"mt-4 grid max-w-xs gap-2 text-sm font-bold",children:["תאריך",(0,I.jsx)("input",{type:"date",required:true,min:wh(),dir:"ltr",value:s,onChange:selectDate,onFocus:()=>guide.setStep("date"),className:"focus-ring ltr rounded-[8px] border border-line bg-white px-4 py-3 text-right text-base"})]}),(0,I.jsxs)("div",{"data-times":"",className:"mt-4",children:[(0,I.jsxs)("p",{className:"mb-3 flex items-center gap-2 text-sm font-bold text-muted",children:[(0,I.jsx)(al,{size:16,"aria-hidden":"true"}),s?"שעות פנויות עבור "+pf(s):"בחרו תאריך"]}),U?(0,I.jsx)("div",{className:"grid grid-cols-2 gap-2 sm:grid-cols-4",children:Array.from({length:8}).map((B,K)=>(0,I.jsx)("span",{className:"h-11 animate-pulse rounded-[8px] bg-[#eef1ee]"},K))}):p.length?(0,I.jsx)("div",{className:"grid grid-cols-2 gap-2 sm:grid-cols-4",children:p.map(B=>(0,I.jsx)("button",{type:"button","data-slot":"","aria-pressed":r?.startTime===B.startTime,disabled:!B.available,
-onFocus:()=>guide.setStep("time"),onClick:()=>{h(B);k("");guide.go("details")},className:`focus-ring ltr min-h-11 rounded-[8px] border px-3 py-2 text-center font-extrabold transition ${r?.startTime===B.startTime?"border-primary bg-primary text-white":B.available?"border-line bg-white text-foreground hover:border-primary":"border-line bg-[#f3f1eb] text-muted line-through opacity-60"}`,children:B.startTime},`${B.date}-${B.startTime}`))}):(0,I.jsx)("div",{className:"rounded-[8px] border border-dashed border-line bg-white p-5 text-center text-muted",children:"אין שעות פנויות בתאריך הזה. כדאי לבחור תאריך אחר."})]})]}),
+I.jsxs("section", {"data-date":"", className:"soft-card", onFocus:() => guide.setStep("date"), children:[
+  I.jsxs("div", {className:"flex items-center gap-2", children:[
+    I.jsx(ca, {size:20, className:"text-primary", "aria-hidden":"true"}),
+    I.jsx("h2", {className:"text-xl font-extrabold", tabIndex:-1, children:"2. בוחרים תאריך ושעה"})
+  ]}),
+  I.jsx(window.BookEasyWeek, {
+    React:Oe, business:e, service:b, load:readDemoWeek, selected:r, clear:clearTime,
+    choose:slot => { h(slot); k(""); guide.go("details"); }
+  })
+]}),
 (0,I.jsxs)("form",{onSubmit:_,onKeyDown:enterDetails,onBlur:leaveDetails,
 onInvalid:()=>guide.setStep("details"),
-onInput:event=>{
-  if (r) guide.setStep(event.currentTarget.matches(":valid") ? "review" : "details");
-},
 onFocus:event=>{
   if (event.target.matches("input,textarea")) guide.setStep("details");
   if (event.target.matches("button") && r && event.currentTarget.matches(":valid")) guide.setStep("review");

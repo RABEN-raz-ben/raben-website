@@ -21,14 +21,13 @@
   transform-origin: right;
   transform: scaleX(var(--progress, .25));
 }
-#booking:is([data-step=date], [data-step=closed]) { --progress: .375; }
-#booking[data-step=time] { --progress: .5; }
+#booking[data-step=date] { --progress: .5; }
 #booking[data-step=details] { --progress: .75; }
 #booking[data-step=review] { --progress: 1; }
 
 /* A border and a soft focus ring show the destination even without motion. */
 #booking[data-step=service] [data-service],
-#booking:is([data-step=date], [data-step=closed], [data-step=time]) [data-date],
+#booking[data-step=date] [data-date],
 #booking:is([data-step=details], [data-step=review]) form {
   border-color: #abc6c2;
 }
@@ -46,17 +45,19 @@
     transition: border-color var(--be-change) var(--be-ease),
       box-shadow var(--be-change) var(--be-ease);
   }
-  #booking [data-times] > div {
-    animation: be-hint var(--be-change) var(--be-ease);
+  #booking[data-step=date] .week-nav {
+    animation: be-hint var(--be-enter) var(--be-ease);
   }
-  #booking[data-step=time] [data-slot]:enabled,
   #booking[data-step=details] form > div:first-child,
   #booking[data-step=review] [data-review],
   #booking[data-step=complete] .soft-card {
     animation: be-hint var(--be-enter) var(--be-ease) backwards;
   }
-  #booking[data-step=time] [data-slot]:nth-child(n+5) { animation-delay: 45ms; }
-  #booking[data-step=time] [data-slot]:nth-child(n+9) { animation-delay: 90ms; }
+  #booking[data-step=details] form label {
+    animation: be-rise var(--be-enter) var(--be-ease) 200ms backwards;
+  }
+  #booking[data-step=details] form label:has(input[type=tel]) { animation-delay: 270ms; }
+  #booking[data-step=details] form label:has(textarea) { animation-delay: 340ms; }
   #booking[data-step=complete] .soft-card > div:first-child {
     animation: be-check var(--be-enter) var(--be-ease) 100ms backwards;
   }
@@ -97,10 +98,11 @@
   }
   :is([class*="landing_pitch__"], [class*="premium_identity__"]) > :nth-child(2) { animation-delay: 50ms; }
   :is([class*="landing_pitch__"], [class*="premium_identity__"]) > :nth-child(n+3) { animation-delay: 100ms; }
-  [class*="premium_photo__"], [class*="landing_hero__"] { overflow: clip; }
+  [class*="premium_photo__"], [class*="premium_story__"],
+  [class*="landing_hero__"] { overflow: clip; }
   [class*="shop_backdrop__"], [class*="landing_hero__"] > img,
   [class*="premium_photo__"] > img, [class*="premium_story__"] > img {
-    animation: be-photo 760ms var(--be-ease);
+    animation: be-photo 1250ms var(--be-ease);
   }
   main details[open] p {
     animation: be-hint var(--be-change) var(--be-ease);
@@ -117,7 +119,7 @@
   }
 
   dialog[open] {
-    animation: be-dialog var(--be-change) var(--be-ease);
+    animation: be-dialog var(--be-enter) var(--be-ease);
   }
   dialog[open]::backdrop { animation: be-dim var(--be-change) ease-out; }
 }
@@ -128,11 +130,11 @@
 }
 @keyframes be-dim { from { opacity: 0; } to { opacity: 1; } }
 @keyframes be-hint {
-  from { opacity: .55; translate: 0 4px; }
+  from { opacity: .38; translate: 0 7px; }
   to { opacity: 1; translate: 0 0; }
 }
 @keyframes be-photo {
-  from { opacity: .65; scale: 1.025; }
+  from { opacity: .5; scale: 1.04; }
   to { opacity: 1; scale: 1; }
 }
 @keyframes be-check {
