@@ -1,0 +1,74 @@
+/* Use the same preloaded Heebo files as the storefront. On slow connections
+   keep the first line breaks instead of replacing the font mid-entrance. */
+@font-face {
+  font-family: "Plus Heebo";
+  font-weight: 400;
+  font-display: optional;
+  src: url(heebo-hebrew-400-normal.5156bb19.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Plus Heebo";
+  font-weight: 500;
+  font-display: optional;
+  src: url(heebo-hebrew-500-normal.13e4a449.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Plus Heebo";
+  font-weight: 600;
+  font-display: optional;
+  src: url(heebo-hebrew-600-normal.9e47d620.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Plus Heebo";
+  font-weight: 800;
+  font-display: optional;
+  src: url(heebo-hebrew-800-normal.823f36b4.woff2) format("woff2");
+}
+[class*="landing_header__"], [class*="landing_hero__"] {
+  font-family: "Plus Heebo", "Segoe UI", Arial, sans-serif;
+}
+
+/* Match the storefront during the short interval before React mounts. */
+body:has(#app > p:first-child) { background: #162427; color: #f8f5ed; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-plus-intro] {
+    --copy-lift: 16px;
+    --photo-start: 1.032;
+    --intro-ease: cubic-bezier(.24, .38, .22, 1);
+  }
+  [data-plus-intro] > img { transform-origin: 31% 40%; }
+  [data-plus-intro="loading"] > img { opacity: 0; }
+  [data-plus-intro="ready"] > img {
+    animation: plus-light 1150ms cubic-bezier(.25, .1, .26, 1),
+               plus-portrait 2050ms var(--intro-ease);
+  }
+
+  /* The text starts independently of the image. The button stays usable
+     during the entrance and immediately settles when focused. */
+  [data-plus-intro] [class*="landing_pitch__"] > * {
+    animation: plus-copy 1120ms var(--intro-ease) backwards;
+    animation-delay: 65ms;
+  }
+  [data-plus-intro] [class*="landing_eyebrow__"] { animation-delay: 185ms; }
+  [data-plus-intro] [class*="landing_pitch__"] > p { animation-delay: 295ms; }
+  [data-plus-intro] [class*="landing_actions__"] { animation-delay: 405ms; }
+
+  @media (max-width: 680px) {
+    /* Anchor the bottom edge to the fixed gradient below the portrait. */
+    [data-plus-intro] { --copy-lift: 11px; --photo-start: 1.021; }
+    [data-plus-intro] > img { transform-origin: 24% 100%; }
+  }
+}
+@keyframes plus-light {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes plus-portrait {
+  from { transform: scale(var(--photo-start)); }
+  to { transform: scale(1); }
+}
+@keyframes plus-copy {
+  from { opacity: .26; transform: translate3d(0, var(--copy-lift), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}

@@ -83,16 +83,16 @@
   }
 
   /* One-shot entrances. Sticky headers and dialogs never get transformed ancestors. */
-  [class*="shop_cover__"] > div, [class*="landing_pitch__"] > *,
+  [class*="shop_cover__"] > div,
   [class*="premium_identity__"] > *, [class*="premium_story__"] > div,
   [class*="premium_block__"] > h1 {
     animation: be-rise var(--be-enter) var(--be-ease) backwards;
   }
-  :is([class*="landing_pitch__"], [class*="premium_identity__"]) > :nth-child(2) { animation-delay: 50ms; }
-  :is([class*="landing_pitch__"], [class*="premium_identity__"]) > :nth-child(n+3) { animation-delay: 100ms; }
+  [class*="premium_identity__"] > :nth-child(2) { animation-delay: 50ms; }
+  [class*="premium_identity__"] > :nth-child(n+3) { animation-delay: 100ms; }
   [class*="premium_photo__"], [class*="premium_story__"],
   [class*="landing_hero__"] { overflow: clip; }
-  [class*="shop_backdrop__"], [class*="landing_hero__"] > img,
+  [class*="shop_backdrop__"],
   [class*="premium_photo__"] > img, [class*="premium_story__"] > img {
     animation: be-photo 1250ms var(--be-ease);
   }
