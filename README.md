@@ -30,8 +30,9 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | הגופן העברי Assistant והרישיון | `dist/typography.css`, `dist/assets/fonts/` |
 | חלונות תצוגה והדגמה ולוח פרויקטים | `dist/projects.js` להתנהגות, `dist/projects.css` לעיצוב לפי צבעי המותג, `dist/assets/projects/catalog.json` לתוכן |
 | בקשות הצעת מחיר והצטרפות ל־BookEasy | `dist/contact.js`, `dist/contact.css`, `dist/bookeasy/join/` |
-| עמוד המוצר וההרשמה של BookEasy | `dist/bookeasy/index.html`, `plans.css`, `landing-motion.js`, `team.css`, `join/` ו־`ocean.css` |
-| תנועה משותפת וקישורי ההדגמות | `dist/bookeasy/entrances.js`, `dist/bookeasy/motion.css`, `dist/bookeasy/demo/` |
+| עמוד הבית של BookEasy | `dist/bookeasy/index.html` למבנה, `plans.css` לעיצוב, `catalog-motion.css` לתנועה ו־`catalog.js` לתפריט הנייד, לבחירת שעה ולחישוב המחירים |
+| הצטרפות ותמחור ב־BookEasy | `dist/bookeasy/join/`, `team.js`, `team.css` ו־`ocean.css` |
+| תנועה משותפת וקישורי ההדגמות | `dist/bookeasy/entrances.js`, `dist/bookeasy/landing-motion.js`, `dist/bookeasy/motion.css`, `dist/bookeasy/demo/` |
 | הדגמות Basic, Plus ו־Premium | `dist/b/` לדפי הכניסה, `dist/bookeasy/sandbox/` לממשק ולמדריך |
 | פתיח המספרה ב־Plus | `dist/b/plus/index.html` לטעינה המוקדמת, `dist/bookeasy/sandbox/plus-hero.js` ו־`plus-hero.css` לתזמון התמונה והטקסט |
 | זמינות שבועית ורשימת המתנה בהדגמות | `dist/bookeasy/sandbox/week.js` ו־`week.css` |
@@ -40,9 +41,13 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 
 פנייה מתוך דוגמה יכולה להוסיף נושא לעריכה. קישורי BookEasy ישנים עם `?product=bookeasy` עדיין פותחים את דף הבית עם נוסח פנייה מותאם, ודף ההצטרפות נגיש ב־`/bookeasy/join/`. שני הטפסים משתמשים ב־Formspree. אחרי כשל אפשר לנסות שוב או לפנות באינסטגרם. שינויים שנכתבו בזמן השליחה נשמרים כשהתשובה מגיעה.
 
-## הדגמות BookEasy
+## עמוד הבית וההדגמות של BookEasy
 
-[כרטיסי המסלולים במחשב](docs/screenshots/bookeasy-plans.jpg) · [מדריך ההזמנה בנייד](docs/screenshots/bookeasy-guide.png) · [השבוע בנייד](docs/screenshots/bookeasy-week.png) · [רשימת המתנה](docs/screenshots/bookeasy-waitlist.png)
+[פתיח במחשב](docs/screenshots/bookeasy-home.jpg) · [פתיח בנייד](docs/screenshots/bookeasy-home-mobile.jpg) · [השוואת המסלולים](docs/screenshots/bookeasy-plans.jpg)
+
+תמונת המספרה בפתיח (`dist/bookeasy/salon.webp`) נוצרה באמצעות בינה מלאכותית להמחשה. בחירת שעה בפתיח מציגה משוב מקומי בלבד. שלושת המסלולים מוצגים זה לצד זה במחשב ובטור אחד בנייד. שינוי מספר העובדים מעדכן את המחירים ואת הקישורים לטופס ההצטרפות.
+
+[מדריך ההזמנה בנייד](docs/screenshots/bookeasy-guide.png) · [השבוע בנייד](docs/screenshots/bookeasy-week.png) · [רשימת המתנה](docs/screenshots/bookeasy-waitlist.png)
 
 מעמוד [BookEasy המקומי](http://127.0.0.1:4388/bookeasy/#plans) אפשר לפתוח את שלוש ההדגמות. ב־Basic הטופס נמצא בעמוד עצמו. ב־Plus ובארבעת עמודי Premium הוא נפתח בחלון. השתמשו בפרטים פיקטיביים בלבד. ההזמנה בהדגמה נשארת בלשונית ומופיעה בתצוגת הניהול שלה.
 
@@ -83,6 +88,7 @@ playwright-cli run-code --filename=tests/forms.browser.js
 playwright-cli run-code --filename=tests/image-clarity.browser.js
 playwright-cli run-code --filename=tests/home-performance.browser.js
 playwright-cli run-code --filename=tests/home-motion.browser.js
+playwright-cli run-code --filename=tests/bookeasy-home.browser.js
 playwright-cli run-code --filename=tests/bookeasy-demo-guide.browser.js
 playwright-cli run-code --filename=tests/bookeasy-motion.browser.js
 playwright-cli run-code --filename=tests/bookeasy-scroll.browser.js
