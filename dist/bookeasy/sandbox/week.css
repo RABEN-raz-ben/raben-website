@@ -1,0 +1,175 @@
+/* A full week at a glance. Show real times, including the additional hours
+   inline, without a second dialog or horizontal scrolling. */
+#booking [data-date] {
+  padding: 23px 24px 13px;
+  border-radius: 18px;
+  background: #fff;
+  --pine: #193f3b;
+  --mint: #edf6f3;
+  --rule: #e5ece9;
+  --muted-day: #586d69;
+  font-variant-numeric: tabular-nums;
+}
+#booking [data-date] h2 { line-height: 1.35; }
+#booking [data-week-shell] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  gap: 6px;
+  border-radius: 11px;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--pine);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#booking [data-week-shell] button:focus-visible {
+  outline: 3px solid #3168b2;
+  outline-offset: 2px;
+}
+#booking .week-nav {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  background: #f0f5f3;
+  color: var(--pine);
+  margin: 19px 0 6px;
+  border-radius: 15px;
+  text-align: center;
+}
+.week-nav strong { font-size: 1.05rem; font-weight: 750; line-height: 1.28; }
+#booking .week-nav button {
+  background: #fff;
+  box-shadow: 0 2px 5px #1339310c;
+  border: 1px solid #dce7e3;
+}
+#booking .week-nav button:disabled { background: transparent; border-color: transparent; box-shadow: none; opacity: .36; cursor: default; }
+#booking [data-week][aria-busy=true] { min-height: 448px; }
+#booking [data-day] {
+  display: grid;
+  grid-template-columns: minmax(80px, 18%) minmax(0, 1fr);
+  align-items: center;
+  padding: 12px 3px;
+  min-height: 69px;
+  color: #163531;
+  border-bottom: 1px solid var(--rule);
+}
+#booking [data-day]:last-child { border: 0; }
+.week-day { display: grid; line-height: 1.3; gap: 2px; }
+.week-day strong { font-size: 1.04rem; font-weight: 740; }
+.week-day time { font-size: .875rem; text-align: right; color: var(--muted-day); }
+.week-hours {
+  display: grid;
+  align-items: center;
+  gap: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(68px, .77fr);
+}
+#booking [data-week] [data-slot] {
+  border: 1px solid #cfe3dd;
+  background: #f5faf8;
+  color: #173e39;
+  letter-spacing: .01em;
+}
+#booking [data-week] [data-slot][aria-pressed=true],
+#booking [data-week] [data-slot]:active {
+  color: #fff;
+  background: var(--pine);
+  border-color: var(--pine);
+  box-shadow: 0 4px 10px #173e3926;
+}
+#booking [data-week] [data-more] { grid-column: 4; font-size: .92rem; gap: 3px; }
+#booking [data-more] svg { width: 16px; }
+#booking [data-more][aria-expanded=true] { background: var(--mint); }
+#booking [data-more][aria-expanded=true] svg { rotate: 180deg; }
+.week-extra { grid-column: 1/-1; display: grid; grid-template-rows: 0fr; }
+.week-extra > div {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 8px;
+  min-height: 0;
+  padding-inline: 5px;
+  margin-inline: -5px;
+}
+.week-extra[aria-hidden=false] { grid-template-rows: 1fr; padding-block: 7px 0; }
+.week-extra[aria-hidden=false] > div { padding-block: 5px; }
+.week-extra[aria-hidden=true] > div { display: none; }
+.week-wait, .week-joined > div, .week-joined strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.week-wait { justify-content: space-between; }
+.week-wait > span { font-size: .92rem; color: #765019; font-weight: 600; }
+#booking [data-week] [data-wait] {
+  border: 1px solid #ebd5ac;
+  color: #694210;
+  background: #fff8ec;
+  padding: 8px 16px;
+  font-size: .93rem;
+}
+.week-joined { display: grid; gap: 6px; color: #18584c; font-size: .95rem; }
+#booking .week-joined button { padding: 5px 12px; font-size: .9rem; }
+#booking .week-joined [data-release] { background: var(--mint); border: 1px solid #cae2dc; }
+#booking .week-joined [data-leave] { text-decoration: underline; text-underline-offset: 4px; }
+.week-released { grid-column: 2/-1; color: #11654f; margin-inline-start: 8px; }
+.week-closed { color: var(--muted-day); font-size: .93rem; }
+.week-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (hover: hover) and (pointer: fine) {
+  #booking [data-week-shell] button:enabled:hover:not([aria-pressed=true]) {
+    background: #e3f2ec;
+    border-color: #87b6a7;
+  }
+  #booking [data-week] [data-wait]:hover { background: #ffefcf; border-color: #deb872; }
+}
+@media (max-width: 580px) {
+  #booking [data-date] { padding: 18px 14px 8px; }
+  #booking .week-nav { margin: 14px 0 4px; padding: 3px; gap: 3px; }
+  .week-nav strong { font-size: .98rem; }
+  #booking [data-day] { grid-template-columns: 64px minmax(0,1fr); padding: 10px 0; min-height: 65px; }
+  .week-day strong { font-size: .95rem; }
+  .week-day time { font-size: .83rem; }
+  .week-hours { grid-template-columns: repeat(3,minmax(0,1fr)) 52px; gap: 5px; }
+  #booking [data-week] [data-slot] { font-size: .94rem; }
+  #booking [data-week] [data-more] { font-size: .85rem; gap: 0; }
+  .week-extra > div { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+  #booking [data-week] [data-wait] { font-size: .86rem; padding: 7px 10px; }
+  #booking .week-joined button { padding: 5px 7px; font-size: .85rem; }
+  .week-joined > div { gap: 2px; }
+}
+@media (max-width: 359px) {
+  #booking [data-date] { padding-inline: 9px; }
+  #booking [data-day] { grid-template-columns: 52px minmax(0,1fr); }
+  .week-hours { grid-template-columns: repeat(3,minmax(0,1fr)) 44px; gap: 3px; }
+  #booking [data-week] [data-slot], #booking [data-week] [data-wait], .week-wait span { font-size: .83rem; }
+  #booking [data-week] [data-wait] { padding-inline: 6px; }
+  .week-wait { gap: 3px; }
+  #booking [data-more] svg { width: 12px; }
+  #booking .week-joined button { font-size: .8rem; padding: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #booking [data-day] { --be-rise: 10px; --be-delay: calc(35ms * var(--row)); }
+  .week-extra { transition: grid-template-rows var(--be-change) var(--be-ease), padding var(--be-change) var(--be-ease); }
+  .week-extra > div {
+    transition: display var(--be-change) allow-discrete, padding var(--be-change) var(--be-ease);
+  }
+  .week-joined {
+    grid-template-rows: 1fr auto;
+    transition: grid-template-rows var(--be-change) var(--be-ease);
+  }
+  .week-joined strong { overflow: hidden; }
+  @starting-style { .week-joined { grid-template-rows: 0fr auto; } }
+  .week-extra[aria-hidden=false] > div, .week-joined, .week-released, .week-wait {
+    animation: week-arrive var(--be-change) var(--be-ease);
+  }
+  #booking [data-more] svg { transition: rotate var(--be-change) var(--be-ease); }
+}
+@keyframes week-arrive {
+  from { opacity: .4; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}

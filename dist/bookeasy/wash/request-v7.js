@@ -487,4 +487,5 @@
     exitPreview();
     window.scrollTo(0, 0);
   });
+  window.bookEasyEntrances?.(document.querySelectorAll('.section-title, .service-info'));
 })();

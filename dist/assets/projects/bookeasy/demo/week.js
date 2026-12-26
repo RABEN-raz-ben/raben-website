@@ -25,6 +25,14 @@
     bookings.set(detail.date + 'T' + detail.startTime, detail);
   });
 
+  // Measure the booking headings only after the first calendar is in the DOM.
+  let prepared = false;
+  function onCalendarMount(element) {
+    if (!element || prepared) return;
+    prepared = true;
+    window.bookEasyEntrances?.(document.querySelectorAll('#booking h2, .bookeasy-request'));
+  }
+
   // The customer and manager views share the same in-memory demo calendar.
   window.studioCalendar = {
     firstWeek, times, booked, waiting,
@@ -60,7 +68,7 @@
           onClick: () => onWeek(shift(start, direction * 7))
         }, h('span', {'aria-hidden': true}, arrow));
       }
-      return h('div', {className: 'studio-week', 'data-start': start},
+      return h('div', {className: 'studio-week', 'data-start': start, ref: onCalendarMount},
         h('div', {className: 'week-nav'},
           navigation(-1, 'השבוע הקודם', '→'),
           h('strong', {'aria-live':'polite'}, label),

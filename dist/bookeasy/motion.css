@@ -1,0 +1,38 @@
+/* Shared timing for BookEasy, including the standalone demos. */
+:root {
+  --be-ease: cubic-bezier(.33, .04, .2, 1);
+  --be-press: 240ms;
+  --be-change: 550ms;
+  --be-enter: 880ms;
+  --be-rise: 20px;
+}
+
+@media (max-width: 720px) {
+  :root { --be-rise: 14px; }
+}
+
+@keyframes be-rise {
+  from { opacity: .35; translate: 0 var(--be-rise); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Both states share the same first frame, including any stagger delay. */
+  [data-be-pending]:not(:focus-within) { opacity: .35; translate: 0 var(--be-rise); }
+  [data-be-enter] {
+    animation: be-rise var(--be-enter) var(--be-ease) var(--be-delay, 0ms) backwards;
+  }
+
+  .demo-chooser > * { animation: be-rise var(--be-enter) var(--be-ease) backwards; }
+  .demo-chooser h1 { animation-delay: 70ms; }
+  .demo-chooser h1 + p { animation-delay: 140ms; }
+  .demo-chooser .button {
+    animation-delay: 200ms;
+    transition: transform var(--be-change) var(--be-ease),
+      box-shadow var(--be-change) var(--be-ease), scale var(--be-press) var(--be-ease);
+  }
+  .demo-chooser .button:nth-of-type(2) { animation-delay: 260ms; }
+  .demo-chooser .button:nth-of-type(3) { animation-delay: 320ms; }
+  .demo-chooser .button:nth-of-type(4) { animation-delay: 380ms; }
+  .demo-chooser .button:active { scale: .98; }
+}

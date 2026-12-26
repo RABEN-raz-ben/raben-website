@@ -56,11 +56,34 @@
   .wash-copy a{margin-top:1rem}
   .mast-inner{gap:.5rem}
 }
+/* Keep the selected service clear of the sticky request bar when focus or
+   an expanded description scrolls a row into view. */
+html:has(body:not(.booking)) { scroll-padding-block-end:calc(6rem + env(safe-area-inset-bottom)) }
 @media(prefers-reduced-motion:no-preference){
-  .wash-copy{animation:wash-intro .75s ease-out}
-  .signature::before{animation:wash-line .85s ease-out .15s backwards;transform-origin:right}
-  @keyframes wash-intro{from{opacity:.35;transform:translateY(10px)}}
+  :root { --ease:var(--be-ease) }
+  /* The request panel replaces the catalog and resets the viewport itself. */
+  html:has(body:not(.booking), #handoff:not([hidden])) { scroll-behavior:smooth }
+  .wash-copy, .request-panel, #handoff { animation:be-rise var(--be-enter) var(--be-ease) }
+  .signature::before { animation:wash-line var(--be-enter) var(--be-ease) 180ms backwards; transform-origin:right }
   @keyframes wash-line{from{transform:scaleX(0)}}
+
+  button, a, .service-card::before, #month-view .caret {
+    transition:color var(--be-press), border-color var(--be-press), background-color var(--be-press),
+      box-shadow var(--be-change), filter var(--be-change), transform var(--be-change);
+    transition-timing-function:var(--be-ease);
+  }
+  /* Transforming .service would shrink its full-row ::before hit area. */
+  :is(button:enabled:not(.service), .wash-copy a):active { transform:scale(.98); transition-duration:var(--be-press) }
+
+  /* Time slots are rebuilt on a day change. Keep the date picker in place. */
+  .service-detail, #wash-wait, .calendar-time, #time-choice.chosen {
+    --be-rise:10px;
+    animation:be-rise var(--be-change) var(--be-ease);
+  }
+  #calendar-options { animation:none }
+}
+@media(prefers-reduced-motion:reduce){
+  #fleet button:hover img { transform:none }
 }
 
 #date-list .day-full:not([aria-pressed=true]){background:transparent;border-style:dashed;border-color:var(--edge)}

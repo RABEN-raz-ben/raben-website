@@ -55,19 +55,45 @@
 .bookeasy-join[data-plan=premium] .slots.bookeasy-arrived + .preview-note::after {
   background: linear-gradient(100deg,#fff8e8,#ffedbc);
 }
-.bookeasy-join[data-plan=premium] .slots.bookeasy-arrived .selected {
-  background-image: linear-gradient(105deg,transparent 35%,#ffe5a280 50%,transparent 65%);
-}
 .bookeasy-join[data-plan=premium] :is(.glass,.top,.footer,.preview-head) { border-color: var(--edge); }
 .bookeasy-join[data-plan=premium] .button[type=submit] {
   background: linear-gradient(110deg,#764907,#956417);
   box-shadow: 0 5px 14px #80530c22;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bookeasy-join #join-title { animation: bookeasy-intro 750ms cubic-bezier(.2,.7,.2,1) both; }
-  .bookeasy-join .join-group :is(input,textarea,select) { transition: border-color .2s, box-shadow .2s; }
+  .bookeasy-join .surface-preview[data-be-enter] {
+    animation: be-rise var(--be-enter) var(--be-ease) var(--be-delay, 0ms) backwards;
+  }
+  .bookeasy-join #join-title, .bookeasy-join .join-head .lede {
+    animation: be-rise var(--be-enter) var(--be-ease) backwards;
+  }
+  .bookeasy-join .join-head .lede { animation-delay: 110ms; }
+  @media (min-width: 761px) {
+    .bookeasy-join .surface-preview { --be-delay: 160ms; }
+  }
+  .bookeasy-join .join-head > div:not([hidden]),
+  .bookeasy-join .join-form [data-state]:not(:empty) {
+    --be-rise: 10px;
+    animation: be-rise var(--be-change) var(--be-ease);
+  }
+  .bookeasy-join .join-head > div:not([hidden]) { animation: be-rise var(--be-enter) var(--be-ease) 170ms backwards; }
+  .bookeasy-join .join-group :is(input,textarea,select), .bookeasy-join .surface-preview {
+    transition: border-color var(--be-change) var(--be-ease), box-shadow var(--be-change) var(--be-ease);
+  }
+  .bookeasy-join :is(.back,.footer a) { transition: color var(--be-press) var(--be-ease); }
   .bookeasy-join .join-business:focus-within + .surface-preview { border-color: var(--aqua); }
-  .bookeasy-join .surface-preview { transition: border-color .3s; }
+  .bookeasy-join .button {
+    transition: translate var(--be-change) var(--be-ease), scale var(--be-press) var(--be-ease),
+      box-shadow var(--be-change) var(--be-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bookeasy-join .button:enabled:hover { translate: 0 -3px; }
+  }
+  .bookeasy-join .button:enabled:active { scale: .98; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Also stop any in-flight transitions if the setting changes during input. */
+  .bookeasy-join :is(input,textarea,select,a,button,.surface-preview) { transition: none; }
 }
 
 .premium-site { display: none; }

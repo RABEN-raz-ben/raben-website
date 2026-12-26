@@ -3,40 +3,35 @@
       !('IntersectionObserver' in window)) return;
 
   const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
-  const targets = document.querySelectorAll('.hero .slots, .join-form .slots, .plans .plan-top');
-  let observer;
+  const sections = document.querySelectorAll(
+    '.sample, .plans .row, .plan, .process h2, .process li, .agenda, .answers h2, ' +
+    '.answers details, .invitation .wrap, .join-business, .surface-preview, .join-contact'
+  );
+  const accents = document.querySelectorAll('.hero .slots, .join-form .slots, .plans .plan-top');
+  window.bookEasyEntrances?.(sections);
 
-  function observeVisibleContent() {
+  // The accents draw behind existing content. They never replace the artwork.
+  let observer, height;
+  function observeHighlights() {
+    height = innerHeight;
     observer?.disconnect();
     if (!motionAllowed.matches) return;
-
-    // Measure the actual row or heading. Reserve the lower third for the
-    // browser controls and consent banner, even on short screens.
-    const options = {
-      rootMargin: `0px 0px -${Math.round(innerHeight * .35)}px 0px`,
-      threshold: .95
-    };
-
     observer = new IntersectionObserver((changes, current) => {
       if (current !== observer || !motionAllowed.matches) return;
       for (const {target, isIntersecting, intersectionRatio} of changes) {
-        // An initial notification can intersect without meeting the threshold.
-        if (!isIntersecting || intersectionRatio < options.threshold) continue;
+        if (!isIntersecting || intersectionRatio < .95) continue;
         current.unobserve(target);
         target.classList.add('bookeasy-arrived');
       }
-    }, options);
-
-    targets.forEach((target) => {
+    }, {rootMargin: `0px 0px -${Math.round(height * .35)}px 0px`, threshold: .95});
+    for (const target of accents) {
       if (!target.classList.contains('bookeasy-arrived')) observer.observe(target);
-    });
+    }
   }
 
-  let height = innerHeight;
   window.addEventListener('resize', () => {
-    if (height !== innerHeight) observeVisibleContent();
-    height = innerHeight;
+    if (height !== innerHeight) observeHighlights();
   });
-  observeVisibleContent();
-  motionAllowed.addEventListener?.('change', observeVisibleContent);
+  observeHighlights();
+  motionAllowed.addEventListener?.('change', observeHighlights);
 })();
