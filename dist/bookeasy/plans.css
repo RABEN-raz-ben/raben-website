@@ -216,7 +216,7 @@ body.catalog {
 .plan-cost p, .plan-cost > div { font-size: 15px; color: var(--muted); }
 .plan ul { list-style: none; padding: 0; margin: 24px 0 31px; display: grid; gap: 11px; }
 .plan li { position: relative; font-size: 16px; padding-inline-start: 25px; }
-.plan li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .45em; width: 11px; height: 6px; border: solid var(--blue); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.plan li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .45em; width: 11px; height: 6px; border: solid var(--plan-color); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 .plan-actions { margin-top: auto; display: grid; gap: 8px; }
 .plan-actions .primary { background: var(--plan-color); min-height: 49px; }
 :where(#premium) .plan-actions .primary {
@@ -224,7 +224,8 @@ body.catalog {
   background-image: linear-gradient(110deg, transparent, #ffecadbc 43%, #ffdc7b38 80%, #fff1b35c);
   color: var(--ink);
 }
-.plan-actions .apply { min-height: 42px; padding: 8px; color: var(--blue); font-size: 16px; }
+.plan-actions .apply { min-height: 42px; padding: 8px; color: var(--plan-color); font-size: 16px; }
+.plan-actions .apply:focus-visible { outline-color: currentColor; }
 .plans .fine { color: var(--muted); text-align: center; margin-top: 22px; font-size: 15px; }
 
 /* Product walkthrough and common questions. */

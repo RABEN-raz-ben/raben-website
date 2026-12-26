@@ -64,7 +64,8 @@
   .plan-actions .primary:hover { background-color: var(--demo-hover); }
   .actions .primary:hover { background: #1744c0; }
   .actions .plain:hover { color: var(--ice); }
-  .catalog .times button[aria-pressed=false]:hover,.plan-actions .apply:hover,.process .plain:hover {
+  .plan-actions .apply:hover { background-color: color-mix(in srgb, currentColor 5%, white); }
+  .catalog .times button[aria-pressed=false]:hover,.process .plain:hover {
     background: #eff5ff;
     border-color: #9cb8ff;
     color: var(--blue);
