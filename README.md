@@ -33,6 +33,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | עמוד המוצר וההרשמה של BookEasy | `dist/bookeasy/index.html`, `plans.css`, `landing-motion.js`, `team.css`, `join/` ו־`ocean.css` |
 | תנועה משותפת וקישורי ההדגמות | `dist/bookeasy/entrances.js`, `dist/bookeasy/motion.css`, `dist/bookeasy/demo/` |
 | הדגמות Basic, Plus ו־Premium | `dist/b/` לדפי הכניסה, `dist/bookeasy/sandbox/` לממשק ולמדריך |
+| פתיח המספרה ב־Plus | `dist/b/plus/index.html` לטעינה המוקדמת, `dist/bookeasy/sandbox/plus-hero.js` ו־`plus-hero.css` לתזמון התמונה והטקסט |
 | זמינות שבועית ורשימת המתנה בהדגמות | `dist/bookeasy/sandbox/week.js` ו־`week.css` |
 | הדגמות נפרדות בתיק העבודות ובאתר השטיפה | `dist/assets/projects/bookeasy/demo/`, `dist/bookeasy/wash/` |
 | פרטיות ונגישות | `dist/privacy/`, `dist/accessibility/` |
@@ -85,6 +86,7 @@ playwright-cli run-code --filename=tests/home-motion.browser.js
 playwright-cli run-code --filename=tests/bookeasy-demo-guide.browser.js
 playwright-cli run-code --filename=tests/bookeasy-motion.browser.js
 playwright-cli run-code --filename=tests/bookeasy-scroll.browser.js
+playwright-cli run-code --filename=tests/bookeasy-plus-hero.browser.js
 ```
 
 [תוצאות הבדיקות והשוואת הביצועים](docs/DESIGN-VERIFICATION.md). הקובץ `tests/gallery.browser.js` מתעד את הגלריה מהגרסה הקודמת.
