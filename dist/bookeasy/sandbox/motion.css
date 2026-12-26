@@ -1,0 +1,153 @@
+/* The same guide follows the Basic page or the Plus/Premium dialog. */
+#booking .demo-guide {
+  min-inline-size: min(100%, 14.25rem);
+}
+#booking .demo-hint {
+  flex: 1;
+  text-align: center;
+}
+#booking .demo-guide[data-obscured] {
+  opacity: 0;
+  transition: none;
+}
+#booking .demo-guide::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18px;
+  inset-block-end: -1px;
+  height: 2px;
+  background: #5888cf;
+  border-radius: 2px;
+  transform-origin: right;
+  transform: scaleX(var(--progress, .25));
+}
+#booking:is([data-step=date], [data-step=closed]) { --progress: .375; }
+#booking[data-step=time] { --progress: .5; }
+#booking[data-step=details] { --progress: .75; }
+#booking[data-step=review] { --progress: 1; }
+
+/* A border and a soft focus ring show the destination even without motion. */
+#booking[data-step=service] [data-service],
+#booking:is([data-step=date], [data-step=closed], [data-step=time]) [data-date],
+#booking:is([data-step=details], [data-step=review]) form {
+  border-color: #abc6c2;
+}
+#booking[data-step=review] [data-review],
+#booking :is(input, textarea):focus {
+  box-shadow: 0 0 0 4px #204d4720;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep hit areas steady during automatic focus and guide positioning. */
+  #booking .demo-guide { transition: opacity var(--be-press) ease-out; }
+  #booking .demo-hint { animation: be-hint var(--be-change) var(--be-ease); }
+  #booking .demo-guide::after { transition: transform var(--be-enter) var(--be-ease); }
+  #booking :is(.soft-card, [data-review], input, textarea) {
+    transition: border-color var(--be-change) var(--be-ease),
+      box-shadow var(--be-change) var(--be-ease);
+  }
+  #booking [data-times] > div {
+    animation: be-hint var(--be-change) var(--be-ease);
+  }
+  #booking[data-step=time] [data-slot]:enabled,
+  #booking[data-step=details] form > div:first-child,
+  #booking[data-step=review] [data-review],
+  #booking[data-step=complete] .soft-card {
+    animation: be-hint var(--be-enter) var(--be-ease) backwards;
+  }
+  #booking[data-step=time] [data-slot]:nth-child(n+5) { animation-delay: 45ms; }
+  #booking[data-step=time] [data-slot]:nth-child(n+9) { animation-delay: 90ms; }
+  #booking[data-step=complete] .soft-card > div:first-child {
+    animation: be-check var(--be-enter) var(--be-ease) 100ms backwards;
+  }
+  #booking[data-step=complete] .soft-card > div:last-child {
+    animation: be-rise var(--be-enter) var(--be-ease) 140ms backwards;
+  }
+
+  /* The CSS modules are compiled. Match stable component names, not hashes. */
+  main :is(a, button, summary) {
+    transition: background-color var(--be-change) var(--be-ease),
+      color var(--be-change) var(--be-ease), border-color var(--be-change) var(--be-ease),
+      box-shadow var(--be-change) var(--be-ease), transform var(--be-change) var(--be-ease),
+      scale var(--be-press) var(--be-ease);
+  }
+  main :is(button:enabled, a, summary):active {
+    scale: .98;
+  }
+  main :is([class*="_book__"], [class*="_button__"], [class*="_quick__"] button, summary) svg {
+    transition: translate var(--be-change) var(--be-ease), transform var(--be-change) var(--be-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #booking button:not(:disabled):hover {
+      box-shadow: 0 4px 12px #0c42351c;
+    }
+    main :is([class*="_book__"], [class*="_button__"], [class*="_quick__"] button):hover svg {
+      translate: -2px;
+    }
+    main [class*="_tiles__"] button img, main [class*="_showcase__"] button img {
+      transition: transform var(--be-enter) var(--be-ease);
+    }
+  }
+
+  /* One-shot entrances. Sticky headers and dialogs never get transformed ancestors. */
+  [class*="shop_cover__"] > div, [class*="landing_pitch__"] > *,
+  [class*="premium_identity__"] > *, [class*="premium_story__"] > div,
+  [class*="premium_block__"] > h1, main .be-arrived {
+    animation: be-rise var(--be-enter) var(--be-ease) backwards;
+  }
+  :is([class*="landing_pitch__"], [class*="premium_identity__"]) > :nth-child(2) { animation-delay: 50ms; }
+  :is([class*="landing_pitch__"], [class*="premium_identity__"]) > :nth-child(n+3) { animation-delay: 100ms; }
+  [class*="premium_photo__"], [class*="landing_hero__"] { overflow: clip; }
+  [class*="shop_backdrop__"], [class*="landing_hero__"] > img,
+  [class*="premium_photo__"] > img, [class*="premium_story__"] > img {
+    animation: be-photo 760ms var(--be-ease);
+  }
+  main details[open] p {
+    animation: be-hint var(--be-change) var(--be-ease);
+  }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    main details::details-content {
+      overflow: clip;
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      transition: block-size var(--be-change) var(--be-ease),
+        content-visibility var(--be-change) allow-discrete;
+    }
+    main details[open]::details-content { block-size: auto; }
+  }
+
+  dialog[open] {
+    animation: be-dialog var(--be-change) var(--be-ease);
+  }
+  dialog[open]::backdrop { animation: be-dim var(--be-change) ease-out; }
+}
+
+@keyframes be-dialog {
+  from { opacity: 0; translate: 0 var(--be-rise); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes be-dim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes be-hint {
+  from { opacity: .55; translate: 0 4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes be-photo {
+  from { opacity: .65; scale: 1.025; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes be-check {
+  from { opacity: .4; scale: .88; }
+  to { opacity: 1; scale: 1; }
+}
+
+/* Undo older hover transforms on touchscreens and all legacy motion on opt-out. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  main [class*="_button__"]:hover, main button:hover img { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main *, main *::before, main *::after, dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
