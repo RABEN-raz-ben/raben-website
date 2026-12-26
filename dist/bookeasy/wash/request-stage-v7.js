@@ -15,7 +15,7 @@
     const actions = document.getElementById("bay-actions");
     const watch = document.getElementById("watch-wash");
     watch.hidden = !profile.services.wash;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = (window.bookEasyMotion || matchMedia("(prefers-reduced-motion: reduce)"));
     const connection = navigator.connection;
     const saveData = connection?.saveData || ["2g", "slow-2g"].includes(connection?.effectiveType);
     let stillsOnly = !canvas.transferControlToOffscreen || !window.Worker || saveData;

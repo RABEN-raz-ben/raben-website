@@ -1,7 +1,7 @@
 // Observe before React mounts so there is no fully painted frame to rewind.
 // Only the portrait waits for decoding. Navigation and booking work immediately.
 (() => {
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const motion = (window.bookEasyFullMotion || matchMedia('(prefers-reduced-motion: no-preference)'));
   if (!motion.matches || new URLSearchParams(location.search).has('manage')) return;
 
   const app = document.getElementById('app');

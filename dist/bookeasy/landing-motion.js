@@ -2,7 +2,7 @@
   if (!document.body.classList.contains('bookeasy-landing') ||
       !('IntersectionObserver' in window)) return;
 
-  const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
+  const motionAllowed = (window.bookEasyFullMotion || matchMedia('(prefers-reduced-motion: no-preference)'));
   const sections = document.querySelectorAll(
     '.sample, .plans .row, .plan, .process h2, .process li, .agenda, .answers h2, ' +
     '.answers details, .invitation .wrap, .join-business, .surface-preview, .join-contact'

@@ -261,7 +261,7 @@
       error.textContent = "";
       if (matchMedia("(max-width: 760px)").matches) {
         details.scrollIntoView({block: "nearest", behavior:
-          matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+          (window.bookEasyMotion || matchMedia("(prefers-reduced-motion: reduce)")).matches ? "instant" : "smooth"});
       }
     });
     refresh.addEventListener("click", () => open());

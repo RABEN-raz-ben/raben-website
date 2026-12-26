@@ -49,7 +49,7 @@
 
 // Leave an already-painted photo undisturbed on a warm load.
 const portrait = document.querySelector('.scene img');
-if (!portrait.complete && portrait.decode && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+if (!portrait.complete && portrait.decode && (window.bookEasyFullMotion || matchMedia('(prefers-reduced-motion: no-preference)')).matches) {
   portrait.setAttribute('data-loading', '');
   portrait.decode().then(() => {
     portrait.setAttribute('data-loaded', '');

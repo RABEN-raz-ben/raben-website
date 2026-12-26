@@ -1,7 +1,7 @@
 // Observe the storefront once React mounts it. Never delay the booking flow.
 (() => {
   const app = document.querySelector('#app');
-  const allowed = matchMedia('(prefers-reduced-motion: no-preference)');
+  const allowed = window.bookEasyFullMotion || matchMedia('(prefers-reduced-motion: no-preference)');
   const highlights = [
     'main[data-plan] > footer', '[class*="landing_about__"] > div',
     '[class*="landing_heading__"]', '[class*="landing_services__"] article',

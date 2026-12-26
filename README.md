@@ -41,9 +41,16 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | פתיח המספרה ב־Plus | `dist/b/plus/index.html` לטעינה המוקדמת, `dist/bookeasy/sandbox/plus-hero.js` ו־`plus-hero.css` לתזמון התמונה והטקסט |
 | זמינות שבועית ורשימת המתנה בהדגמות | `dist/bookeasy/sandbox/week.js` ו־`week.css` |
 | הדגמות נפרדות בתיק העבודות ובאתר השטיפה | `dist/assets/projects/bookeasy/demo/`, `dist/bookeasy/wash/` |
+| נגישות BookEasy | [חלון התאמות](dist/bookeasy/accessibility.js) · [עיצוב ומיקוד](dist/bookeasy/accessibility.css) · [הצהרה ופנייה](dist/bookeasy/accessibility/index.html) |
 | פרטיות ונגישות | `dist/privacy/`, `dist/accessibility/` |
 
 פנייה מתוך דוגמה יכולה להוסיף נושא לעריכה. קישורי BookEasy ישנים עם `?product=bookeasy` עדיין פותחים את דף הבית עם נוסח פנייה מותאם, ודף ההצטרפות נגיש ב־`/bookeasy/join/`. שני הטפסים משתמשים ב־Formspree. אחרי כשל אפשר לנסות שוב או לפנות באינסטגרם. שינויים שנכתבו בזמן השליחה נשמרים כשהתשובה מגיעה.
+
+## נגישות באתר BookEasy
+
+כפתור הצד זמין בדפי האתר, בטופס ובהדגמות. הניווט במקלדת פעיל כברירת מחדל. התפריט מאפשר הגדלת טקסט ותצוגה, ניגודיות, מונוכרום, ריווח, הדגשת קישורים ומיקוד, גופן קריא והפחתת תנועה. ההקראה משתמשת בקול עברי מקומי אם הוא זמין במכשיר.
+
+[תצוגת טלפון](docs/screenshots/bookeasy-accessibility-mobile.png) · [תצוגת מחשב](docs/screenshots/bookeasy-accessibility.png) · [ניגודיות כהה](docs/screenshots/bookeasy-contrast-mobile.png) · [בדיקות והנחיות לתחזוקה](docs/bookeasy-accessibility.md)
 
 ## עמוד הבית וההדגמות של BookEasy
 
@@ -105,6 +112,7 @@ playwright-cli run-code --filename=tests/image-clarity.browser.js
 playwright-cli run-code --filename=tests/home-performance.browser.js
 playwright-cli run-code --filename=tests/home-motion.browser.js
 playwright-cli run-code --filename=tests/bookeasy-home.browser.js
+playwright-cli run-code --filename=tests/bookeasy-accessibility.browser.js
 playwright-cli run-code --filename=tests/bookeasy-demo-guide.browser.js
 playwright-cli run-code --filename=tests/bookeasy-motion.browser.js
 playwright-cli run-code --filename=tests/bookeasy-scroll.browser.js
