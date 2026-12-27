@@ -224,7 +224,15 @@ body.catalog {
   background-image: linear-gradient(110deg, transparent, #ffecadbc 43%, #ffdc7b38 80%, #fff1b35c);
   color: var(--ink);
 }
-.plan-actions .apply { min-height: 42px; padding: 8px; color: var(--plan-color); font-size: 16px; }
+.plan-actions .apply {
+  min-height: 49px;
+  padding: 10px 16px;
+  border: 2px solid var(--plan-color);
+  background: #fff;
+  color: var(--plan-color);
+  font-size: 16px;
+  font-weight: 700;
+}
 .plan-actions .apply:focus-visible { outline-color: currentColor; }
 .plans .fine { color: var(--muted); text-align: center; margin-top: 22px; font-size: 15px; }
 
@@ -401,7 +409,7 @@ body.catalog {
   .plan-cost { flex-direction: row; align-items: center; margin-top: 20px; }
   .plan-cost strong { font-size: 31px; }
   .plan ul { grid-area: 1/2/3/3; align-content: start; gap: 9px; margin: 0 0 15px; }
-  .plan-actions { grid-column: 2; gap: 0; }
+  .plan-actions { grid-column: 2; gap: 8px; }
   .row { display: block; }
   .calculator { width: 100%; margin-top: 24px; flex-direction: row; justify-content: space-between; align-items: center; }
   .process .wrap,.answers { grid-template-columns: 1fr; gap: 36px; }
@@ -454,7 +462,7 @@ body.catalog {
   .plan ul { margin-block: 22px 24px; }
   .screen { width: 100%; }
   .plan li { font-size: 16px; }
-  .plan-actions { gap: 5px; }
+  .plan-actions { gap: 8px; }
   .plans .fine { text-align: start; font-size: 14px; }
   .process li p { font-size: 16px; }
   .process h3 { font-size: 19px; }
