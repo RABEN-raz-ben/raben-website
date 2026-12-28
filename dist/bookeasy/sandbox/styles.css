@@ -79,7 +79,7 @@
 
 /* Keep the booking process compact without reducing tap targets. */
 #booking.demo-booking { gap: 8px; }
-#booking.demo-booking > div.grid { gap: 12px; min-width: 0; }
+#booking.demo-booking > div.grid { gap: 16px; min-width: 0; }
 #booking.demo-booking :is([data-service], [data-staff], form) { padding: 16px; }
 #booking [data-service] > div.grid { gap: 8px; margin-top: 12px; }
 #booking [data-service] button { padding: 12px; min-height: 48px; }
@@ -95,5 +95,12 @@
   #booking.demo-booking:has(.demo-guide) { grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); gap:16px; }
   #booking [data-service] > div.grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-@media(max-width:919px){ #booking [data-review] { margin-block-start:12px; } }
+#booking [data-review] { margin-block-start:48px; }
 @media(max-width:359px){ #booking .staff-choice{padding:8px; gap:5px;} #booking .staff-initial{width:28px;height:28px;} }
+/* An inline floating hint uses only its own height, not an empty side rail. */
+@media(min-width:920px){
+  #booking.demo-booking:has(.demo-guide){grid-template-columns:minmax(0,1fr); gap:8px;}
+  #booking .demo-guide{justify-self:end; margin:0;}
+  #booking [data-service] button .text-left{flex:none;white-space:nowrap;}
+}
+#booking .booking-staff { border-radius:8px; }
