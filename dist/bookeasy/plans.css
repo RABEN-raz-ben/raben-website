@@ -493,3 +493,20 @@ body.catalog {
   .actions { gap: 12px; }
   .promise .starting { font-size: 12px; }
 }
+
+/* Clear navigational affordances without turning the header into a stack of panels. */
+.bar nav { gap: clamp(8px,1.2vw,18px); }
+.bar nav a {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:8px clamp(12px,1.15vw,20px);
+  border:1px solid #a7b6c8; border-radius:999px; color:var(--ink);
+  font-weight:650; line-height:1.25; text-align:center;
+  transition: background-color .18s ease,border-color .18s ease;
+}
+.bar nav a:is(:hover,:focus-visible) { background:#edf3f9; border-color:var(--ink); }
+@media (max-width:800px) {
+ .bar nav { gap:8px; padding-block:12px 16px; }
+ .bar nav a { min-height:48px; padding:10px 16px; border:1px solid #a7b6c8; border-radius:12px; }
+ .bar .primary { padding-inline:12px; font-size:14px; gap:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .bar nav a { transition:none; } }

@@ -12,9 +12,8 @@
      plan.querySelector('[data-monthly]').textContent = total ? total.amount : '—';
      plan.querySelector('.apply').href='/bookeasy/join/?plan='+plan.id+(total&&total.n>1?'&staff='+total.n:'');
    });
-   document.querySelectorAll('a[data-default-plan]').forEach(a=>a.href='/bookeasy/join/'+(cost&&cost.n>1?'?staff='+cost.n:''));
  });
- document.querySelectorAll('.apply,[data-default-plan]').forEach(a=>a.addEventListener('click',e=>{
+ document.querySelectorAll('.apply').forEach(a=>a.addEventListener('click',e=>{
    if(!counter.checkValidity()){e.preventDefault();counter.reportValidity();counter.focus()}
  }));
  const times=document.querySelectorAll('.times button');

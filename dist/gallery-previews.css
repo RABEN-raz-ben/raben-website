@@ -85,7 +85,7 @@
 .gp-button[aria-pressed="true"] { box-shadow: inset 0 -3px 0 rgb(0 0 0 / 26%); }
 .gp-result {
   padding: .57rem .7rem;
-  border-inline-start: 3px solid var(--gp-accent);
+  border-block-start: 1px solid var(--gp-accent);
   color: var(--gp-ink);
   background: var(--gp-tint);
 }
@@ -132,11 +132,11 @@
 
 .gp-preview.gp-bakery { border-radius: 1.3rem; }
 .gp-bakery .gp-result { border-inline-start: 0; border-block: 1px dashed var(--gp-accent); text-align: center; }
-.gp-technician .gp-visit { padding: .8rem; background: var(--gp-tint); border-inline-start: 4px solid var(--gp-accent); }
+.gp-technician .gp-visit { padding: .8rem; background: var(--gp-tint); border: 1px solid var(--gp-accent); border-radius: .48rem; }
 .gp-technician .gp-result, .gp-community .gp-result { padding: .15rem 0; border: none; background: transparent; }
 .gp-community .gp-rows { border-block-start: 1px solid var(--gp-tint); }
 .gp-community .gp-rows small { background: var(--gp-tint); padding: .16rem .35rem; border-radius: .2rem; }
-.gp-volunteer .gp-shift { border-inline-start: 4px solid var(--gp-accent); }
+.gp-volunteer .gp-shift { border: 1px solid var(--gp-accent); border-radius: .48rem; }
 .gp-study .gp-photo { border-radius: 50%; aspect-ratio: 1; }
 .gp-hiking .gp-photo { aspect-ratio: 1.4; border-radius: .15rem; transform: rotate(-3deg); }
 
@@ -269,7 +269,7 @@
 }
 .gp-problem-note li { padding: .25rem .2rem; border-bottom: 1px dashed #bcab8c; }
 .gp-problem-note strong { color: #684c27; }
-.gp-problem-diary { background: #fffaf2; border-inline-start: .38rem solid #86584a; }
+.gp-problem-diary { background: #fffaf2; border-block-start: 1px solid #86584a; }
 .gp-problem-diary li {
   grid-template-columns: minmax(5.2rem, .8fr) minmax(0, 1.3fr);
   align-items: baseline;
@@ -280,6 +280,6 @@
 .gp-problem-inbox { background: #f5f3e9; }
 .gp-problem-inbox li {
   padding: .3rem .55rem;
-  border-inline-start: 3px solid #81796a;
+  border-block-end: 1px solid #b9b4a7;
   background: #fffdf7;
 }
