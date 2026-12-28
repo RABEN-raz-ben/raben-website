@@ -110,3 +110,8 @@
   #booking [data-staff].booking-staff { display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px; }
   #booking .staff-options { margin-top:0; }
 }
+
+/* Demo-only note: custom branding is explained alongside the demo disclaimer. */
+main[data-plan] .demo-brand-note{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:6px 12px;border:1px solid #c9dbe6;border-radius:14px;background:#fff;color:#1d364a;font-size:15px;font-weight:600;line-height:1.45;text-align:center;max-width:100%;box-sizing:border-box}
+main[data-plan] .demo-brand-note strong{color:#15528a;font-weight:800;white-space:nowrap}
+@media(max-width:600px){main[data-plan] .demo-brand-note{flex:1 1 100%;font-size:14px;padding:6px 8px;gap:4px;border-radius:10px}}
