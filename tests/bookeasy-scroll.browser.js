@@ -63,6 +63,7 @@ async preview => {
           };
           await page.evaluate(() => scrollBy({top:280, behavior:'instant'}));
           await choose(page.locator('[data-service] button').first());
+          await choose(page.locator('[data-staff] button').last());
           await choose(page.locator('[data-slot]:enabled').last());
           await page.locator('input[type=tel]').press('Enter');
         } else {

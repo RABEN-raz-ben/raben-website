@@ -68,7 +68,7 @@
     };
   }
 
-  window.BookEasyWeek = function BookEasyWeek({React, business, service, load, selected, clear, choose}) {
+  window.BookEasyWeek = function BookEasyWeek({React, business, service, staffId, load, selected, clear, choose}) {
     const {createElement: h, useState, useEffect, useMemo, useRef} = React;
     const [now, setNow] = useState(localClock);
     const [ended, setEnded] = useState(null);
@@ -78,7 +78,7 @@
     const [announcement, announce] = useState('');
     const focusAfter = useRef(null);
     const shell = useRef(null);
-    const scope = 'bookeasy:wait:' + business.id + ':' + service.id + ':';
+    const scope = 'bookeasy:wait:' + business.id + ':' + (staffId || 'default') + ':' + service.id + ':';
     const first = ended === scope + now.date ? shift(now.date, 1) : now.date;
     const dates = useMemo(() => Array.from({length: 7}, (_, n) => shift(first, offset + n)), [first, offset]);
     const current = schedule?.dates === dates && schedule.service === service.id;

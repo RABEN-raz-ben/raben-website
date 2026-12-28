@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const path=require('node:path');
+const s=fs.readFileSync(path.join(__dirname,'../dist/bookeasy/sandbox/demo.js'),'utf8');
+const extract=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b));
+const state={businesses:[{id:'test',isActive:true}],services:[{id:'cut',businessId:'test',isActive:true,durationMinutes:30}],availabilityExceptions:[],availabilityRules:[{businessId:'test',dayOfWeek:0,isActive:true,startTime:'09:00',endTime:'11:00'}],bookings:[]};
+const context={state,console};vm.createContext(context);
+vm.runInContext(extract('function dl(','async function yh(')+'\n'+extract('const demoStaff=','async function Ah(')+'\nlet serial=0;function nr(){return `test-${++serial}`}async function fl(f){return f(state)};this.check=Ih; this.book=bh;',context);
+require('node:test')('demo reservations are exclusive to a selected barber',async()=>{const date='2027-01-03',service=state.services[0];
+const pick=staff=>context.check(state,'test',service,date,staff).find(x=>x.startTime==='09:00');
+assert(pick('daniel').available&&pick('noam').available);
+const req={businessId:'test',serviceId:'cut',date,startTime:'09:00',customerName:'לקוח לדוגמה',customerPhone:'0000000000'};
+const a=await context.book({...req,staffId:'daniel'});assert.equal(a.staffId,'daniel');assert(!pick('daniel').available);assert(pick('noam').available);
+await assert.rejects(context.book({...req,staffId:'daniel'}));const b=await context.book({...req,staffId:'noam'});assert.equal(b.staffId,'noam');assert(!pick('noam').available);await assert.rejects(context.book({...req,staffId:'unknown'}));assert.equal(state.bookings.length,2);console.log('PASS worker-specific booking, overlap rejection, independent same-hour booking, invalid worker rejection');});
