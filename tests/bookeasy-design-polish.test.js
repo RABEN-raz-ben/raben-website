@@ -9,7 +9,7 @@ const bundle = read('bookeasy/sandbox/demo.js');
 test('generic calls to action and navigation lead to comparison; each plan still has its own form', () => {
  const header = landing.split('<header class="bar">')[1].split('</header>')[0];
  const footer = landing.split('<section class="invitation">')[1].split('</section>')[0];
- assert.match(header, /class="primary" href="#plans"/);
+ assert.match(header, /class="primary" href="#plans">הצטרפו אלינו/);
  assert.match(footer, /class="primary" href="#plans"/);
  assert.doesNotMatch(header+footer, /bookeasy\/join|data-default-plan/);
  for (const target of ['how','plans','faq']) assert.match(header,new RegExp('href="#'+target+'"'));
