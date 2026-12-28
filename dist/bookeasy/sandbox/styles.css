@@ -111,10 +111,10 @@
   #booking .staff-options { margin-top:0; }
 }
 
-/* Demo-only explanation, visually distinct from the business itself. */
-main[data-plan] .demo-brand-note{display:flex;align-items:center;justify-content:center;gap:10px 24px;width:min(1200px,calc(100% - 32px));margin:10px auto 12px;padding:14px 20px;border:1px solid #bfd8f5;border-inline-start:5px solid #2154da;border-radius:12px;background:#edf5ff;color:#183451;font-size:16px;line-height:1.45;box-sizing:border-box;text-align:start}
-main[data-plan] .demo-brand-note strong{font-size:21px;line-height:1.3;color:#174aa7;font-weight:800;white-space:normal}
-main[data-plan] .demo-brand-note p{font-weight:600;margin:0}
-main[data-plan="basic"] .demo-brand-note{width:100%;margin:0 0 10px}
-main[data-plan="basic"] .demo-brand-note + header.shop_cover__gPLc8{margin-top:12px}
-@media(max-width:600px){main[data-plan] .demo-brand-note{display:grid;gap:4px;padding:10px 13px;font-size:15px;margin:8px auto 10px}main[data-plan] .demo-brand-note strong{font-size:19px}main[data-plan="basic"] .demo-brand-note{margin:0 0 10px}}
+/* Minimal, editorial demo annotation; not part of the customer's website. */
+main[data-plan] .demo-brand-note{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:3px 18px;width:min(1200px,calc(100% - 32px));margin:12px auto;padding:0;color:#304846;font-size:16px;line-height:1.5;box-sizing:border-box;text-align:start}
+main[data-plan] .demo-brand-note strong{font-size:23px;line-height:1.3;color:#102f34;font-weight:800}
+main[data-plan] .demo-brand-note p{font-weight:500;margin:0}
+main[data-plan="basic"] .demo-brand-note{width:100%;justify-content:flex-start;margin:0 0 2px}
+main[data-plan="basic"] header.shop_cover__gPLc8:has(+.demo-brand-note){margin-bottom:12px}
+@media(max-width:600px){main[data-plan] .demo-brand-note{display:grid;gap:2px;font-size:15px;margin:10px auto;text-align:start;justify-content:start}main[data-plan] .demo-brand-note strong{font-size:20px}main[data-plan="basic"] .demo-brand-note{margin:0 0 2px}}
