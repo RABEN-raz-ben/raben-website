@@ -135,8 +135,8 @@
       }
       status.dataset.state = "success";
       status.textContent = draftChanged
-        ? "שירות הטפסים קיבל את הפנייה המקורית. השינויים שערכתם מאז נשארו בטופס."
-        : "תודה! שירות הטפסים קיבל את הפנייה.";
+        ? "הפנייה המקורית שלכם התקבלה, ואנחנו משתדלים לחזור בתוך 24–48 שעות. השינויים שערכתם מאז נשארו בטופס."
+        : "תודה שפניתם אלינו! 😊 הפנייה שלכם התקבלה, ואנחנו משתדלים לחזור לכל פנייה בתוך 24–48 שעות. נשמח להכיר את העסק שלכם ולעזור לכם למצוא את הפתרון המתאים ביותר.";
       if (!quote && payload.get("plan") === "premium") {
         // Premium is a quote request. Keep the inline confirmation and the
         // existing consent-gated event; Basic sign-up is not a quote.

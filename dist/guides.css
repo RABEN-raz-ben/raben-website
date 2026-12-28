@@ -32,9 +32,12 @@
 .reading dt, .reading li::marker { font-weight: 750; color: var(--brand-navy); }
 .reading blockquote {
   margin: 1em 0;
-  border-inline-start: 4px solid var(--brand-blue);
-  padding: .9em 1.1em;
-  background: var(--surface-blue);
+  border: 0;
+  border-block: 1px solid var(--border-subtle);
+  padding: .85em 0;
+  background: transparent;
+  color: var(--brand-navy);
+  font-weight: 650;
 }
 .case-note { border-block-start: 1px solid var(--border-subtle); margin-top: 2rem; padding-top: 2rem; }
 .case-note p { max-width: 43rem; margin-top: .8rem; font-size: 1.15rem; }

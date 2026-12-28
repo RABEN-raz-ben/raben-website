@@ -331,7 +331,7 @@
   z-index: -1;
   border-radius: 13px;
   background: linear-gradient(110deg, var(--tint), transparent 110%);
-  border-inline-start: 4px solid var(--accent);
+  border-inline-start: 0;
 }
 .bookeasy-landing #premium,
 .bookeasy-landing .plan-shortcuts a:last-child {
@@ -431,7 +431,7 @@
   padding: .7rem .8rem;
   border-radius: var(--be-inner-radius);
   background: color-mix(in srgb, var(--tint) 55%, white);
-  border-inline-start: 3px solid var(--accent);
+  border-inline-start: 0;
 }
 .bookeasy-landing .plan-top::before { display: none; }
 .bookeasy-landing .plan-top.bookeasy-arrived::after {

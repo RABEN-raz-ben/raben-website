@@ -109,3 +109,12 @@ html:has(body:not(.booking)) { scroll-padding-block-end:calc(6rem + env(safe-are
 .summary-line strong,.summary-line ul{font-weight:500;text-align:end;list-style:none;padding:0}
 .summary-line li+li{margin-top:.35rem}
 #handoff #request-status:empty{margin:0}
+
+/* Demo branding uses the existing gold / ink palette, not an alert card. */
+.wash-brand-note{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.25rem 1rem;padding:.8rem 5vw;color:#e2e7ec;background:transparent;text-align:start}
+.wash-brand-note strong{font-weight:800;font-size:clamp(1.35rem,2vw,1.75rem);color:#ffe2a5;line-height:1.3}
+.wash-brand-note p{margin:0;font-size:1rem;font-weight:550}
+.booking > .wash-brand-note,body:not(.booking) .request-panel .wash-brand-note{display:none}
+.request-panel .wash-brand-note{justify-content:flex-start;padding:.35rem 0 1rem;color:var(--text)}
+.request-panel .wash-brand-note strong{color:var(--accent);font-size:1.35rem}
+@media(max-width:44rem){.wash-brand-note{display:grid;justify-content:start;gap:.15rem;padding:.65rem 5vw}.wash-brand-note p{font-size:.93rem}}
