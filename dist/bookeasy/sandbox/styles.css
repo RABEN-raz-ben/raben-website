@@ -111,7 +111,10 @@
   #booking .staff-options { margin-top:0; }
 }
 
-/* Demo-only note: custom branding is explained alongside the demo disclaimer. */
-main[data-plan] .demo-brand-note{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:6px 12px;border:1px solid #c9dbe6;border-radius:14px;background:#fff;color:#1d364a;font-size:15px;font-weight:600;line-height:1.45;text-align:center;max-width:100%;box-sizing:border-box}
-main[data-plan] .demo-brand-note strong{color:#15528a;font-weight:800;white-space:nowrap}
-@media(max-width:600px){main[data-plan] .demo-brand-note{flex:1 1 100%;font-size:14px;padding:6px 8px;gap:4px;border-radius:10px}}
+/* Demo-only explanation, visually distinct from the business itself. */
+main[data-plan] .demo-brand-note{display:flex;align-items:center;justify-content:center;gap:10px 24px;width:min(1200px,calc(100% - 32px));margin:10px auto 12px;padding:14px 20px;border:1px solid #bfd8f5;border-inline-start:5px solid #2154da;border-radius:12px;background:#edf5ff;color:#183451;font-size:16px;line-height:1.45;box-sizing:border-box;text-align:start}
+main[data-plan] .demo-brand-note strong{font-size:21px;line-height:1.3;color:#174aa7;font-weight:800;white-space:normal}
+main[data-plan] .demo-brand-note p{font-weight:600;margin:0}
+main[data-plan="basic"] .demo-brand-note{width:100%;margin:0 0 10px}
+main[data-plan="basic"] .demo-brand-note + header.shop_cover__gPLc8{margin-top:12px}
+@media(max-width:600px){main[data-plan] .demo-brand-note{display:grid;gap:4px;padding:10px 13px;font-size:15px;margin:8px auto 10px}main[data-plan] .demo-brand-note strong{font-size:19px}main[data-plan="basic"] .demo-brand-note{margin:0 0 10px}}
