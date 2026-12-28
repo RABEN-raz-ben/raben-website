@@ -85,6 +85,8 @@ async preview => {
         };
         await step('service', '[data-service] h2');
         await activate(booking.locator('[data-service] button').first());
+        await step('staff', '[data-staff] h2');
+        await activate(booking.locator('[data-staff] button').last());
         await step('date', '[data-date] h2');
         const days = booking.locator('[data-week] [data-day]');
         assert.equal(await days.count(), 7);

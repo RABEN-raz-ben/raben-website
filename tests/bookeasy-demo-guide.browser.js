@@ -22,6 +22,8 @@ async preview => {
       const booking = page.locator('#booking');
       const service = booking.locator('[data-service] button');
       const calendar = booking.locator('[data-date]');
+      const staff = booking.locator('[data-staff] button');
+      const checkStaff = () => checkStep('בחרו ספר', booking.locator('[data-staff] h2'));
       const days = calendar.locator('[data-week] [data-day]');
       const next = calendar.locator('[data-next-week]'), prev = calendar.locator('[data-prev-week]');
       const slot = days.locator('[data-slot]:enabled').first();
@@ -65,7 +67,10 @@ async preview => {
       await page.goto(origin+'/b/'+path+'/');
       await openBooking();
       await checkStep('בחרו שירות');
-      await service.first().press('Enter'); // Includes choosing the preselected haircut.
+      await service.first().press('Enter');
+      await checkStaff();
+      assert.equal(await staff.count(), 2);
+      await staff.first().press('Enter');
       await checkCalendar();
       assert.ok(await prev.isDisabled());
       await slot.waitFor();
@@ -106,6 +111,8 @@ async preview => {
       // A service change discards the old slot. Book an ordinary slot and verify
       // that the same hour cannot be reserved twice in this tab.
       await service.last().click();
+      await checkStaff();
+      await staff.first().click();
       await checkCalendar();
       await checkCleared();
       if (await prev.isDisabled()) await next.click();
@@ -128,6 +135,7 @@ async preview => {
       else await phone.press('Enter');
       await checkStep('בדקו ואשרו הזמנה', booking.locator('[data-review]'));
       assert.ok((await booking.locator('[data-review]').innerText()).includes(bookedTime));
+      assert.match(await booking.locator('[data-review]').innerText(), /דניאל/);
       assert.equal(await booking.getByText('התור נשמר בהדגמה').count(),0);
       await page.keyboard.press('Tab');
       assert.ok(await confirm.evaluate(el => el === document.activeElement));
@@ -140,6 +148,8 @@ async preview => {
       await page.reload();
       await openBooking();
       await service.last().click();
+      await checkStaff();
+      await staff.first().click();
       await checkCalendar();
       await next.click();
       const reloadedDay = calendar.locator('[data-day="'+bookedDay+'"]');
@@ -148,6 +158,20 @@ async preview => {
       if (await more.isVisible()) await more.click();
       const remaining = await reloadedDay.locator('[data-slot]').allInnerTexts();
       assert.ok(!remaining.includes(bookedTime), path + ' reserved hour reappeared');
+      // A reservation is exclusive to the selected person, not the entire shop.
+      await staff.last().click();
+      await checkCalendar();
+      await next.click();
+      const secondDay = calendar.locator('[data-day="'+bookedDay+'"]');
+      await secondDay.waitFor();
+      if (await secondDay.locator('[data-more]').isVisible()) await secondDay.locator('[data-more]').click();
+      assert.ok((await secondDay.locator('[data-slot]:enabled').allInnerTexts()).includes(bookedTime));
+      await secondDay.locator('[data-slot]:enabled').filter({hasText:bookedTime}).click();
+      await checkDetails();
+      assert.match(await booking.locator('[data-review]').innerText(), /נועם/);
+      await staff.first().click();
+      await checkCalendar();
+      await checkCleared();
       if (path !== 'basic') await page.keyboard.press('Escape');
       await page.goto(origin+'/b/'+path+'/?manage=1');
       await page.getByRole('button',{name:'הזמנות',exact:true}).waitFor();
