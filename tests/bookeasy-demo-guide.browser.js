@@ -27,7 +27,6 @@ async preview => {
       const days = calendar.locator('[data-week] [data-day]');
       const next = calendar.locator('[data-next-week]'), prev = calendar.locator('[data-prev-week]');
       const slot = days.locator('[data-slot]:enabled').first();
-      const name = booking.locator('form input').first(), phone = booking.locator('input[type=tel]');
       const confirm = booking.getByRole('button', {name:'אישור הזמנה'});
       const status = booking.locator('.demo-guide[role=status]');
 
@@ -35,15 +34,9 @@ async preview => {
         if (path !== 'basic') await page.getByRole('button',{name:'קביעת תור',exact:true}).first().click();
         await booking.waitFor();
         await page.evaluate(() => document.fonts.ready);
-        await checkStep('לחצו על ״המשך״');
-        assert.equal(await service.count(),0);
-        const proceed = booking.locator('.be-continue');
-        assert.equal(await name.inputValue(), 'נועה לוי');
-        assert.equal(await phone.inputValue(), '050-000-0000');
-        assert.ok(await name.evaluate(el => el.readOnly && !el.name));
-        assert.ok(await phone.evaluate(el => el.readOnly && !el.name));
-        assert.ok(await proceed.isEnabled());
-        await proceed.click();
+        await service.first().waitFor();
+        assert.equal(await booking.locator('input, textarea, .be-continue').count(), 0);
+        assert.equal(await booking.locator('[data-service] .be-demo-note').innerText(), 'בדמו אפשר להתנסות ללא פרטים אישיים. במערכת האמיתית, הלקוחות מזינים שם וטלפון לפני קביעת תור.');
       }
       async function checkStep(hint, focus) {
         await status.getByText(hint, {exact:true}).waitFor();
@@ -70,7 +63,7 @@ async preview => {
       async function checkCleared() {
         assert.ok(await confirm.isDisabled());
         assert.equal(await booking.locator('[data-review]').count(), 0);
-        assert.ok(await booking.locator('.be-edit').isVisible());
+        assert.ok(await service.first().isVisible());
       }
 
       await page.goto(origin+'/b/'+path+'/');
@@ -130,10 +123,6 @@ async preview => {
       const bookedTime = await slot.innerText();
       await slot.click();
       await checkDetails();
-      await booking.locator('.be-edit').click();
-      assert.equal(await phone.inputValue(), '050-000-0000');
-      assert.ok(!await service.first().isVisible());
-      await booking.locator('.be-continue').click();
       assert.ok((await booking.locator('[data-review]').innerText()).includes(bookedTime));
       await slot.click();
       await checkStep('בדקו ואשרו הזמנה', booking.locator('[data-review]'));
@@ -198,7 +187,6 @@ async preview => {
     ]) {
       await page.clock.setFixedTime(new Date(time));
       await page.goto(origin + '/b/basic/');
-      await page.locator('.be-continue').click();
       await page.locator('[data-day="' + last + '"]').waitFor();
       const days = page.locator('[data-day]');
       assert.equal(await days.first().getAttribute('data-day'), first);
