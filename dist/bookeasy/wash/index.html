@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="/bookeasy/accessibility.css">
 <script defer src="/bookeasy/accessibility.js"></script>
 <script defer src="/bookeasy/entrances.js?v=2"></script>
+<link rel="stylesheet" href="/bookeasy/demo/contact.css?v=1">
+<script defer src="/bookeasy/demo/contact.js?v=1"></script>
 <script src="/bookeasy/wash/business-config.js?v=paths-1" defer></script>
 <script src="/bookeasy/wash/inquiry.js" defer></script>
 <script src="/bookeasy/wash/treatments.js?v=cinema" defer></script>
@@ -28,11 +30,11 @@
 <script src="/bookeasy/wash/request-stage-v7.js?v=access" defer></script>
 <script src="/bookeasy/wash/appointment-calendar.js?v=wait1" defer></script>
 <script src="/bookeasy/wash/booking.js?v=wait2" defer></script>
-<script src="/bookeasy/wash/request-v7.js?v=motion-4" defer></script>
-<link rel="stylesheet" href="/bookeasy/demo/join.css?v=3">
+<script src="/bookeasy/wash/request-v7.js?v=contact1" defer></script>
+<link rel="stylesheet" href="/bookeasy/demo/join.css?v=4">
 <script defer src="/bookeasy/demo/join.js?v=1"></script>
 </head>
-<body>
+<body class="be-pending">
 <div class="be-join" data-tier="premium" dir="rtl" role="region" aria-label="הצטרפות ל־BookEasy">
   <div class="be-ribbon">
     <span class="be-palette" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -63,15 +65,16 @@
       <p class="signature" lang="en" dir="ltr">PREMIUM DETAILING</p>
       <h2 id="wash-heading">שטיפה ודיטיילינג <span>עד הפרט האחרון</span></h2>
       <p>בחרו את הרכב שלכם, צפו בתוצאה לפני ואחרי ובחרו מועד לטיפול.</p>
-      <a href="#viewer-home">לבחירת הרכב <span aria-hidden="true">↓</span></a>
+      <a href="#wash-contact">להתחלת ההזמנה <span aria-hidden="true">↓</span></a>
     </div>
   </section>
+  <div id="wash-contact"></div>
   <div class="selector">
     <div id="viewer-home">
       <section class="viewer" aria-label="בחירת רכב והמחשת טיפול">
         <div class="viewer-heading">
           <div class="viewer-state">
-            <h2 class="idle-caption"><i class="number" aria-hidden="true">01</i>בחירת רכב</h2>
+            <h2 class="idle-caption"><i class="number" aria-hidden="true">02</i>בחירת רכב</h2>
             <p id="stage-caption" role="status" aria-atomic="true"></p>
           </div>
           <div class="viewer-actions">
@@ -133,7 +136,7 @@
     </div>
     <section class="catalog" aria-labelledby="catalog-title">
       <div class="section-title">
-        <h2 id="catalog-title"><i class="number" aria-hidden="true">02</i>בחירת טיפולים</h2>
+        <h2 id="catalog-title"><i class="number" aria-hidden="true">03</i>בחירת טיפולים</h2>
         <p id="selection-help">אפשר לבחור כמה טיפולים</p>
       </div>
       <div id="services" class="services" tabindex="-1" role="group" aria-label="טיפולים לבחירה" aria-describedby="selection-help"></div>

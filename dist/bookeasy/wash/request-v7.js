@@ -24,6 +24,26 @@
   const panel = $("request-panel");
   const stage = $("showroom");
   let catalog;
+  let contactReady = false;
+  window.BookEasyContact.mount($("wash-contact"), ready => {
+    contactReady = ready;
+    document.body.classList.toggle("be-pending", !ready);
+    if (!ready) {
+      if (!panel.hidden) setPanel(false);
+      return;
+    }
+    const title = viewer.querySelector("h2");
+    title.tabIndex = -1;
+    title.focus({preventScroll:true});
+    viewer.scrollIntoView({block:"center"});
+  }, "המשך לבחירת רכב");
+  $("appointment-form").addEventListener("submit", event => {
+    if (!contactReady) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      $("wash-contact").querySelector("input").focus();
+    }
+  }, true);
   const booking = window.createBooking({ profile, onCatalog });
   if (booking.terms) profile.booking.demo = true;
   const preview = window.createBookingStage(stage, profile);
@@ -446,6 +466,7 @@
   }
 
   function openRequest() {
+    if (!contactReady) return;
     if (!selected.size) {
       editServices();
       $("count").textContent = "כדי להכין בקשה יש לבחור לפחות טיפול אחד";

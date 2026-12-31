@@ -61,24 +61,24 @@ function scrollToDemoStep(dialog, distance, updateGuide) {
 }
 
 // Only the marketing sandbox renders this guide. Keep all steps editable.
-function useDemoGuide(preselected, booked) {
+function useDemoGuide(stage, booked) {
   const root = Oe.useRef(null);
   const badge = Oe.useRef(null);
   const stopScroll = Oe.useRef(null);
   const updateGuide = Oe.useRef(null);
   Oe.useLayoutEffect(() => () => stopScroll.current?.(), []);
-  const [step, setStep] = Oe.useState(preselected ? "staff" : "service");
-  const [target, go] = Oe.useState(preselected ? "staff" : null);
+  const [step, setStep] = Oe.useState("details");
+  const [target, go] = Oe.useState(null);
   function visibleBottom(dialog) {
     const view = window.visualViewport;
     return Math.min(dialog?.getBoundingClientRect().bottom ?? innerHeight,
       view ? view.height + view.offsetTop : innerHeight);
   }
   const hints = {
-    service: [1, "בחרו שירות", "[data-service] h2"],
-    staff: [2, "בחרו ספר", "[data-staff] h2"],
-    date: [3, "בחרו יום ושעה", "[data-date] h2"],
-    details: [4, "מלאו פרטים לדוגמה", "form h2"],
+    service: [2, "בחרו שירות", "[data-service] h2"],
+    staff: [3, "בחרו ספר", "[data-staff] h2"],
+    date: [4, "בחרו יום ושעה", "[data-date] h2"],
+    details: [1, "מלאו פרטים לדוגמה", "#demo-contact-title"],
     review: [5, "בדקו ואשרו הזמנה", "[data-review]"]
   };
   const [number, hint, anchor] = hints[step];
@@ -88,7 +88,7 @@ function useDemoGuide(preselected, booked) {
   Oe.useEffect(() => {
     if (booked || !root.current) return;
     return window.bookEasyEntrances?.(root.current.querySelectorAll(".week-nav, form label"));
-  }, [booked]);
+  }, [booked, stage]);
 
   // On phones float in the space above the current step. If the user scrolls
   // past it, the hint yields to the controls. Wide screens have a side rail.
@@ -96,11 +96,11 @@ function useDemoGuide(preselected, booked) {
     const box = root.current, pill = badge.current;
     if (!box || !pill) return;
     const dialog = box.closest("dialog");
-    const header = dialog && box.previousElementSibling;
+    const header = dialog ? box.previousElementSibling : document.querySelector(".be-join");
     const scroller = dialog || window;
     // Measure the actual hit areas, not the text nodes inside each button.
     const content = pill.nextElementSibling;
-    const controls = content.querySelectorAll("[data-service] button, [data-staff] button, [data-week-shell], form button, label, h2, [data-review]");
+    const controls = content.querySelectorAll("[data-service] button, [data-staff] button, [data-week-shell], button, label, h2, [data-review], textarea, .be-contact p");
     const heading = box.querySelector(anchor);
     let shift = 0;
     let lastScroll;
@@ -109,6 +109,11 @@ function useDemoGuide(preselected, booked) {
     }
     function position() {
       lastScroll = dialog ? dialog.scrollTop : window.scrollY;
+      if (step === "details") {
+        pill.removeAttribute("data-obscured");
+        pill.style.transform = "";
+        return;
+      }
       const bounds = content.getBoundingClientRect();
       const rect = pill.getBoundingClientRect();
       const mobile = rect.right > bounds.left && rect.left < bounds.right;
@@ -153,30 +158,33 @@ function useDemoGuide(preselected, booked) {
       window.removeEventListener("resize", measure);
       window.visualViewport?.removeEventListener("resize", position);
     };
-  }, [anchor, booked]);
+  }, [anchor, booked, stage]);
 
   Oe.useLayoutEffect(() => {
     const box = root.current;
     if (!box || !(target || booked)) return;
     const next = target;
+    // Measure after the first inline hint switches to its sticky position.
+    if (!booked && next !== step) { setStep(next); return; }
     const el = box.querySelector(booked ? "h2" : hints[next][2]);
     if (!el) return;
     stopScroll.current?.();
     if (booked) el.tabIndex = -1;
     el.focus({preventScroll:true});
-    if (!booked) setStep(next);
+
     go(null);
 
     const dialog = box.closest("dialog");
     const pill = badge.current;
     const inset = pill ? parseFloat(getComputedStyle(pill).top) + pill.offsetHeight + 9
       : (dialog ? box.previousElementSibling.offsetHeight : 0) + 16;
-    const start = (dialog?.getBoundingClientRect().top || 0) + inset;
+    const join = document.querySelector(".be-join")?.offsetHeight || 0;
+    const start = dialog ? Math.max(dialog.getBoundingClientRect().top, join) + inset : Math.max(inset, join + 16);
     const end = visibleBottom(dialog);
     const heading = booked ? box : box.querySelector(hints[next][2]);
     const distance = Math.max(heading.getBoundingClientRect().top - start, el.getBoundingClientRect().bottom - end + 12);
     stopScroll.current = scrollToDemoStep(dialog, distance, updateGuide);
-  }, [target, booked]);
+  }, [target, booked, step]);
 
   const element = !booked && I.jsxs("div", {
     className:"demo-guide", ref:badge, role:"status", "aria-live":"polite", "aria-atomic":"true",
@@ -208,35 +216,19 @@ function gf({business:e, services:a, initialServiceId:t, initialNotes:l, embedde
     if (u || window.location.hash !== "#booking") return;
     const frame = requestAnimationFrame(() => {
       const booking = document.getElementById("booking");
-      booking?.querySelector("[data-service] h2")?.focus({preventScroll:true});
+      booking?.querySelector("#demo-contact-title")?.focus({preventScroll:true});
       booking?.scrollIntoView({behavior:"instant"});
     });
     return () => cancelAnimationFrame(frame);
   }, [u]);
   const b = o.find(service => service.id === d) ?? o[0];
-  const guide = useDemoGuide(t, w);
-  const [invalid, setInvalid] = Oe.useState({});
-
-  // Keep native validation and its keyboard focus. Expose the same instructions
-  // as persistent field descriptions, visible after a failed validation.
-  function field(key, label, hint, attributes) {
-    const id = "booking-" + key;
-    return I.jsxs("label", {className:"grid gap-2 text-sm font-bold", children:[
-      I.jsx("span", {id:id + "-label", children:label}),
-      I.jsx("input", {
-        ...attributes, required:true, title:hint, value:y[key],
-        "aria-labelledby":id + "-label", "aria-describedby":id + "-hint",
-        "aria-invalid":invalid[key] || undefined,
-        onInvalid:() => setInvalid(previous => ({...previous, [key]:true})),
-        onChange:event => {
-          const {value, validity} = event.target;
-          if (invalid[key] && validity.valid) setInvalid(previous => ({...previous, [key]:false}));
-          T(previous => ({...previous, [key]:value}));
-        }
-      }),
-      I.jsx("span", {id:id + "-hint", className:invalid[key] ? "booking-error" : "booking-description", children:hint})
-    ]});
-  }
+  const contact = window.BookEasyContact.useContact(Oe);
+  const guide = useDemoGuide(contact.stage, w);
+  Oe.useLayoutEffect(() => {
+    if (contact.ready) guide.go("service");
+    else if (contact.stage === "edit") guide.setStep("details");
+  }, [contact.stage]);
+  
 
 function clearTime() {
   h(null);
@@ -255,56 +247,30 @@ function chooseStaff(person) {
   if (person.id !== staffId) { clearTime(); setStaffId(person.id); }
   guide.go("date");
 }
-function enterDetails(event) {
-  if (event.key !== "Enter" || event.target.tagName !== "INPUT" || event.nativeEvent.isComposing) return;
-  event.preventDefault();
-  if (!event.target.reportValidity()) return;
-  if (event.target.type !== "tel") event.currentTarget.querySelector("input[type=tel]").focus();
-  else if (r && event.currentTarget.reportValidity()) guide.go("review");
-}
-function leaveDetails(event) {
-  const form = event.currentTarget;
-  if (!r || !event.target.matches("input,textarea") || form.matches(":invalid")) return;
-  if (event.relatedTarget?.matches("input,textarea")) return;
-  if (event.relatedTarget === null && document.hasFocus()) guide.go("review");
-  else if (form.contains(event.relatedTarget)) guide.setStep("review");
-}
-async function _(B){if(B.preventDefault(),!b||!r){k("צריך לבחור שירות ושעה כדי להמשיך");return}g(!0),k("");let K=await Sa("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({businessId:e.id,serviceId:b.id,staffId,date:r.date,startTime:r.startTime,customerName:y.customerName,customerPhone:y.customerPhone,notes:y.notes})}),ma=await K.json();if(g(!1),!K.ok||!ma.booking){k(ma.error??"לא הצלחנו לשמור את ההזמנה. נסה שוב בעוד רגע");return}A(ma.booking)}
+async function _(B){if(B.preventDefault(),!contact.ready||n||!b||!r){k("צריך לבחור שירות ושעה כדי להמשיך");return}g(!0),k("");let K=await Sa("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({businessId:e.id,serviceId:b.id,staffId,date:r.date,startTime:r.startTime,customerName:kS.customerName,customerPhone:kS.customerPhone,notes:y.notes})}),ma=await K.json();if(g(!1),!K.ok||!ma.booking){k(ma.error??"לא הצלחנו לשמור את ההזמנה. נסה שוב בעוד רגע");return}A(ma.booking)}
 return b?I.jsxs("section",{ref:guide.root,"data-step":guide.step,className:"demo-booking",id:"booking","aria-label":"קביעת תור בהדגמה",children:[guide.element,
-(0,I.jsx)("div",{className:"grid gap-5",children:w?(0,I.jsx)(TS,{business:e,service:b,booking:w}):(0,I.jsxs)(I.Fragment,{children:[(0,I.jsxs)("section",{"data-service":"","aria-labelledby":"booking-service",className:"soft-card rounded-[8px] p-5",children:[(0,I.jsxs)("div",{className:"flex items-center gap-2",children:[(0,I.jsx)(Io,{size:20,className:"text-primary","aria-hidden":"true"}),(0,I.jsx)("h2",{className:"text-xl font-extrabold",id:"booking-service",tabIndex:-1,children:"1. בוחרים שירות"})]}),(0,I.jsx)("div",{className:"mt-4 grid gap-3",children:o.map(B=>(0,I.jsx)("button",{"aria-pressed":d===B.id,type:"button",onClick:()=>selectService(B),onFocus:()=>guide.setStep("service"),className:`focus-ring rounded-[8px] border p-4 text-right transition ${d===B.id?"border-primary bg-[#e8f3ef] shadow-sm":"border-line bg-white hover:border-primary hover:bg-[#f8fbf9]"}`,children:(0,I.jsxs)("div",{className:"flex items-start justify-between gap-4",children:[(0,I.jsxs)("div",{children:[(0,I.jsx)("p",{className:"text-lg font-extrabold",children:B.name}),(0,I.jsx)("p",{className:"mt-1 leading-7 text-muted",children:B.description})]}),(0,I.jsxs)("div",{className:"text-left",children:[(0,I.jsx)("p",{className:"font-extrabold text-primary",children:ga(B.price)}),(0,I.jsx)("p",{className:"mt-1 text-sm font-bold text-muted",children:xa(B.durationMinutes)})]})]})},B.id))})]}),
+(0,I.jsx)("div",{className:"grid gap-5",children:w?(0,I.jsx)(TS,{business:e,service:b,booking:w}):(0,I.jsxs)(I.Fragment,{children:[
+    I.jsx("div", {ref:contact.ref, className:"be-contact"}),
+    contact.stage !== "start" && I.jsxs("div",{hidden:!contact.ready,className:"be-choices",children:[
+    (0,I.jsxs)("section",{"data-service":"","aria-labelledby":"booking-service",className:"soft-card rounded-[8px] p-5",children:[(0,I.jsxs)("div",{className:"flex items-center gap-2",children:[(0,I.jsx)(Io,{size:20,className:"text-primary","aria-hidden":"true"}),(0,I.jsx)("h2",{className:"text-xl font-extrabold",id:"booking-service",tabIndex:-1,children:"2. בוחרים שירות"})]}),(0,I.jsx)("div",{className:"mt-4 grid gap-3",children:o.map(B=>(0,I.jsx)("button",{"aria-pressed":d===B.id,type:"button",onClick:()=>selectService(B),onFocus:()=>guide.setStep("service"),className:`focus-ring rounded-[8px] border p-4 text-right transition ${d===B.id?"border-primary bg-[#e8f3ef] shadow-sm":"border-line bg-white hover:border-primary hover:bg-[#f8fbf9]"}`,children:(0,I.jsxs)("div",{className:"flex items-start justify-between gap-4",children:[(0,I.jsxs)("div",{children:[(0,I.jsx)("p",{className:"text-lg font-extrabold",children:B.name}),(0,I.jsx)("p",{className:"mt-1 leading-7 text-muted",children:B.description})]}),(0,I.jsxs)("div",{className:"text-left",children:[(0,I.jsx)("p",{className:"font-extrabold text-primary",children:ga(B.price)}),(0,I.jsx)("p",{className:"mt-1 text-sm font-bold text-muted",children:xa(B.durationMinutes)})]})]})},B.id))})]}),
 I.jsxs("section", {"data-staff":"", "aria-labelledby":"booking-staff", className:"soft-card booking-staff", children:[
-  I.jsx("h2", {className:"text-xl font-extrabold", id:"booking-staff", tabIndex:-1, children:"2. בוחרים ספר"}),
+  I.jsx("h2", {className:"text-xl font-extrabold", id:"booking-staff", tabIndex:-1, children:"3. בוחרים ספר"}),
   I.jsx("div", {className:"staff-options", children:demoStaff.map(person=>I.jsxs("button", {type:"button",className:"focus-ring staff-choice", "data-staff-id":person.id, "aria-pressed":staffId===person.id,onFocus:()=>guide.setStep("staff"),onClick:()=>chooseStaff(person),children:[I.jsxs("span",{className:"staff-avatar","aria-hidden":"true",children:[I.jsx("span",{children:person.name[0]}),I.jsx("img",{src:`/bookeasy/sandbox/staff-${person.id}.webp`,alt:"",width:36,height:36,onError:event=>{event.currentTarget.style.display="none"}})]}),I.jsx("strong",{children:person.name}),staffId===person.id?I.jsx("span",{"aria-hidden":"true",className:"staff-check",children:"✓"}):null]},person.id))})
 ]}),
 I.jsxs("section", {"data-date":"", "aria-labelledby":"booking-date", className:"soft-card", onFocus:() => guide.setStep("date"), children:[
   I.jsxs("div", {className:"flex items-center gap-2", children:[
     I.jsx(ca, {size:20, className:"text-primary", "aria-hidden":"true"}),
-    I.jsx("h2", {className:"text-xl font-extrabold", tabIndex:-1, id:"booking-date", children:"3. בוחרים תאריך ושעה"})
+    I.jsx("h2", {className:"text-xl font-extrabold", tabIndex:-1, id:"booking-date", children:"4. בוחרים תאריך ושעה"})
   ]}),
   I.jsx(window.BookEasyWeek, {
     React:Oe, key:staffId, business:e, service:b, staffId, load:loadStaffWeek, selected:r, clear:clearTime,
-    choose:slot => { h(slot); k(""); guide.go("details"); }
+    choose:slot => { h(slot); k(""); guide.go("review"); }
   })
 ]}),
-(0,I.jsxs)("form",{"aria-labelledby":"booking-details",onSubmit:_,onKeyDown:enterDetails,onBlur:leaveDetails,
-onInvalid:()=>guide.setStep("details"),
-onFocus:event=>{
-  if (event.target.matches("input,textarea")) guide.setStep("details");
-  if (event.target.matches("button") && r && event.currentTarget.matches(":valid")) guide.setStep("review");
-},className:"soft-card rounded-[8px] p-5",children:[(0,I.jsxs)("div",{className:"flex items-center gap-2",children:[(0,I.jsx)(wt,{size:20,className:"text-primary","aria-hidden":"true"}),(0,I.jsx)("h2",{className:"text-xl font-extrabold",tabIndex:-1,id:"booking-details",children:"4. משאירים פרטים"})]}),(0,I.jsxs)("div",{className:"mt-4 grid gap-4 sm:grid-cols-2",children:[
-  field("customerName", "שם מלא", "יש להזין שם לדוגמה באורך 2 עד 80 תווים", {
-    pattern:"\\s*\\S.{0,78}\\S\\s*",
-    className:"focus-ring rounded-[8px] border border-line bg-white px-4 py-3 text-base",
-    placeholder:"איך נקרא לך?"
-  }),
-  field("customerPhone", "מספר טלפון", "יש להזין מספר לדוגמה עם לפחות 8 ספרות", {
-    type:"tel", dir:"ltr", pattern:"\\s*(?=(?:\\D*\\d){8})[0-9+\\-\\s\\(\\)]{8,18}\\s*",
-    className:"focus-ring ltr rounded-[8px] border border-line bg-white px-4 py-3 text-right text-base",
-    placeholder:"050-0000000"
-  })
-]}),
-(0,I.jsxs)("label",{className:"mt-4 grid gap-2 text-sm font-bold",children:["הערות אופציונליות",(0,I.jsx)("textarea",{value:y.notes,onChange:B=>T(K=>({...K,notes:B.target.value})),className:"focus-ring min-h-24 rounded-[8px] border border-line bg-white px-4 py-3 text-base",placeholder:"משהו שחשוב לדעת לפני שמגיעים?"})]}),r?(0,I.jsxs)("div",{tabIndex:-1,"data-review":"",role:"group","aria-labelledby":"booking-summary",className:"mt-4 rounded-[8px] bg-[#e8f3ef] p-4 text-sm font-bold text-primary",children:I.jsxs("span",{id:"booking-summary",children:["סיכום: ",b.name," · ",demoStaffName(staffId),", ",pf(r.date),", בשעה"," ",(0,I.jsx)("span",{className:"ltr inline-block",children:r.startTime})]})}):null,x?(0,I.jsx)("p",{role:"alert",className:"mt-4 rounded-[8px] bg-red-50 px-4 py-3 text-sm font-bold text-red-700",children:x}):null,
-(0,I.jsxs)("button",{type:"submit","aria-describedby":r?"booking-summary":undefined,disabled:!r||n,className:"focus-ring mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-3 font-extrabold text-white transition hover:bg-primary-strong disabled:opacity-60 sm:w-auto",children:[n?"שומר הזמנה...":"אישור הזמנה",(0,I.jsx)(Wa,{size:18,"aria-hidden":"true"})]})]})]})})]}):(0,I.jsxs)("div",{className:"rounded-[8px] border border-line bg-white p-6 text-center",children:[(0,I.jsx)("p",{className:"text-lg font-extrabold",children:"אין שירותים פעילים כרגע"}),(0,I.jsx)("p",{className:"mt-2 text-muted",children:"כדאי ליצור קשר עם העסק כדי לבדוק זמינות."})]})}
+I.jsxs("form",{"aria-labelledby":"booking-review",onSubmit:_,className:"soft-card rounded-[8px] p-5",children:[
+    I.jsx("h2",{id:"booking-review",className:"text-xl font-extrabold",children:"5. סיכום ואישור"}),
+(0,I.jsxs)("label",{className:"mt-4 grid gap-2 text-sm font-bold",children:["הערות אופציונליות",(0,I.jsx)("textarea",{value:y.notes,onChange:B=>T(K=>({...K,notes:B.target.value})),className:"focus-ring min-h-24 rounded-[8px] border border-line bg-white px-4 py-3 text-base",placeholder:"הערה לדוגמה בלבד"})]}),r?(0,I.jsxs)("div",{tabIndex:-1,"data-review":"",role:"group","aria-labelledby":"booking-summary",className:"mt-4 rounded-[8px] bg-[#e8f3ef] p-4 text-sm font-bold text-primary",children:I.jsxs("span",{id:"booking-summary",children:["סיכום: ",b.name," · ",demoStaffName(staffId),", ",pf(r.date),", בשעה"," ",(0,I.jsx)("span",{className:"ltr inline-block",children:r.startTime})]})}):null,x?(0,I.jsx)("p",{role:"alert",className:"mt-4 rounded-[8px] bg-red-50 px-4 py-3 text-sm font-bold text-red-700",children:x}):null,
+(0,I.jsxs)("button",{type:"submit","aria-describedby":r?"booking-summary":undefined,disabled:!r||n,className:"focus-ring mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-3 font-extrabold text-white transition hover:bg-primary-strong disabled:opacity-60 sm:w-auto",children:[n?"שומר הזמנה...":"אישור הזמנה",(0,I.jsx)(Wa,{size:18,"aria-hidden":"true"})]})]})]})]})})]}):(0,I.jsxs)("div",{className:"rounded-[8px] border border-line bg-white p-6 text-center",children:[(0,I.jsx)("p",{className:"text-lg font-extrabold",children:"אין שירותים פעילים כרגע"}),(0,I.jsx)("p",{className:"mt-2 text-muted",children:"כדאי ליצור קשר עם העסק כדי לבדוק זמינות."})]})}
 function TS({business:e,service:a,booking:t}){return(0,I.jsxs)("section",{className:"soft-card rounded-[8px] p-6 text-center",children:[(0,I.jsx)("div",{className:"mx-auto grid size-14 place-items-center rounded-full bg-[#e8f3ef] text-primary",children:(0,I.jsx)(Wa,{size:28,"aria-hidden":"true"})}),(0,I.jsx)("h2",{className:"mt-5 text-3xl font-extrabold",children:"\u05D4\u05EA\u05D5\u05E8 \u05E0\u05E9\u05DE\u05E8 \u05D1\u05D4\u05D3\u05D2\u05DE\u05D4"}),(0,I.jsx)("p",{className:"mx-auto mt-3 max-w-lg leading-8 text-muted",children:"\u05D4\u05EA\u05D5\u05E8 \u05DE\u05D5\u05E4\u05D9\u05E2 \u05D1\u05DC\u05D5\u05D7 \u05D4\u05E0\u05D9\u05D4\u05D5\u05DC \u05E9\u05DC \u05D4\u05D4\u05D3\u05D2\u05DE\u05D4 \u05D1\u05DC\u05E9\u05D5\u05E0\u05D9\u05EA \u05D6\u05D5 \u05D1\u05DC\u05D1\u05D3. \u05E9\u05D5\u05DD \u05E4\u05E8\u05D8 \u05DC\u05D0 \u05E0\u05E9\u05DC\u05D7 \u05DC\u05E2\u05E1\u05E7."}),(0,I.jsxs)("div",{className:"mx-auto mt-6 grid max-w-lg gap-3 rounded-[8px] border border-line bg-white p-5 text-right",children:[(0,I.jsxs)("p",{children:[(0,I.jsx)("span",{className:"font-extrabold",children:"\u05E2\u05E1\u05E7:"})," ",e.name]}),(0,I.jsxs)("p",{children:[(0,I.jsx)("span",{className:"font-extrabold",children:"\u05E9\u05D9\u05E8\u05D5\u05EA:"})," ",a.name]}),I.jsxs("p",{children:[I.jsx("span",{className:"font-extrabold",children:"ספר: "}),demoStaffName(t.staffId)]}),(0,I.jsxs)("p",{children:[(0,I.jsx)("span",{className:"font-extrabold",children:"\u05DE\u05D5\u05E2\u05D3:"})," ",pf(t.date),", \u05E9\u05E2\u05D4"," ",(0,I.jsx)("span",{className:"ltr inline-block",children:t.startTime})]}),(0,I.jsxs)("p",{children:[(0,I.jsx)("span",{className:"font-extrabold",children:"\u05E9\u05DD:"})," ",t.customerName]})]})]})}var Q={page:"landing_page__WMLP9",wrap:"landing_wrap__Iod0i",about:"landing_about__os22r",actions:"landing_actions__qtEYQ",anchors:"landing_anchors__MnLH2",brand:"landing_brand__vSu9t",button:"landing_button__IpSHV",dialogTitle:"landing_dialogTitle__JP2Ak",eyebrow:"landing_eyebrow__QEsNZ",footer:"landing_footer__KSX0O",header:"landing_header___mCbK",heading:"landing_heading__5ArkJ",preview:"landing_preview___LhF9",services:"landing_services__7kwJq",hero:"landing_hero__4Ic_Q",pitch:"landing_pitch__LNXDB",gallery:"landing_gallery__K_Qkp",booking:"landing_booking___v_Kb",quick:"landing_quick__Z28IZ"};var Ma=P(ie());
 function navigateGallery(event, move) {
   if (event.target.closest("dialog") !== event.currentTarget || event.target.closest("#be-access-toggle")) return;

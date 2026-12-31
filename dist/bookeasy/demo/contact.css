@@ -1,0 +1,36 @@
+.be-contact{direction:rtl;text-align:right;font:500 16px/1.5 BEJoin,Arial,sans-serif;color:#152b40;min-width:0}
+.be-contact [hidden],.be-contact~[hidden]{display:none!important}
+.be-contact *{box-sizing:border-box}
+.be-contact form{background:#fff;border:1px solid #dce2e9;border-radius:8px;padding:clamp(16px,3vw,26px);margin:0}
+.be-contact form h2{font:800 23px/1.3 BEJoin,Arial,sans-serif;letter-spacing:normal;color:#152b40;margin:0}
+.be-contact form p{font:inherit;color:#405971;margin:6px 0 0}
+.be-contact button{cursor:pointer;min-height:44px;font:800 16px/1.4 BEJoin,Arial,sans-serif;padding:8px 0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:#1747a0}
+.be-contact .be-fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin:8px 0 0}
+.be-contact .be-fields label{font:800 15px/1.4 BEJoin,Arial,sans-serif;display:grid;gap:5px;min-width:0;color:#152b40}
+.be-contact .be-fields input{border:1px solid #728799;background:white;color:#152b40;font:500 16px/1.5 BEJoin,Arial,sans-serif;min-height:46px;min-width:0;width:100%;padding:9px 12px;border-radius:6px;text-align:right;margin:0}
+.be-contact .be-fields input[aria-invalid=true]{border-color:#a0232c}
+.be-contact form [role=alert]{color:#a0232c;font-weight:800;margin-top:12px}
+.be-contact form [role=alert]:empty{display:none}
+.be-contact .be-continue{background:#152b40;color:#fff;min-height:48px;border-radius:7px;text-decoration:none;margin-top:18px;width:100%;padding:10px 14px}
+.be-contact .be-continue:hover{background:#243e55}
+.be-contact :is(button,input):focus-visible{outline:3px solid #194cda;outline-offset:3px}
+.be-contact :is(input,button,h2){scroll-margin-block:calc(var(--join-h,76px) + 80px) 32px}
+#booking[data-step=details] .demo-guide{position:relative;inset-block-start:0;transform:none!important}
+#booking.demo-booking{--guide-top:calc(var(--guide-header,var(--join-h,74px)) + 10px)}
+#booking .demo-guide[data-obscured]{visibility:hidden}
+#booking .be-contact~.be-choices{display:grid;gap:16px;min-width:0}
+#booking .be-contact~.be-choices[hidden]{display:none}
+#booking:has(.be-contact form:not([hidden]))>.studio-choice{display:none}
+#booking.studio-start{grid-template-columns:minmax(0,1fr);max-width:740px;margin-inline:auto}
+#wash-contact{max-width:740px;padding:16px;margin:auto;scroll-margin-top:calc(var(--join-h,76px) + 70px)}
+#wash-contact .be-edit{color:inherit;background:white;border-radius:6px;padding-inline:16px}
+body.be-pending .selector,body.be-pending .nav-request,body.be-pending #compare-mode,body.be-pending #request-panel{display:none!important}
+
+#booking.demo-booking[data-step=details]{--progress:.2}
+#booking.demo-booking[data-step=service]{--progress:.4}
+#booking.demo-booking[data-step=staff]{--progress:.6}
+#booking.demo-booking[data-step=date]{--progress:.8}
+#booking.demo-booking[data-step=review]{--progress:1}
+#booking.demo-booking .be-edit{margin-block-end:28px}
+#booking.demo-booking .be-contact form{padding:18px}
+#booking .be-choices [data-review]{margin-block-start:48px}

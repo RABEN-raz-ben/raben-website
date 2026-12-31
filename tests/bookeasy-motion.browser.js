@@ -83,6 +83,9 @@ async preview => {
             return target.top >= top && target.bottom <= bottom && document.documentElement.scrollWidth <= innerWidth;
           }, selector), path + ' ' + id + ' destination not visible');
         };
+        await step('details', '.be-example');
+        await activate(booking.locator('.be-example'));
+        await activate(booking.locator('.be-continue'));
         await step('service', '[data-service] h2');
         await activate(booking.locator('[data-service] button').first());
         await step('staff', '[data-staff] h2');
@@ -99,14 +102,8 @@ async preview => {
         await activate(day.locator('[data-more]'));
         assert.ok(await slots.count() > visible, path + ' missing expanded hours');
         await activate(slots.last());
-        await step('details', 'form input');
-        await booking.locator('form input').first().fill('שם לדוגמה');
-        const phone = booking.locator('input[type=tel]');
-        await phone.fill('000-0000000');
-        if (mobile) await phone.blur();
-        else await phone.press('Enter');
-        await step('review', 'button[type=submit]');
-        await activate(booking.locator('button[type=submit]'));
+        await step('review', '[data-review]');
+        await activate(booking.locator('.be-choices button[type=submit]'));
         await step('complete', 'h2');
         assert.equal(await booking.locator('.demo-guide').count(), 0);
         assert.deepEqual(await page.evaluate(() => window.overlaps), [], path);
