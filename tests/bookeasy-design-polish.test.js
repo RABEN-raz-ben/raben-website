@@ -36,7 +36,7 @@ test('all hosted barber variants use shared demo-only brand note and comparison 
  assert.match(bundle,/t&&\(0,Ma.jsxs\)\("div",\{className:"booking-brand-note"/);
  for (const route of ['basic','plus','premium','premium/about','premium/gallery','premium/services']) {
   const page=read('b/'+route+'/index.html');
-  assert.match(page,/sandbox\/demo\.js\?v=10/);
+  assert.match(page,/sandbox\/demo\.js\?v=11/);
   assert.match(page,/sandbox\/styles\.css\?v=7/);
   assert.match(page,/connect-src 'none'/);
  }

@@ -83,8 +83,7 @@ async preview => {
             return target.top >= top && target.bottom <= bottom && document.documentElement.scrollWidth <= innerWidth;
           }, selector), path + ' ' + id + ' destination not visible');
         };
-        await step('details', '.be-example');
-        await activate(booking.locator('.be-example'));
+        await step('details', '#demo-contact-title');
         await activate(booking.locator('.be-continue'));
         await step('service', '[data-service] h2');
         await activate(booking.locator('[data-service] button').first());
