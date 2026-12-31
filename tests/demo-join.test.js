@@ -37,3 +37,20 @@ test('The catalog and each demo show the same signup label and offer', () => {
     assert.ok(catalog.includes(expected), name);
   }
 });
+
+test('Catalog signup buttons share one style and demo banners match their demo links', () => {
+  const css = path => readFileSync(join(__dirname,'..','dist','bookeasy',path),'utf8');
+  const catalog = css('plans.css');
+  const banner = css('demo/join.css');
+  assert.doesNotMatch(catalog, /--signup/);
+  assert.match(catalog, /\.plan-actions \.apply \{[^}]*background: #fff;[^}]*color: #152b40;/);
+  for (const id of ['basic','plus','premium']) {
+    const plan = catalog.split('#'+id+' {')[1].split('}')[0];
+    const demo = banner.split('[data-tier="'+id+'"]{')[1].split('}')[0];
+    const primary = id==='premium' ? catalog.split(':where(#premium) .plan-actions .primary {')[1].split('}')[0] : plan;
+    const color = primary.match(/(?:--plan-color|background-color): (#[a-f0-9]+)/)[1];
+    assert.ok(demo.includes('--signup:'+color+';'),id);
+    assert.ok(demo.includes('--signup-hover:'+plan.match(/--demo-hover: (#[a-f0-9]+)/)[1]),id);
+    if (id==='premium') assert.ok(demo.includes(primary.match(/linear-gradient\([^)]+\)/)[0]));
+  }
+});
