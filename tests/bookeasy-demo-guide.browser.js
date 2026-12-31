@@ -36,7 +36,7 @@ async preview => {
         await page.evaluate(() => document.fonts.ready);
         await service.first().waitFor();
         assert.equal(await booking.locator('input, textarea, .be-continue').count(), 0);
-        assert.equal(await booking.locator('[data-service] .be-demo-note').innerText(), 'בדמו אפשר להתנסות ללא פרטים אישיים. במערכת האמיתית, הלקוחות מזינים שם וטלפון לפני קביעת תור.');
+        assert.equal(await booking.locator('[data-service] .be-demo-note').textContent(), 'בדמו מדלגים על מילוי פרטים. במערכת האמיתית צריך להזין קודם שם וטלפון.');
       }
       async function checkStep(hint, focus) {
         await status.getByText(hint, {exact:true}).waitFor();
@@ -69,6 +69,9 @@ async preview => {
       await page.goto(origin+'/b/'+path+'/');
       await openBooking();
       await checkStep('בחרו שירות');
+      for (const price of await service.locator('.text-left p').all()) {
+        assert(await price.evaluate(p => p.offsetHeight <= parseFloat(getComputedStyle(p).lineHeight) + 1), path + ' price or duration wrapped');
+      }
       await service.first().press('Enter');
       await checkStaff();
       assert.equal(await staff.count(), 2);
@@ -172,7 +175,7 @@ async preview => {
     }
 
     for (const args of [
-      ['basic',320,568], ['plus',390,844], ['premium',1440,900],
+      ['basic',320,568], ['plus',360,684], ['plus',390,844], ['premium',430,932], ['premium',1440,900],
       ['premium/about',720,1024], ['premium/gallery',412,915], ['premium/services',1024,768]
     ]) await exercise(...args);
 
@@ -200,7 +203,7 @@ async preview => {
     }
     await page.close();
     assert.deepEqual(errors,[]);
-    return '6 reduced-motion flows, RTL, weekly availability, waitlist, keyboard, validation and local reservations';
+    return '8 reduced-motion flows, RTL, weekly availability, waitlist, keyboard, validation and local reservations';
   } finally {
     await context.close();
   }

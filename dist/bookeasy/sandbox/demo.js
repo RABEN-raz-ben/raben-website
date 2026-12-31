@@ -14,12 +14,16 @@ const demoStaffName=id=>demoStaff.find(person=>person.id===id)?.name??demoStaff[
 function Ih(e,a,t,l,staffId=demoStaff[0].id){let u=new Date(`${l}T12:00:00`).getDay();return e.availabilityExceptions.some(s=>s.businessId===a&&s.date===l&&s.type==="closed"&&!s.startTime)?[]:e.availabilityRules.filter(s=>s.businessId===a&&s.dayOfWeek===u&&s.isActive).flatMap(s=>{let i=dl(s.startTime),L=dl(s.endTime)-t.durationMinutes,r=[];for(let h=i;h<=L;h+=30){let y=rr(h),T=rr(h+t.durationMinutes);r.push({date:l,startTime:y,endTime:T,available:bS(e,a,l,y,T,staffId)})}return r})}function bS(e,a,t,l,u,staffId=demoStaff[0].id){return e.availabilityExceptions.some(d=>d.businessId!==a||d.date!==t||d.type!=="closed"?!1:!d.startTime||!d.endTime?!0:Ch(l,u,d.startTime,d.endTime))?!1:!e.bookings.some(d=>d.businessId!==a||(d.staffId??demoStaff[0].id)!==staffId||d.date!==t||d.status==="cancelled"||d.status==="completed"?!1:Ch(l,u,d.startTime,d.endTime))}async function bh(e){return fl(a=>{if(!demoStaff.some(person=>person.id===e.staffId))throw new Error("בחרו ספר");let t=a.businesses.find(i=>i.id===e.businessId&&i.isActive),l=a.services.find(i=>i.id===e.serviceId&&i.businessId===e.businessId&&i.isActive);if(!t||!l)throw new Error("\u05D4\u05E9\u05D9\u05E8\u05D5\u05EA \u05E9\u05D1\u05D7\u05E8\u05EA \u05DC\u05D0 \u05D6\u05DE\u05D9\u05DF \u05DB\u05E8\u05D2\u05E2");let u=rr(dl(e.startTime)+l.durationMinutes),d=Ih(a,e.businessId,l,e.date,e.staffId).find(i=>i.startTime===e.startTime);if(!d||!d.available)throw new Error("\u05D4\u05E9\u05E2\u05D4 \u05D4\u05D6\u05D5 \u05DB\u05D1\u05E8 \u05DC\u05D0 \u05E4\u05E0\u05D5\u05D9\u05D4. \u05DB\u05D3\u05D0\u05D9 \u05DC\u05D1\u05D7\u05D5\u05E8 \u05E9\u05E2\u05D4 \u05D0\u05D7\u05E8\u05EA");let f=new Date().toISOString(),s={id:nr("book"),businessId:e.businessId,serviceId:e.serviceId,staffId:e.staffId,customerName:e.customerName,customerPhone:e.customerPhone,notes:e.notes??"",date:e.date,startTime:e.startTime,endTime:u,status:"pending",createdAt:f,updatedAt:f};return a.bookings.unshift(s),s})}async function Ah(e,a){return fl(t=>{let l=t.bookings.find(u=>u.id===e);if(!l)throw new Error("\u05D4\u05D4\u05D6\u05DE\u05E0\u05D4 \u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0\u05D4");return l.status=a,l.updatedAt=new Date().toISOString(),l})}async function kh(e){return fl(a=>{let t=new Date().toISOString(),l={id:nr("srv"),createdAt:t,updatedAt:t,...e};if(!a.businesses.some(u=>u.id===e.businessId))throw new Error("\u05E2\u05E1\u05E7 \u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0");return a.services.unshift(l),l})}async function Th(e,a){return fl(t=>{let l=t.services.find(u=>u.id===e);if(!l)throw new Error("\u05D4\u05E9\u05D9\u05E8\u05D5\u05EA \u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0");return Object.assign(l,a,{businessId:l.businessId,updatedAt:new Date().toISOString()}),l})}async function Mh(e){return fl(a=>{let t=a.services.findIndex(u=>u.id===e);if(t===-1)throw new Error("\u05D4\u05E9\u05D9\u05E8\u05D5\u05EA \u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0");return a.bookings.some(u=>u.serviceId===e&&u.status!=="cancelled"&&u.status!=="completed")?(a.services[t].isActive=!1,a.services[t].updatedAt=new Date().toISOString(),{deleted:!1,deactivated:!0}):(a.services.splice(t,1),{deleted:!0,deactivated:!1})})}async function Dh(e,a){return fl(t=>{if(!t.businesses.some(l=>l.id===e))throw new Error("\u05E2\u05E1\u05E7 \u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0");return t.availabilityRules=[...t.availabilityRules.filter(l=>l.businessId!==e),...a.map(l=>({...l,id:l.id||nr("av"),businessId:e}))],t.availabilityRules.filter(l=>l.businessId===e)})}async function Bh(e,a){return fl(t=>{let l=t.businesses.find(u=>u.id===e);if(!l)throw new Error("\u05D4\u05E2\u05E1\u05E7 \u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0");if(a.slug&&t.businesses.some(u=>u.id!==e&&u.slug===a.slug))throw new Error("\u05D4\u05DC\u05D9\u05E0\u05E7 \u05D4\u05D6\u05D4 \u05DB\u05D1\u05E8 \u05EA\u05E4\u05D5\u05E1 \u05E2\u05DC \u05D9\u05D3\u05D9 \u05E2\u05E1\u05E7 \u05D0\u05D7\u05E8");return Object.assign(l,a,{updatedAt:new Date().toISOString()}),l})}async function Lf(e="biz_barber"){let a=await Do(),t=a.businesses.find(i=>i.id===e);if(!t)throw new Error("\u05E2\u05E1\u05E7 \u05DC\u05D0 \u05E0\u05DE\u05E6\u05D0");let l=a.services.filter(i=>i.businessId===t.id),u=a.bookings.filter(i=>i.businessId===t.id),o=u.filter(i=>i.status!=="cancelled"),f=l.map(i=>({service:i,count:u.filter(p=>p.serviceId===i.id).length})).sort((i,p)=>p.count-i.count)[0]?.service.name??"\u05D0\u05D9\u05DF \u05E2\u05D3\u05D9\u05D9\u05DF \u05E0\u05EA\u05D5\u05E0\u05D9\u05DD",s=new Date().toISOString().slice(0,10);return{businesses:a.businesses,business:t,services:l,bookings:u,availabilityRules:a.availabilityRules.filter(i=>i.businessId===t.id),demoRequests:a.demoRequests,cards:{totalBookings:u.length,upcomingBookings:o.filter(i=>i.date>=s).length,popularService:f,newDemoRequests:a.demoRequests.filter(i=>i.status==="new").length}}}async function Sa(e,a={}){let{pathname:t,searchParams:l}=new URL(e,location.origin),u=ol.businesses[0].id,o=t.split("/").pop(),d=JSON.parse(a.body||"{}"),f=(s,i=200)=>new Response(JSON.stringify(s),{status:i,headers:{"Content-Type":"application/json"}});try{if(t==="/api/businesses/"+u+"/slots")return f({slots:await vh(u,l.get("serviceId"),l.get("date"))});if(t==="/api/bookings"){let s=ol.businesses[0].photoLabels?.find(i=>d.notes?.includes(i));return f({booking:await bh({...d,businessId:u,customerName:"\u05DC\u05E7\u05D5\u05D7 \u05DC\u05D3\u05D5\u05D2\u05DE\u05D4",customerPhone:"0000000000",notes:s||""})})}if(t==="/api/admin/summary")return f(await Lf(u));if(t.startsWith("/api/admin/bookings/"))return f(await Ah(o,d.status));if(t==="/api/admin/business")return f({business:await Bh(u,{...d,slug:qt,id:u,plan:qt})});if(t==="/api/admin/availability")return f(await Dh(u,d.rules));if(t==="/api/admin/services")return f(await kh({...d,businessId:u}));if(t.startsWith("/api/admin/services/"))return f(a.method==="DELETE"?await Mh(o):await Th(o,{...d,businessId:u}));throw Error("\u05E4\u05E2\u05D5\u05DC\u05D4 \u05D6\u05D5 \u05D0\u05D9\u05E0\u05D4 \u05D6\u05DE\u05D9\u05E0\u05D4 \u05D1\u05D4\u05D3\u05D2\u05DE\u05D4")}catch(s){return f({error:s.message},400)}}var Oe=P(Ve());var I=P(ie()),kS={customerName:"\u05DC\u05E7\u05D5\u05D7 \u05DC\u05D3\u05D5\u05D2\u05DE\u05D4",customerPhone:"0000000000",notes:""};function wh(){return new Date().toISOString().slice(0,10)}
 // Only drive a scroll when the guide has explicitly advanced. Native scrolling
 // stays in charge for manual navigation, including interruptions mid-transition.
-function scrollToDemoStep(dialog, distance, updateGuide) {
+function scrollToDemoStep(dialog, distance, updateGuide, followEnd = false) {
   const scroller = dialog || window;
   const viewport = dialog || document.scrollingElement;
   const from = viewport.scrollTop;
   const limit = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
-  const to = Math.min(limit, Math.max(0, from + distance));
+  // When taking an expanded slot, the calendar may still be growing.
+  // The summary is the last item in a modal, so track its live bottom.
+  const destination = () => followEnd ? viewport.scrollHeight - viewport.clientHeight
+    : Math.min(limit, Math.max(0, from + distance));
+  const to = destination();
   const preference = window.bookEasyMotion || matchMedia("(prefers-reduced-motion: reduce)");
   const scroll = top => {
     scroller.scrollTo({top, behavior:"instant"});
@@ -46,13 +50,15 @@ function scrollToDemoStep(dialog, distance, updateGuide) {
   }
   preference.addEventListener?.("change", () => { stop(); scroll(to); }, options);
 
-  const start = performance.now() + 90;
+  const phone = matchMedia("(max-width:600px)").matches;
+  const start = performance.now() + (phone ? 25 : 90);
   // Allow a beat to read the choice before following it. Ease in and
   // settle gradually, even when the next card is only a short distance away.
-  const duration = Math.min(1020, 630 + Math.abs(to - from) * .55);
+  const duration = phone ? Math.min(470, 235 + Math.abs(to - from) * .4)
+    : Math.min(1020, 630 + Math.abs(to - from) * .55);
   function advance(now) {
     const t = Math.max(0, Math.min(1, (now - start) / duration));
-    scroll(from + (to - from) * t * t * (3 - 2 * t));
+    scroll(from + (destination() - from) * t * t * (3 - 2 * t));
     if (t < 1) frame = requestAnimationFrame(advance);
     else stop();
   }
@@ -101,13 +107,24 @@ function useDemoGuide(preselected, booked) {
     const content = pill.nextElementSibling;
     const controls = content.querySelectorAll("[data-service] button, [data-staff] button, [data-week-shell], button, label, h2, [data-review], .be-demo-note");
     const heading = box.querySelector(anchor);
+    const title = step === "review" ? box.querySelector("#booking-review") : heading;
+    const compact = matchMedia("(max-width:600px)");
     let shift = 0;
     let lastScroll;
     function onScroll() {
-      if (lastScroll !== (dialog ? dialog.scrollTop : window.scrollY)) position();
+      if (!compact.matches && lastScroll !== (dialog ? dialog.scrollTop : window.scrollY)) position();
     }
     function position() {
       lastScroll = dialog ? dialog.scrollTop : window.scrollY;
+      // The phone indicator shares a line with the active heading. Both
+      // scroll in the same container, so keep it out of the hit-test loop.
+      if (compact.matches && title) {
+        const y = title.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        pill.style.transform = "translateY(" + (y + (title.offsetHeight - pill.offsetHeight) / 2) + "px)";
+        pill.removeAttribute("data-obscured");
+        shift = 0;
+        return;
+      }
       const bounds = content.getBoundingClientRect();
       const rect = pill.getBoundingClientRect();
       const mobile = rect.right > bounds.left && rect.left < bounds.right;
@@ -140,6 +157,7 @@ function useDemoGuide(preselected, booked) {
     if (header) observer.observe(header);
     observer.observe(box);
     observer.observe(pill);
+    if (title) observer.observe(title);
     scroller.addEventListener("scroll", onScroll, {passive:true});
     window.addEventListener("resize", measure);
     window.visualViewport?.addEventListener("resize", position);
@@ -169,21 +187,23 @@ function useDemoGuide(preselected, booked) {
 
     const dialog = box.closest("dialog");
     const pill = badge.current;
-    const inset = pill ? parseFloat(getComputedStyle(pill).top) + pill.offsetHeight + 9
+    const compact = matchMedia("(max-width:600px)").matches;
+    const inset = compact ? (dialog ? box.previousElementSibling.offsetHeight : 0) + 16 : pill ? parseFloat(getComputedStyle(pill).top) + pill.offsetHeight + 9
       : (dialog ? box.previousElementSibling.offsetHeight : 0) + 16;
     const join = document.querySelector(".be-join")?.offsetHeight || 0;
     const start = dialog ? Math.max(dialog.getBoundingClientRect().top, join) + inset : Math.max(inset, join + 16);
     const end = visibleBottom(dialog);
-    const heading = booked ? box : box.querySelector(hints[next][2]);
-    const distance = Math.max(heading.getBoundingClientRect().top - start, el.getBoundingClientRect().bottom - end + 12);
-    stopScroll.current = scrollToDemoStep(dialog, distance, updateGuide);
+    const heading = booked ? box : box.querySelector(compact && next === "review" ? "#booking-review" : hints[next][2]);
+    const last = next === "review" ? box.querySelector("button[type=submit]") : el;
+    const distance = Math.max(heading.getBoundingClientRect().top - start, last.getBoundingClientRect().bottom - end + 12);
+    stopScroll.current = scrollToDemoStep(dialog, distance, updateGuide, !booked && next === "review" && !!dialog);
   }, [target, booked, step]);
 
   const element = !booked && I.jsxs("div", {
     className:"demo-guide", ref:badge, role:"status", "aria-live":"polite", "aria-atomic":"true",
     children:[
       I.jsx("strong", {children:"מדריך לדמו"}),
-      I.jsx("span", {className:"sr-only", children:"שלב " + number + " מתוך 4. "}),
+      I.jsx("span", {className:"sr-only", children:"שלב " + number + " מתוך 4"}),
       I.jsx("span", {className:"demo-hint", children:hint}, step)
     ]
   });
@@ -239,7 +259,7 @@ return b?I.jsxs("section",{ref:guide.root,"data-step":guide.step,className:"demo
 (0,I.jsx)("div",{className:"grid gap-5",children:w?(0,I.jsx)(TS,{business:e,service:b,booking:w}):(0,I.jsxs)(I.Fragment,{children:[
     I.jsxs("div",{className:"be-choices",children:[
     (0,I.jsxs)("section",{"data-service":"","aria-labelledby":"booking-service",className:"soft-card rounded-[8px] p-5",children:[(0,I.jsxs)("div",{className:"flex items-center gap-2",children:[(0,I.jsx)(Io,{size:20,className:"text-primary","aria-hidden":"true"}),(0,I.jsx)("h2",{className:"text-xl font-extrabold",id:"booking-service",tabIndex:-1,children:"1. בוחרים שירות"})]}),
-    I.jsxs("p",{className:"be-demo-note",role:"note",children:[I.jsx("strong",{children:"בדמו אפשר להתנסות ללא פרטים אישיים."})," במערכת האמיתית, הלקוחות מזינים שם וטלפון לפני קביעת תור."]}),
+    I.jsxs("p",{className:"be-demo-note",role:"note",children:[I.jsx("strong",{children:"בדמו מדלגים על מילוי פרטים."})," במערכת האמיתית צריך להזין קודם שם וטלפון."]}),
     (0,I.jsx)("div",{className:"mt-4 grid gap-3",children:o.map(B=>(0,I.jsx)("button",{"aria-pressed":d===B.id,type:"button",onClick:()=>selectService(B),onFocus:()=>guide.setStep("service"),className:`focus-ring rounded-[8px] border p-4 text-right transition ${d===B.id?"border-primary bg-[#e8f3ef] shadow-sm":"border-line bg-white hover:border-primary hover:bg-[#f8fbf9]"}`,children:(0,I.jsxs)("div",{className:"flex items-start justify-between gap-4",children:[(0,I.jsxs)("div",{children:[(0,I.jsx)("p",{className:"text-lg font-extrabold",children:B.name}),(0,I.jsx)("p",{className:"mt-1 leading-7 text-muted",children:B.description})]}),(0,I.jsxs)("div",{className:"text-left",children:[(0,I.jsx)("p",{className:"font-extrabold text-primary",children:ga(B.price)}),(0,I.jsx)("p",{className:"mt-1 text-sm font-bold text-muted",children:xa(B.durationMinutes)})]})]})},B.id))})]}),
 I.jsxs("section", {"data-staff":"", "aria-labelledby":"booking-staff", className:"soft-card booking-staff", children:[
   I.jsx("h2", {className:"text-xl font-extrabold", id:"booking-staff", tabIndex:-1, children:"2. בוחרים ספר"}),

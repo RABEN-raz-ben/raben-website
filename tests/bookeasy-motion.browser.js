@@ -84,6 +84,15 @@ async preview => {
           }, selector), path + ' ' + id + ' destination not visible');
         };
         await step('service', '[data-service] h2');
+        if (path === 'basic' || path === 'plus') {
+          await activate(page.locator('#be-access-toggle'));
+          const settings = page.locator('#be-access-panel[open]');
+          await settings.waitFor();
+          assert.equal(await settings.locator('.be-join').count(), 0);
+          await activate(settings.locator('#be-close'));
+          await settings.waitFor({state:'detached'});
+          assert.ok(await booking.isVisible());
+        }
         await activate(booking.locator('[data-service] button').first());
         await step('staff', '[data-staff] h2');
         await activate(booking.locator('[data-staff] button').last());
@@ -100,6 +109,7 @@ async preview => {
         assert.ok(await slots.count() > visible, path + ' missing expanded hours');
         await activate(slots.last());
         await step('review', '[data-review]');
+        await step('review', 'button[type=submit]');
         await activate(booking.locator('.be-choices button[type=submit]'));
         await step('complete', 'h2');
         assert.equal(await booking.locator('.demo-guide').count(), 0);
