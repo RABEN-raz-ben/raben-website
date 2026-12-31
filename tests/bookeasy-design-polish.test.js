@@ -13,7 +13,8 @@ test('generic calls to action and navigation lead to comparison; each plan still
  assert.match(footer, /class="primary" href="#plans"/);
  assert.doesNotMatch(header+footer, /bookeasy\/join|data-default-plan/);
  for (const target of ['how','plans','faq']) assert.match(header,new RegExp('href="#'+target+'"'));
- for (const plan of ['basic','plus','premium']) assert.match(landing,new RegExp('class="apply" href="/bookeasy/join/\\?plan='+plan+'"'));
+ assert.ok(landing.includes('class="apply" href="https://bookeasy-intake.workspace-559234.chatgpt.site/"'));
+ for (const plan of ['plus','premium']) assert.match(landing,new RegExp('class="apply" href="/bookeasy/join/\\?plan='+plan+'"'));
 });
 test('staff price updates preserve selected plan and do not redirect header or footer', () => {
  const plans=['basic','plus','premium'].map(id=>({id,price:{},link:{},querySelector(s){return s==='.apply'?this.link:this.price}}));
@@ -25,7 +26,7 @@ test('staff price updates preserve selected plan and do not redirect header or f
  const document={querySelectorAll:s=>s==='.plan'?plans:s==='a[data-default-plan]'?[link]:[],getElementById:id=>id==='cost-note'?note:counter,querySelector:s=>s==='.menu-toggle'?menu:{complete:true},addEventListener(){}};
  vm.runInNewContext(read('bookeasy/catalog.js'), {window:{BookEasyTeam:team},document,matchMedia:()=>({addEventListener(){}})});
  assert.equal(link.href,'#plans');
- for (const p of plans){assert.equal(p.link.href,'/bookeasy/join/?plan='+p.id+'&staff=3');assert.equal(+p.price.textContent,{basic:89,plus:129,premium:139}[p.id])}
+ for (const p of plans){assert.equal(p.link.href,p.id==='basic'?'https://bookeasy-intake.workspace-559234.chatgpt.site/?staff=3':'/bookeasy/join/?plan='+p.id+'&staff=3');assert.equal(+p.price.textContent,{basic:89,plus:129,premium:139}[p.id])}
 });
 test('all hosted barber variants use shared demo-only brand note and comparison exits', () => {
  assert.equal((bundle.match(/className:"demo-brand-note"/g)||[]).length,3);

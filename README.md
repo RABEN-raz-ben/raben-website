@@ -1,5 +1,9 @@
 # RABEN · קוד האתר השיווקי והדגמות BookEasy
 
+**[טופס ההצטרפות הקבוע ל־BookEasy Basic](https://bookeasy-intake.workspace-559234.chatgpt.site/)** · [קוד הטופס ובדיקות ב־BookEasy](https://github.com/Benjamin-1Fisher/BookEasy/tree/bookeasy-website/intake)
+
+הלקוח בוחר לוגו ותמונת רקע ומאשר את העלאתם בסיכום. כל מי שמחזיק בקישורים יכול לצפות בתמונות במשך 30 יום. הלקוח שולח את הסיכום בעצמו בוואטסאפ. כפתורי Plus ו־Premium מובילים לטופס ההצטרפות הקיים.
+
 **אתר והדגמות** · כאן עורכים את [אתר RABEN](https://www.raben.co.il/), את [עמוד BookEasy](https://www.raben.co.il/bookeasy/), את המחירון ואת הדגמות ההזמנה.
 
 **מערכת התורים** · [קוד המערכת של BookEasy](https://github.com/Benjamin-1Fisher/BookEasy) נמצא במאגר נפרד. שם עורכים את מנוע הזמינות, שמירת התורים ולוח הניהול של העסק.
@@ -44,7 +48,7 @@ python3 -m http.server 4388 --bind 127.0.0.1 --directory dist
 | נגישות BookEasy | [חלון התאמות](dist/bookeasy/accessibility.js) · [עיצוב ומיקוד](dist/bookeasy/accessibility.css) · [הצהרה ופנייה](dist/bookeasy/accessibility/index.html) |
 | פרטיות ונגישות | `dist/privacy/`, `dist/accessibility/` |
 
-פנייה מתוך דוגמה יכולה להוסיף נושא לעריכה. קישורי BookEasy ישנים עם `?product=bookeasy` עדיין פותחים את דף הבית עם נוסח פנייה מותאם, ודף ההצטרפות נגיש ב־`/bookeasy/join/`. שני הטפסים משתמשים ב־Formspree. אחרי כשל אפשר לנסות שוב או לפנות באינסטגרם. שינויים שנכתבו בזמן השליחה נשמרים כשהתשובה מגיעה.
+פנייה מתוך דוגמה יכולה להוסיף נושא לעריכה. קישורי BookEasy ישנים עם `?product=bookeasy` עדיין פותחים את דף הבית עם נוסח פנייה מותאם, וטופסי Plus ו־Premium נגישים ב־`/bookeasy/join/?plan=plus` וב־`/bookeasy/join/?plan=premium`. פניות אלה וטופס הבית משתמשים ב־Formspree. אחרי כשל אפשר לנסות שוב או לפנות באינסטגרם. שינויים שנכתבו בזמן השליחה נשמרים כשהתשובה מגיעה.
 
 ## נגישות באתר BookEasy
 

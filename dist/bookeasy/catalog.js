@@ -10,7 +10,10 @@
    plans.forEach(plan=>{
      const total = team.cost(plan.id);
      plan.querySelector('[data-monthly]').textContent = total ? total.amount : '—';
-     plan.querySelector('.apply').href='/bookeasy/join/?plan='+plan.id+(total&&total.n>1?'&staff='+total.n:'');
+     const staff = total && total.n>1 ? String(total.n) : '';
+     plan.querySelector('.apply').href = plan.id === 'basic'
+       ? 'https://bookeasy-intake.workspace-559234.chatgpt.site/' + (staff ? '?staff='+staff : '')
+       : '/bookeasy/join/?plan='+plan.id+(staff ? '&staff='+staff : '');
    });
  });
  document.querySelectorAll('.apply').forEach(a=>a.addEventListener('click',e=>{
