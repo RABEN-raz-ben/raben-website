@@ -24,7 +24,10 @@
 
   const staff = document.getElementById('staff-count');
   const hint = document.getElementById('plan-hint');
+  const basicIntake = document.getElementById('basic-intake');
+  const intakeUrl = () => 'https://bookeasy-intake.workspace-559234.chatgpt.site/' + (staff.validity.valid && staff.valueAsNumber>1 ? '?staff='+staff.valueAsNumber : '');
   function updateCost() {
+    basicIntake.href = intakeUrl();
     const total = window.BookEasyTeam.cost(plan.value);
     hint.textContent = total ? total.label : window.BookEasyTeam.error;
     const headline = document.querySelector('#'+plan.value+'-terms strong');
@@ -65,6 +68,11 @@
   }
 
   const requested = new URLSearchParams(location.search).get('plan');
+  if (!['plus','premium'].includes(requested) && !form.hasAttribute('data-preview')) {
+    location.replace(intakeUrl());
+    return;
+  }
+  if (!form.hasAttribute('data-preview')) plan.querySelector('[value="basic"]').remove();
   plan.value = ['plus','premium'].includes(requested) ? requested : 'basic';
   plan.addEventListener('change', () => {
     showPlan();

@@ -39,11 +39,14 @@ async preview => {
         const card = page.locator('#' + id);
         assert.equal(await card.locator('[data-monthly]').innerText(), String(base + 20 * (count - 1)), id);
         assert.ok(await card.locator('a[href="/b/' + id + '"]').count(), 'demo link ' + id);
-        assert.ok(await card.locator('a[href*="/bookeasy/join/"]').count(), 'join link ' + id);
+        const expected = id === 'basic' ? 'https://bookeasy-intake.workspace-559234.chatgpt.site/' : home + 'join/?plan=' + id;
+        const join = new URL(expected);
+        if (count > 1) join.searchParams.set('staff', String(count));
+        assert.equal(await card.locator('a.apply').evaluate(a => a.href), join.href, 'join link ' + id);
       }
       const links = await page.locator('a[href*="/bookeasy/join/"]').evaluateAll(nodes =>
         nodes.map(a => [a.href, a.closest('.plan')?.id || null]));
-      assert(links.some(([, id]) => !id), 'default join link');
+      assert.equal(await page.locator('header a.primary').getAttribute('href'), '#plans');
       for (const [href, id] of links) {
         const url = new URL(href);
         assert.equal(url.origin + url.pathname, home + 'join/');

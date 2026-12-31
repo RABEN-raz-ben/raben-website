@@ -10,7 +10,7 @@ for (const [id, monthly, setup] of [['basic',49,'570 ₪'],['plus',89,'1,690 ₪
   test(id+' pricing, demo and join links', () => {
     const card = landing.split('id="'+id+'"')[1].split('</article>')[0];
     assert.ok(card.includes('data-monthly>'+monthly+'</span> ₪') && card.includes('הקמה '+setup));
-    assert.ok(card.includes('href="/b/'+id+'"') && card.includes('/bookeasy/join/?plan='+id));
+    assert.ok(card.includes('href="/b/'+id+'"') && card.includes(id==='basic' ? 'href="https://bookeasy-intake.workspace-559234.chatgpt.site/"' : '/bookeasy/join/?plan='+id));
     assert.ok(joinPage.split('id="'+id+'-terms"')[1].split('</div>')[0].includes(monthly+' ₪ לחודש · הקמה '+setup));
     assert.ok(calculator.includes(id+": ["+monthly+", '"+setup+"']"));
     assert.ok(read('b/'+id+'/index.html').includes("connect-src 'none'"));
