@@ -19,3 +19,21 @@ for (const [route, url] of Object.entries(routes)) {
     for(const extension of ['css','js']) assert.ok(html.includes('/bookeasy/demo/join.'+extension));
   });
 }
+
+test('The catalog and each demo show the same signup label and offer', () => {
+  const read = route => readFileSync(join(__dirname,'..','dist',route,'index.html'),'utf8');
+  const catalog = read('bookeasy');
+  const offers = {Basic:'דף תורים ממותג', Plus:'דף נחיתה עם תורים', Premium:'הצעת מחיר אישית'};
+  for (const [route,url] of Object.entries(routes)) {
+    const demo = read(route);
+    if (url.endsWith('#plans')) {
+      assert.ok(demo.includes('href="'+url+'">לבחירת מסלול</a>'));
+      continue;
+    }
+    const name = url.includes('premium') ? 'Premium' : url.includes('plus') ? 'Plus' : 'Basic';
+    const expected = 'href="'+url+'"><span>להצטרפות ל־<bdi dir="ltr">'+name+'</bdi></span><small>'+offers[name]+'</small></a>';
+    assert.ok(demo.includes('data-tier="'+name.toLowerCase()+'"'));
+    assert.ok(demo.includes(expected), route);
+    assert.ok(catalog.includes(expected), name);
+  }
+});
