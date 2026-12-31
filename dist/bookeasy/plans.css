@@ -183,9 +183,9 @@ body.catalog {
   inset-inline-start: calc(-1 * var(--half-gap));
   border-inline-start: 1px solid var(--line);
 }
-#basic { --plan-color: #202123; --demo-hover: #343638; }
-#plus { --plan-color: #234e82; --demo-hover: #193b65; }
-#premium { --plan-color: #996600; --demo-hover: #edba51; }
+#basic { --signup: #67ecd2; --signup-hover: #a0f9e5; --plan-color: #202123; --demo-hover: #343638; }
+#plus { --signup: #91ccff; --signup-hover: #badeff; --plan-color: #234e82; --demo-hover: #193b65; }
+#premium { --signup: #ffd276; --signup-hover: #ffe4a5; --plan-color: #996600; --demo-hover: #edba51; }
 .plan-top > div { gap: 14px; }
 .plan-top h3 { color: var(--plan-color); font: 700 clamp(27px,2.3vw,36px)/1.2 Heebo,Arial,sans-serif; letter-spacing: -.05em; }
 @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
@@ -225,14 +225,17 @@ body.catalog {
   color: var(--ink);
 }
 .plan-actions .apply {
-  min-height: 49px;
-  padding: 10px 16px;
-  border: 2px solid var(--plan-color);
-  background: #fff;
-  color: var(--plan-color);
-  font-size: 16px;
-  font-weight: 700;
+  min-height: 56px;
+  padding: 7px 10px;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--signup);
+  color: #09253c;
+  font-size: 17px;
+  font-weight: 800;
 }
+.plan-actions .apply small { font-size: 13px; font-weight: 500; }
+.catalog .plan-actions .apply:hover { background-color: var(--signup-hover); }
 .plan-actions .apply:focus-visible { outline-color: currentColor; }
 .plans .fine { color: var(--muted); text-align: center; margin-top: 22px; font-size: 15px; }
 
