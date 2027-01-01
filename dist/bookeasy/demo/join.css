@@ -1,5 +1,5 @@
 /* Shared BookEasy demo header. Keep demo actions and actual signup distinct. */
-@font-face{font-family:BEJoin;src:url(/bookeasy/sandbox/heebo-hebrew-800-normal.2ad15c91.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0590-05FF}
+@font-face{font-family:BEJoin;src:url(/bookeasy/sandbox/heebo-hebrew-800-normal.823f36b4.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0590-05FF}
 @font-face{font-family:BEJoin;src:url(/bookeasy/sandbox/heebo-hebrew-500-normal.13e4a449.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0590-05FF}
 html.be-signup{--join-h:78px;scroll-padding-top:calc(var(--join-h) + 12px)}
 .be-signup body::before{content:"";display:block;height:var(--join-h);flex:none;grid-column:1/-1}

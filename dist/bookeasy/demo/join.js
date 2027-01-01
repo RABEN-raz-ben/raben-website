@@ -19,7 +19,8 @@
   const home = document.createComment('BookEasy signup');
   bar.before(home);
   function sync() {
-    const opened = Array.from(document.querySelectorAll('dialog[open]'));
+    // Keep signup behind accessibility settings, including a nested booking.
+    const opened = Array.from(document.querySelectorAll('dialog[open]:not(#be-access-panel)'));
     const current = opened.at(-1);
     if (current && bar.parentElement!==current) {
       current.classList.add('be-active');
